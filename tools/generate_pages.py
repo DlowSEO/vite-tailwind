@@ -20,11 +20,14 @@ UPDATED = "2026-10-05"
 
 e = html.escape
 
-H2 = "mb-4 text-sm font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400"
-P = "text-slate-600 dark:text-slate-400"
-PRE = "overflow-x-auto rounded-xl bg-slate-900 p-5 text-sm text-slate-100 dark:bg-black"
-CARD = "rounded-xl border border-slate-200 p-5 dark:border-slate-800"
-LINK = "font-medium text-slate-900 underline underline-offset-2 dark:text-white"
+H2 = "prompt mb-6 font-mono text-sm text-stone-600 dark:text-stone-400"
+EYEBROW = "prompt font-mono text-sm text-stone-600 dark:text-stone-400"
+# Serif display headline for section titles.
+H_SECTION = "font-display text-4xl leading-[1.1] font-normal tracking-[-0.01em] text-balance text-stone-950 sm:text-5xl dark:text-white"
+P = "text-stone-600 dark:text-stone-400"
+PRE = "overflow-x-auto rounded-xl bg-stone-900 p-5 text-sm text-stone-100 dark:bg-black"
+CARD = "rounded-xl border border-stone-200 bg-white p-5 dark:border-stone-800 dark:bg-stone-900"
+LINK = "font-medium text-stone-900 underline decoration-stone-300 underline-offset-4 transition-colors hover:decoration-stone-900 dark:text-white dark:decoration-stone-600 dark:hover:decoration-white"
 
 GITHUB_SVG = (
     '<svg class="h-4 w-4" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">'
@@ -34,17 +37,19 @@ GITHUB_SVG = (
 WHATSAPP_SVG = '<svg class="h-7 w-7" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>'
 
 # Floating WhatsApp button. The number is assembled in main.js on click, so it never appears in the HTML.
+# It starts tucked away on phones (is-tucked) and main.js shows it once no primary button is on screen.
 WHATSAPP_BTN = (
     '<button type="button" id="wa-chat" aria-label="Message us on WhatsApp" title="Message us on WhatsApp" '
-    'class="fixed right-5 bottom-5 z-50 hidden h-14 w-14 cursor-pointer items-center justify-center rounded-full bg-[#25D366] text-white shadow-lg shadow-black/20 transition hover:scale-105 hover:bg-[#1ebe5b] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#25D366] [.js_&]:flex">'
-    f'{WHATSAPP_SVG}</button>'
+    'class="is-tucked fixed right-4 bottom-4 z-50 hidden h-12 w-12 cursor-pointer items-center justify-center rounded-full bg-[#25D366] text-white shadow-lg shadow-black/20 transition-colors hover:bg-[#1ebe5b] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#25D366] md:right-5 md:bottom-5 md:h-14 md:w-14 [.js_&]:flex">'
+    f'{WHATSAPP_SVG.replace("h-7 w-7", "h-6 w-6 md:h-7 md:w-7")}</button>'
 )
 
-NAVLINK = "text-sm font-medium transition"
-BTN = 'class="rounded-lg border border-blue-500/30 bg-blue-600 px-5 py-2.5 text-sm font-medium text-white shadow-lg shadow-blue-600/30 transition hover:bg-blue-500 dark:border-blue-400/30 dark:bg-[#040c1f] dark:text-blue-50 dark:shadow-blue-500/20 dark:hover:bg-[#0a1530]"'
-BTN2 = 'class="rounded-lg border border-slate-200 px-5 py-2.5 text-sm font-medium text-slate-700 transition hover:border-slate-400 dark:border-slate-700 dark:text-slate-300 dark:hover:border-slate-500"'
-NAV_IDLE = "text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white"
-NAV_ON = "text-slate-900 dark:text-white"
+NAVLINK = "text-sm transition-colors"
+FOCUS = "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ember-500"
+BTN = f'class="inline-flex h-11 items-center justify-center rounded-lg bg-ember-500 px-5 text-sm font-medium text-stone-950 transition-[background-color,transform] duration-150 hover:bg-ember-400 active:scale-[0.98] {FOCUS}" data-cta'
+BTN2 = f'class="inline-flex h-11 items-center justify-center rounded-lg border border-stone-300 bg-white px-5 text-sm font-medium text-stone-900 transition-[background-color,border-color,transform] duration-150 hover:border-stone-400 hover:bg-stone-50 active:scale-[0.98] {FOCUS} dark:border-white/10 dark:bg-stone-900 dark:text-stone-100 dark:hover:border-white/20 dark:hover:bg-stone-800"'
+NAV_IDLE = "text-stone-600 hover:text-stone-900 dark:text-stone-400 dark:hover:text-white"
+NAV_ON = "text-stone-900 dark:text-white"
 
 
 MARK_SVG = (
@@ -56,6 +61,26 @@ MARK_SVG = (
 )
 
 
+ICON = 'class="{cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"'
+SUN_SVG = '<svg ' + ICON + '><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2m-7.07-17.07 1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>'
+MOON_SVG = '<svg ' + ICON + '><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>'
+SYSTEM_SVG = '<svg ' + ICON + '><rect width="20" height="14" x="2" y="3" rx="2"/><path d="M8 21h8m-4-4v4"/></svg>'
+
+
+def theme_menu():
+    """Light, Dark or System. main.js stores the choice; the head script applies it before paint."""
+    items = "".join(
+        f'<button type="button" data-theme-set="{v}" aria-pressed="false" class="flex min-h-11 w-full items-center gap-2.5 rounded-lg px-2.5 py-2 text-sm text-stone-700 transition-colors hover:bg-stone-100 aria-pressed:text-ember-700 dark:text-stone-300 dark:hover:bg-stone-800 dark:aria-pressed:text-ember-500">{icon.format(cls="h-4 w-4")}{label}</button>'
+        for v, label, icon in [("light", "Light", SUN_SVG), ("dark", "Dark", MOON_SVG), ("system", "System", SYSTEM_SVG)]
+    )
+    return f"""<details class="theme-menu relative order-1 ml-auto hidden md:order-none md:ml-0 [.js_&]:block">
+            <summary class="flex h-11 w-11 cursor-pointer list-none items-center justify-center rounded-lg text-stone-600 transition-colors hover:bg-stone-900/5 hover:text-stone-900 dark:text-stone-400 dark:hover:bg-white/10 dark:hover:text-white" aria-label="Colour theme" title="Colour theme">
+              {SUN_SVG.format(cls="h-[18px] w-[18px] dark:hidden")}{MOON_SVG.format(cls="hidden h-[18px] w-[18px] dark:block")}
+            </summary>
+            <div class="absolute right-0 z-30 mt-3 w-40 rounded-xl border border-stone-200 bg-white p-1.5 shadow-[0_8px_24px_rgba(0,0,0,0.08)] dark:border-stone-800 dark:bg-stone-900">{items}</div>
+          </details>"""
+
+
 def header(active):
     def cls(href):
         return f"{NAVLINK} {NAV_ON if active.startswith(href) else NAV_IDLE}"
@@ -63,63 +88,78 @@ def header(active):
     def cur(href):
         return ' aria-current="page"' if active == href else ""
 
+    # Phones: one full-width row per link, 44px high. Desktop: the inline row, with taller hit areas.
+    item = "flex min-h-11 items-center md:min-h-0 md:py-2"
+
+    def link(href, label):
+        return f'<a href="{href}" class="{cls(href)} {item}"{cur(href)}>{label}</a>'
+
     items = "".join(
-        f'<a href="/commands/{x["slug"]}/" class="block rounded-lg px-3 py-2 hover:bg-slate-100 dark:hover:bg-slate-800"{cur("/commands/" + x["slug"] + "/")}>'
-        f'<span class="flex items-center justify-between gap-2 font-mono text-xs text-slate-900 dark:text-white">{e(x["cmd"])}{tier_tag(x, small=True)}</span>'
-        f'<span class="block text-xs text-slate-500 dark:text-slate-400">{e(x["name"])}</span></a>'
+        f'<a href="/commands/{x["slug"]}/" class="block rounded-lg px-3 py-2 hover:bg-stone-100 dark:hover:bg-stone-800"{cur("/commands/" + x["slug"] + "/")}>'
+        f'<span class="flex items-center justify-between gap-2 font-mono text-xs text-stone-900 dark:text-white">{e(x["cmd"])}{tier_tag(x, small=True)}</span>'
+        f'<span class="block text-xs text-stone-600 dark:text-stone-400">{e(x["name"])}</span></a>'
         for x in COMMANDS
     )
+    bars = '<svg class="nav-toggle-open h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>'
+    cross = '<svg class="nav-toggle-close h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>'
+    # Below md the links collapse into a panel opened by the menu button (main.js). The wrapper is
+    # display: contents on phones so the button, theme menu and Get Pro sit in the header bar itself.
+    # Without JavaScript the button stays hidden and the links are simply listed.
     return f"""
-      <header class="relative z-20 flex flex-wrap items-center justify-between gap-4 py-6">
-        <a href="/" class="flex items-center gap-2 font-semibold tracking-tight text-slate-900 dark:text-white">
+      <header class="site-header relative z-20 flex flex-wrap items-center justify-between gap-x-2 py-2.5 md:gap-4 md:py-5">
+        <a href="/" class="flex min-h-11 items-center gap-2 font-medium text-stone-900 dark:text-white">
           {MARK_SVG.format(cls="h-8 w-8 rounded-lg dark:ring-1 dark:ring-white/15")}
-          <span>SEO Agent <span class="hidden text-xs font-normal text-slate-500 sm:inline dark:text-slate-400">for Claude Code</span></span>
+          <span>SEO Agent <span class="hidden text-xs font-normal text-stone-600 sm:inline dark:text-stone-400">for Claude Code</span></span>
         </a>
-        <nav class="flex flex-wrap items-center gap-x-5 gap-y-3" aria-label="Main">
-          <details class="nav-menu relative">
-            <summary class="{cls('/commands/')} flex cursor-pointer list-none items-center gap-1">
-              Commands
-              <svg class="h-3 w-3 transition" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 4.5 6 7.5 9 4.5"/></svg>
-            </summary>
-            <div class="absolute left-0 z-30 mt-3 w-64 rounded-xl border border-slate-200 bg-white p-2 shadow-xl shadow-slate-900/10 sm:right-0 sm:left-auto dark:border-slate-800 dark:bg-slate-900">
-              <a href="/commands/" class="block rounded-lg px-3 py-2 text-sm font-semibold text-slate-900 hover:bg-slate-100 dark:text-white dark:hover:bg-slate-800"{cur("/commands/")}>All commands</a>
-              <div class="my-1 border-t border-slate-200 dark:border-slate-800"></div>
-              {items}
-            </div>
-          </details>
-          <a href="/integrations/" class="{cls('/integrations/')}"{cur("/integrations/")}>Integrations</a>
-          <a href="/white-label/" class="{cls('/white-label/')}"{cur("/white-label/")}>White-label</a>
-          <a href="/pricing/" class="{cls('/pricing/')}"{cur("/pricing/")}>Pricing</a>
-          <a href="/install/" class="{cls('/install/')}"{cur("/install/")}>Install</a>
-          <a href="/faq/" class="{cls('/faq/')}"{cur("/faq/")}>FAQ</a>
-          <a href="/audit-request/" class="{cls('/audit-request/')}"{cur("/audit-request/")}>Request an audit</a>
-          <a href="/pricing/" class="rounded-lg border border-blue-500/30 bg-blue-600 px-3.5 py-1.5 text-sm font-medium text-white shadow-md shadow-blue-600/30 transition hover:bg-blue-500 dark:border-blue-400/30 dark:bg-[#040c1f] dark:text-blue-50 dark:shadow-blue-500/20 dark:hover:bg-[#0a1530]">Get Pro</a>
-        </nav>
+        <div class="contents md:flex md:flex-wrap md:items-center md:gap-x-5 md:gap-y-3">
+          <button type="button" id="nav-toggle" class="nav-toggle order-3 h-11 w-11 cursor-pointer items-center justify-center rounded-lg text-stone-700 transition-colors hover:bg-stone-900/5 dark:text-stone-300 dark:hover:bg-white/10 {FOCUS}" aria-expanded="false" aria-controls="site-nav" aria-label="Menu">{bars}{cross}</button>
+          <nav id="site-nav" class="site-nav order-4 mt-2.5 flex w-full flex-col divide-y divide-stone-200 border-t border-stone-200 md:order-none md:mt-0 md:w-auto md:flex-row md:flex-wrap md:items-center md:gap-x-5 md:gap-y-3 md:divide-y-0 md:border-t-0 dark:divide-stone-800 dark:border-stone-800" aria-label="Main">
+            <details class="nav-menu relative">
+              <summary class="{cls('/commands/')} {item} cursor-pointer list-none justify-between gap-1 md:justify-start">
+                Commands
+                <svg class="chevron h-3 w-3 transition" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 4.5 6 7.5 9 4.5"/></svg>
+              </summary>
+              <div class="pb-2 md:absolute md:right-0 md:z-30 md:mt-3 md:w-64 md:rounded-xl md:border md:border-stone-200 md:bg-white md:p-2 md:shadow-xl md:shadow-stone-900/10 dark:md:border-stone-800 dark:md:bg-stone-900">
+                <a href="/commands/" class="flex min-h-11 items-center rounded-lg px-3 py-2 text-sm font-medium text-stone-900 hover:bg-stone-100 dark:text-white dark:hover:bg-stone-800"{cur("/commands/")}>All commands</a>
+                <div class="my-1 border-t border-stone-200 dark:border-stone-800"></div>
+                {items}
+              </div>
+            </details>
+            {link("/integrations/", "Integrations")}
+            {link("/white-label/", "White-label")}
+            {link("/pricing/", "Pricing")}
+            {link("/install/", "Install")}
+            {link("/faq/", "FAQ")}
+            {link("/audit-request/", "Request an audit")}
+          </nav>
+          {theme_menu()}
+          <a href="/pricing/" class="order-2 inline-flex min-h-11 items-center rounded-lg bg-ember-500 px-4 text-sm font-medium text-stone-950 transition-colors hover:bg-ember-400 md:order-none {FOCUS}">Get Pro</a>
+        </div>
       </header>"""
 
 
 def footer():
-    fl = "text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white"
-    fh = "mb-3 text-xs font-semibold uppercase tracking-wide text-slate-900 dark:text-white"
+    fl = "inline-block py-3 text-stone-600 hover:text-stone-900 lg:py-0 dark:text-stone-400 dark:hover:text-white"
+    fh = "mb-1 text-sm font-medium text-stone-900 lg:mb-3 dark:text-white"
     cmds = "".join(f'<li><a href="/commands/{x["slug"]}/" class="{fl}">{e(x["name"])}</a></li>' for x in COMMANDS)
     return f"""
-      <footer class="border-t border-slate-200 py-12 text-sm dark:border-slate-800">
+      <footer class="border-t border-stone-200 pt-12 pb-20 text-sm xl:pb-12 dark:border-stone-800">
         <div class="grid gap-10 sm:grid-cols-2 lg:grid-cols-5">
           <div class="lg:col-span-1">
-            <a href="/" class="flex items-center gap-2 font-semibold tracking-tight text-slate-900 dark:text-white">
+            <a href="/" class="flex min-h-11 items-center gap-2 font-medium text-stone-900 dark:text-white">
               {MARK_SVG.format(cls="h-7 w-7 rounded-lg dark:ring-1 dark:ring-white/15")}
               SEO Agent
             </a>
-            <p class="mt-3 text-slate-500 dark:text-slate-400">Client-ready SEO audits for Claude Code. Built by Dan Lowry.</p>
-            <a href="https://linkedin.com/in/dan-lowry-seo" target="_blank" rel="noopener noreferrer" class="mt-3 inline-block {fl}">LinkedIn</a>
+            <p class="mt-3 text-stone-600 dark:text-stone-400">Client-ready SEO audits for Claude Code. Built by Dan Lowry.</p>
+            <a href="https://linkedin.com/in/dan-lowry-seo" target="_blank" rel="noopener noreferrer" class="lg:mt-3 {fl}">LinkedIn</a>
           </div>
           <div class="lg:col-span-2">
             <h2 class="{fh}">Commands</h2>
-            <ul class="grid grid-cols-2 gap-x-6 gap-y-2">{cmds}</ul>
+            <ul class="grid grid-cols-2 gap-x-6 lg:gap-y-2">{cmds}</ul>
           </div>
           <div>
             <h2 class="{fh}">Product</h2>
-            <ul class="flex flex-col gap-2">
+            <ul class="flex flex-col lg:gap-2">
               <li><a href="/pricing/" class="{fl}">Pricing</a></li>
               <li><a href="/download/" class="{fl}">Download Lite</a></li>
               <li><a href="/install/" class="{fl}">Install Pro</a></li>
@@ -136,7 +176,7 @@ def footer():
           </div>
           <div>
             <h2 class="{fh}">Legal</h2>
-            <ul class="flex flex-col gap-2">
+            <ul class="flex flex-col lg:gap-2">
               <li><a href="/terms/" class="{fl}">Terms and licence</a></li>
               <li><a href="/refunds/" class="{fl}">Refund policy</a></li>
               <li><a href="/privacy/" class="{fl}">Privacy policy</a></li>
@@ -144,15 +184,15 @@ def footer():
             </ul>
           </div>
         </div>
-        <p class="mt-10 text-xs text-slate-400 dark:text-slate-500">SEO Agent is an independent product and is not affiliated with or endorsed by Anthropic. Claude and Claude Code are trademarks of Anthropic.</p>
+        <p class="mt-10 text-xs text-stone-600 dark:text-stone-400">SEO Agent is an independent product and is not affiliated with or endorsed by Anthropic. Claude and Claude Code are trademarks of Anthropic.</p>
       </footer>"""
 
 
 def tier_tag(cmd, small=False):
-    size = "px-1.5 py-0 text-[10px]" if small else "px-2.5 py-0.5 text-xs"
+    size = "px-1.5 text-[11px]" if small else "px-2 py-0.5 text-xs"
     if cmd.get("lite"):
-        return f'<span class="rounded-full border border-emerald-500/30 bg-emerald-500/10 font-sans font-medium text-emerald-700 {size} dark:text-emerald-300">Lite + Pro</span>'
-    return f'<span class="rounded-full border border-blue-500/30 bg-blue-500/10 font-sans font-medium text-blue-700 {size} dark:text-blue-300">Pro</span>'
+        return f'<span class="rounded-md border border-stone-300 font-mono whitespace-nowrap text-stone-700 {size} dark:border-stone-700 dark:text-stone-300">Lite + Pro</span>'
+    return f'<span class="rounded-md border border-stone-200 font-mono whitespace-nowrap text-stone-600 {size} dark:border-stone-800 dark:text-stone-400">Pro</span>'
 
 
 def breadcrumbs(crumbs):
@@ -162,12 +202,12 @@ def breadcrumbs(crumbs):
     ]
     ld = {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": items}
     visible = " / ".join(
-        f'<a href="{p}" class="hover:text-slate-900 dark:hover:text-white">{e(n)}</a>' if i < len(crumbs) - 1 else f'<span class="text-slate-700 dark:text-slate-300">{e(n)}</span>'
+        f'<a href="{p}" class="inline-block py-3 hover:text-stone-900 dark:hover:text-white">{e(n)}</a>' if i < len(crumbs) - 1 else f'<span class="text-stone-700 dark:text-stone-300">{e(n)}</span>'
         for i, (p, n) in enumerate(crumbs)
     )
     return (
         f'<script type="application/ld+json">{json.dumps(ld)}</script>',
-        f'<nav class="pt-6 text-xs text-slate-500 dark:text-slate-400" aria-label="Breadcrumb">{visible}</nav>',
+        f'<nav class="pt-3 text-xs text-stone-600 dark:text-stone-400" aria-label="Breadcrumb">{visible}</nav>',
     )
 
 
@@ -230,7 +270,7 @@ def page(path, title, desc, active, crumbs, body, noindex=False, extra_ld=None, 
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="{e(title)}" />
     <meta name="twitter:description" content="{e(desc)}" />{og_image_tags()}
-    <script>document.documentElement.classList.add("js")</script>
+    <script>document.documentElement.classList.add("js");try{{var t=localStorage.getItem("theme");if(t==="dark"||(t!=="light"&&matchMedia("(prefers-color-scheme: dark)").matches))document.documentElement.classList.add("dark")}}catch(e){{}}</script>
     <link rel="stylesheet" href="/style.css" />
     <script type="speculationrules">{{"prerender":[{{"where":{{"and":[{{"href_matches":"/*"}},{{"not":{{"href_matches":"/thanks/*"}}}}]}},"eagerness":"moderate"}}]}}</script>
     <meta name="google-site-verification" content="P4cbHF4VZsLHwY0dEidj9pTNeCHEstbpvItpHZT1vc0" />
@@ -238,11 +278,11 @@ def page(path, title, desc, active, crumbs, body, noindex=False, extra_ld=None, 
     <title>{e(title)}</title>
     {ld}
   </head>
-  <body class="min-h-screen bg-white font-inter text-base font-normal text-slate-800 dark:bg-slate-950 dark:text-slate-200">
-    <div id="cursor-glow" class="pointer-events-none fixed inset-0 -z-10" aria-hidden="true"></div>
+  <body class="min-h-screen bg-paper font-sans text-base font-normal text-stone-800 dark:text-stone-200">
+    <a href="#main" class="sr-only rounded-lg bg-white px-4 py-2 text-sm font-medium text-stone-900 shadow-lg focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[60] {FOCUS}">Skip to main content</a>
     <div class="mx-auto flex max-w-5xl flex-col px-6">
       {header(path)}
-      <main>
+      <main id="main" tabindex="-1" class="focus:outline-none">
       {crumb_html}
       {body}
       </main>
@@ -262,22 +302,22 @@ def page(path, title, desc, active, crumbs, body, noindex=False, extra_ld=None, 
 
 def hero(eyebrow, h1, lead, tag=""):
     chips = (
-        f'<div class="flex flex-wrap items-center gap-2"><span class="w-fit rounded-full border border-slate-200 px-3 py-1 font-mono text-xs text-slate-500 dark:border-slate-700 dark:text-slate-400">{e(eyebrow)}</span>{tag}</div>'
+        f'<div class="flex flex-wrap items-center gap-3"><p class="prompt font-mono text-sm text-stone-600 dark:text-stone-400">{e(eyebrow)}</p>{tag}</div>'
         if eyebrow
         else ""
     )
     return f"""
       <section class="flex flex-col gap-5 py-14 sm:py-20">
         {chips}
-        <h1 class="max-w-3xl text-4xl font-semibold tracking-tight text-slate-900 sm:text-5xl dark:text-white">{e(h1)}</h1>
+        <h1 class="max-w-3xl font-display text-4xl leading-[1.08] font-normal tracking-[-0.015em] text-balance text-stone-950 sm:text-[3.25rem] dark:text-white">{e(h1)}</h1>
         <p class="max-w-2xl text-lg {P}">{lead}</p>
       </section>"""
 
 
-def section(title, inner, sid=None):
+def section(title, inner, sid=None, pad="pb-16"):
     idattr = f' id="{sid}"' if sid else ""
     return f"""
-      <section{idattr} class="reveal scroll-mt-10 pb-16">
+      <section{idattr} class="reveal scroll-mt-10 {pad}">
         <h2 class="{H2}">{e(title)}</h2>
         {inner}
       </section>"""
@@ -288,7 +328,7 @@ def code(text):
 
 
 def ul(items):
-    lis = "".join(f'<li class="flex gap-3"><span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-emerald-500"></span><span>{i}</span></li>' for i in items)
+    lis = "".join(f'<li class="flex gap-3"><span class="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-stone-400 dark:bg-stone-600"></span><span>{i}</span></li>' for i in items)
     return f'<ul class="flex flex-col gap-3 {P}">{lis}</ul>'
 
 
@@ -299,31 +339,31 @@ def table(rows, head=None, mono_first=True):
     cell = "block px-5 sm:table-cell sm:py-3" if stack else "px-3 py-3 sm:px-5"
     thead = ""
     if head:
-        ths = "".join(f'<th class="px-3 py-3 font-semibold text-slate-900 sm:px-5 dark:text-white">{e(h)}</th>' for h in head)
+        ths = "".join(f'<th class="px-3 py-3 font-semibold text-stone-900 sm:px-5 dark:text-white">{e(h)}</th>' for h in head)
         hide = " hidden sm:table-header-group" if stack else ""
-        thead = f'<thead class="border-b border-slate-200 bg-slate-50 dark:border-slate-800 dark:bg-slate-900{hide}"><tr>{ths}</tr></thead>'
+        thead = f'<thead class="border-b border-stone-200 bg-stone-50 dark:border-stone-800 dark:bg-stone-900{hide}"><tr>{ths}</tr></thead>'
     trs = []
     for i, row in enumerate(rows):
-        border = "" if i == len(rows) - 1 else ' class="border-b border-slate-200 dark:border-slate-800"'
+        border = "" if i == len(rows) - 1 else ' class="border-b border-stone-200 dark:border-stone-800"'
         tds = []
         for j, val in enumerate(row):
             pad = (" pt-3 pb-0.5" if j == 0 else " pt-0.5 pb-3") if stack else ""
             if j == 0 and mono_first:
-                tds.append(f'<td class="{cell}{pad} font-mono break-words text-slate-900 sm:whitespace-nowrap dark:text-white">{val}</td>')
+                tds.append(f'<td class="{cell}{pad} font-mono break-words text-stone-900 sm:whitespace-nowrap dark:text-white">{val}</td>')
             elif j == 0 and stack:
-                tds.append(f'<td class="{cell}{pad} font-medium text-slate-900 sm:font-normal sm:text-slate-600 dark:text-white sm:dark:text-slate-400">{val}</td>')
+                tds.append(f'<td class="{cell}{pad} font-medium text-stone-900 sm:font-normal sm:text-stone-600 dark:text-white sm:dark:text-stone-400">{val}</td>')
             else:
-                tds.append(f'<td class="{cell}{pad} text-slate-600 dark:text-slate-400">{val}</td>')
+                tds.append(f'<td class="{cell}{pad} text-stone-600 dark:text-stone-400">{val}</td>')
         trs.append(f"<tr{border}>{''.join(tds)}</tr>")
-    return f'<div class="overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-800"><table class="w-full border-collapse text-left text-sm">{thead}<tbody>{"".join(trs)}</tbody></table></div>'
+    return f'<div class="overflow-x-auto rounded-xl border border-stone-200 dark:border-stone-800"><table class="w-full border-collapse text-left text-sm">{thead}<tbody>{"".join(trs)}</tbody></table></div>'
 
 
 def steps(items):
     out = []
     for n, (t, d) in enumerate(items, 1):
         out.append(f"""<li class="{CARD} flex gap-4">
-          <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-slate-900 text-xs font-semibold text-white dark:bg-white dark:text-slate-900">{n}</span>
-          <div><h3 class="font-semibold text-slate-900 dark:text-white">{e(t)}</h3><p class="mt-1 text-sm {P}">{d}</p></div>
+          <span class="font-mono text-sm leading-6 text-stone-600 tabular-nums dark:text-stone-400">{n:02d}</span>
+          <div><h3 class="font-medium text-stone-900 dark:text-white">{e(t)}</h3><p class="mt-1 text-sm {P}">{d}</p></div>
         </li>""")
     return f'<ol class="grid gap-4 sm:grid-cols-2">{"".join(out)}</ol>'
 
@@ -331,22 +371,23 @@ def steps(items):
 def faq_list(items):
     out = []
     for q, a in items:
-        out.append(f"""<details class="group rounded-xl border border-slate-200 p-5 dark:border-slate-800">
-          <summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-medium text-slate-900 dark:text-white">{e(q)}<span class="text-slate-400 transition group-open:rotate-45">+</span></summary>
+        out.append(f"""<details class="group rounded-xl border border-stone-200 p-5 dark:border-stone-800">
+          <summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-medium text-stone-900 dark:text-white">{e(q)}<span class="text-stone-600 transition group-open:rotate-45 dark:text-stone-400">+</span></summary>
           <div class="mt-3 text-sm leading-relaxed {P}">{a}</div>
         </details>""")
     return f'<div class="flex flex-col gap-3">{"".join(out)}</div>'
 
 
-def cta(audit_line=True):
+def cta(audit_line=True, bare=False):
+    """bare=True drops the card, for a CTA that sits in its own band."""
     extra = (
         f'<p class="mt-5 text-sm {P}">Would rather not run it yourself? <a href="/audit-request/" class="{LINK}">Request an audit</a> and Dan will run it for you.</p>'
         if audit_line
         else ""
     )
     return f"""
-      <section class="mb-20 rounded-2xl border border-slate-200 p-8 text-center dark:border-slate-800 dark:bg-slate-900/40">
-        <h2 class="text-2xl font-semibold tracking-tight text-slate-900 dark:text-white">Client-ready audits for a one-time payment</h2>
+      <section class="{"pb-24 text-center" if bare else "mb-20 rounded-2xl border border-stone-200 bg-white p-8 text-center dark:border-stone-800 dark:bg-stone-900"}">
+        <h2 class="font-display {"text-4xl leading-[1.1] sm:text-5xl" if bare else "text-3xl"} font-normal tracking-[-0.01em] text-balance text-stone-900 dark:text-white">Client-ready audits for a one-time payment</h2>
         <p class="mx-auto mt-3 max-w-xl {P}">SEO Agent Pro unlocks all eight commands, full audits and branded PDF reports for a single payment, with no subscription.</p>
         <div class="mt-6 flex flex-wrap justify-center gap-3">
           <a href="/pricing/" {BTN}>Get SEO Agent Pro</a>
@@ -357,7 +398,7 @@ def cta(audit_line=True):
 
 
 def c(t):
-    return f'<code class="rounded bg-slate-100 px-1.5 py-0.5 font-mono text-[0.85em] text-slate-900 dark:bg-slate-800 dark:text-slate-100">{e(t)}</code>'
+    return f'<code class="rounded bg-stone-100 px-1.5 py-0.5 font-mono text-[0.85em] text-stone-900 dark:bg-stone-800 dark:text-stone-100">{e(t)}</code>'
 
 
 # ---------------------------------------------------------------- commands
@@ -713,7 +754,7 @@ def command_page(cmd):
     note = cmd.get("lite") or f"This command is part of SEO Agent Pro, a one-time purchase. <a href=\"/pricing/\" class=\"{LINK}\">Compare Lite and Pro</a>."
     if cmd.get("lite"):
         note += f' <a href="/pricing/" class="{LINK}">Compare Lite and Pro</a>.'
-    body += f'<div class="-mt-8 mb-16 rounded-xl border border-blue-500/20 bg-blue-500/5 px-5 py-4 text-sm {P}">{note}</div>'
+    body += f'<div class="-mt-8 mb-16 rounded-xl border border-ember-500/20 bg-ember-500/5 px-5 py-4 text-sm {P}">{note}</div>'
     body += section("When to use it", ul(cmd["when"]))
     if "steps" in cmd:
         body += section("What happens when it runs", steps(cmd["steps"]))
@@ -724,7 +765,7 @@ def command_page(cmd):
     body += section("What you get", table(cmd["outputs"], head=["Output", "Contents"]))
     body += section("Good to know", ul(cmd["notes"]))
     rel = "".join(
-        f'<a href="/commands/{r}/" class="{CARD} block transition hover:border-slate-400 dark:hover:border-slate-600"><span class="font-mono text-sm text-slate-900 dark:text-white">{e(BY_SLUG[r]["cmd"])}</span><p class="mt-1 text-sm {P}">{e(BY_SLUG[r]["name"])}</p></a>'
+        f'<a href="/commands/{r}/" class="{CARD} block transition hover:border-stone-400 dark:hover:border-stone-600"><span class="font-mono text-sm text-stone-900 dark:text-white">{e(BY_SLUG[r]["cmd"])}</span><p class="mt-1 text-sm {P}">{e(BY_SLUG[r]["name"])}</p></a>'
         for r in cmd["related"]
     )
     body += section("Related commands", f'<div class="grid gap-4 sm:grid-cols-3">{rel}</div>')
@@ -741,11 +782,11 @@ def command_page(cmd):
 
 def commands_hub():
     cards = "".join(
-        f"""<a href="/commands/{x['slug']}/" class="{CARD} group flex flex-col gap-2 transition hover:border-slate-400 dark:hover:border-slate-600">
-          <span class="flex items-center justify-between font-mono text-xs text-slate-400">{i:02d}{tier_tag(x, small=True)}</span>
-          <span class="font-mono text-sm font-semibold text-slate-900 dark:text-white">{e(x['cmd'])}</span>
+        f"""<a href="/commands/{x['slug']}/" class="{CARD} group flex flex-col gap-2 transition hover:border-stone-400 dark:hover:border-stone-600">
+          <span class="flex items-center justify-between font-mono text-xs text-stone-600 dark:text-stone-400">{i:02d}{tier_tag(x, small=True)}</span>
+          <span class="font-mono text-sm font-semibold text-stone-900 dark:text-white">{e(x['cmd'])}</span>
           <span class="text-sm {P}">{e(x['lead'].split('. ')[0].rstrip('.'))}.</span>
-          <span class="mt-auto pt-2 text-xs font-semibold uppercase tracking-wide text-blue-600 dark:text-blue-400">Learn more →</span>
+          <span class="mt-auto pt-2 text-sm text-ember-700 dark:text-ember-500">Learn more →</span>
         </a>"""
         for i, x in enumerate(COMMANDS, 1)
     )
@@ -783,8 +824,8 @@ def commands_hub():
 
 # ---------------------------------------------------------------- install
 CHIP = "rounded-full border px-2.5 py-0.5 text-xs font-medium"
-CHIP_PLAT = f"{CHIP} border-slate-200 text-slate-600 dark:border-slate-700 dark:text-slate-300"
-CHIP_REC = f"{CHIP} border-emerald-500/30 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300"
+CHIP_PLAT = f"{CHIP} border-stone-200 text-stone-600 dark:border-stone-700 dark:text-stone-300"
+CHIP_REC = f"{CHIP} border-emerald-500/30 bg-emerald-500/10 text-emerald-800 dark:text-emerald-300"
 ICON_APPLE = '<svg class="h-3 w-3" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M11.2 8.5c0-1.5 1.2-2.2 1.3-2.3-.7-1-1.8-1.2-2.2-1.2-.9-.1-1.8.6-2.3.6-.5 0-1.2-.5-2-.5-1 0-2 .6-2.5 1.6-1.1 1.9-.3 4.6.8 6.1.5.7 1.1 1.6 1.9 1.5.8 0 1.1-.5 2-.5s1.2.5 2 .5c.8 0 1.4-.8 1.9-1.5.6-.9.8-1.7.8-1.7s-1.7-.6-1.7-2.6ZM9.7 4c.4-.5.7-1.2.6-1.9-.6 0-1.4.4-1.8.9-.4.4-.7 1.1-.6 1.8.7.1 1.4-.3 1.8-.8Z"/></svg>'
 ICON_LINUX = '<svg class="h-3 w-3" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="2" y="3" width="12" height="10" rx="2"/><path d="m5 7 2 1.5L5 10M8.5 10.5H11"/></svg>'
 ICON_WIN = '<svg class="h-3 w-3" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M1 3.2 6.7 2.4v5.3H1V3.2Zm6.4-.9L15 1.2v6.5H7.4V2.3ZM1 8.3h5.7v5.3L1 12.8V8.3Zm6.4 0H15v6.5l-7.6-1.1V8.3Z"/></svg>'
@@ -798,17 +839,17 @@ def chip(label, icon=""):
 def homebrew_box():
     brew_install = code('/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"')
     brew_reqs = code("brew install git python\nbrew install --cask claude-code")
-    return f"""<div class="rounded-2xl border border-slate-200 bg-slate-50 p-6 dark:border-slate-800 dark:bg-[#040c1f]">
-      <div class="flex flex-wrap items-center gap-2">{chip("macOS", ICON_APPLE)}<span class="{CHIP} border-blue-500/30 bg-blue-500/10 text-blue-700 dark:text-blue-300">Optional</span></div>
-      <h2 class="mt-3 text-xl font-semibold tracking-tight text-slate-900 dark:text-white">Recommended for Mac users: Homebrew</h2>
+    return f"""<div class="rounded-2xl border border-stone-200 bg-stone-50 p-6 dark:border-stone-800 dark:bg-stone-900">
+      <div class="flex flex-wrap items-center gap-2">{chip("macOS", ICON_APPLE)}<span class="{CHIP} border-ember-500/30 bg-ember-500/10 text-ember-800 dark:text-ember-300">Optional</span></div>
+      <h2 class="mt-3 text-xl font-semibold tracking-tight text-stone-900 dark:text-white">Recommended for Mac users: Homebrew</h2>
       <p class="mt-4 {P}">If you are on a Mac and do not already have Python, Git or Claude Code, <a href="https://brew.sh/" target="_blank" rel="noopener noreferrer" class="{LINK}">Homebrew</a> is the simplest way to get them. It is a free package manager that installs and updates tools with one short command each, which is especially handy if you do not use the terminal often.</p>
-      <p class="mt-5 mb-2 text-sm font-medium text-slate-900 dark:text-white">1. Install Homebrew</p>
+      <p class="mt-5 mb-2 text-sm font-medium text-stone-900 dark:text-white">1. Install Homebrew</p>
       {brew_install}
       <p class="mt-2 text-sm {P}">The installer explains what it will do before it starts. When it finishes, run the commands it shows under "Next steps" so the {c("brew")} command works in new terminal windows.</p>
-      <p class="mt-5 mb-2 text-sm font-medium text-slate-900 dark:text-white">2. Install the requirements</p>
+      <p class="mt-5 mb-2 text-sm font-medium text-stone-900 dark:text-white">2. Install the requirements</p>
       {brew_reqs}
       <p class="mt-2 text-sm {P}">Then open Claude Code with {c("claude")}, sign in, and follow Option 1 or Option 2 below.</p>
-      <p class="mt-5 border-t border-slate-200 pt-4 text-xs text-slate-500 dark:border-slate-800 dark:text-slate-400">Homebrew is a personal recommendation only. SEO Agent has no affiliation with Homebrew, and Homebrew is not needed to use SEO Agent. Current system requirements are listed on <a href="https://brew.sh/" target="_blank" rel="noopener noreferrer" class="underline underline-offset-2">brew.sh</a>.</p>
+      <p class="mt-5 border-t border-stone-200 pt-4 text-xs text-stone-600 dark:border-stone-800 dark:text-stone-400">Homebrew is a personal recommendation only. SEO Agent has no affiliation with Homebrew, and Homebrew is not needed to use SEO Agent. Current system requirements are listed on <a href="https://brew.sh/" target="_blank" rel="noopener noreferrer" class="underline underline-offset-2">brew.sh</a>.</p>
     </div>"""
 
 
@@ -825,10 +866,10 @@ def render_option(o):
     chips = option_head_chips(o)
     if OPTION_STYLE == "terminal":
         return f"""<section id="{o['id']}" class="scroll-mt-10 pb-12">
-        <div class="overflow-hidden rounded-2xl border border-slate-200 dark:border-slate-800">
-          <div class="flex flex-wrap items-center gap-3 border-b border-slate-200 bg-slate-100 px-5 py-3 dark:border-slate-800 dark:bg-[#040c1f]">
+        <div class="overflow-hidden rounded-2xl border border-stone-200 dark:border-stone-800">
+          <div class="flex flex-wrap items-center gap-3 border-b border-stone-200 bg-stone-100 px-5 py-3 dark:border-stone-800 dark:bg-stone-900">
             <span class="flex gap-1.5" aria-hidden="true"><span class="h-3 w-3 rounded-full bg-rose-400/80"></span><span class="h-3 w-3 rounded-full bg-amber-400/80"></span><span class="h-3 w-3 rounded-full bg-emerald-400/80"></span></span>
-            <h2 class="font-mono text-sm text-slate-900 dark:text-white"><span class="text-slate-400">~/option-{o['n']}</span> {e(o['title'])}</h2>
+            <h2 class="font-mono text-sm text-stone-900 dark:text-white"><span class="text-stone-600 dark:text-stone-400">~/option-{o['n']}</span> {e(o['title'])}</h2>
             <div class="flex flex-wrap gap-2 sm:ml-auto">{chips}</div>
           </div>
           <div class="p-5 sm:p-6">{body}</div>
@@ -836,20 +877,20 @@ def render_option(o):
       </section>"""
     if OPTION_STYLE == "rail":
         return f"""<section id="{o['id']}" class="scroll-mt-10 pb-14">
-        <div class="border-l-2 border-blue-500/70 pl-5 sm:pl-7">
-          <p class="font-mono text-xs font-medium tracking-wide text-blue-600 dark:text-blue-400">Option {o['n']}</p>
-          <h2 class="mt-1 text-2xl font-semibold tracking-tight text-slate-900 dark:text-white">{e(o['title'])}</h2>
+        <div class="border-l-2 border-ember-500/70 pl-5 sm:pl-7">
+          <p class="font-mono text-xs font-medium tracking-wide text-ember-700 dark:text-ember-500">Option {o['n']}</p>
+          <h2 class="mt-1 text-2xl font-semibold tracking-tight text-stone-900 dark:text-white">{e(o['title'])}</h2>
           <div class="mt-3 mb-5 flex flex-wrap gap-2">{chips}</div>
           {body}
         </div>
       </section>"""
     # default: numbered cards
     return f"""<section id="{o['id']}" class="scroll-mt-10 pb-8">
-        <div class="rounded-2xl border border-slate-200 p-5 sm:p-7 dark:border-slate-800 dark:bg-slate-900/40">
+        <div class="rounded-2xl border border-stone-200 p-5 sm:p-7 dark:border-stone-800 dark:bg-stone-900/40">
           <div class="mb-5 flex flex-wrap items-start gap-4">
-            <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-blue-500/30 bg-blue-600 font-mono text-sm font-semibold text-white shadow-lg shadow-blue-600/30 dark:bg-[#040c1f] dark:text-blue-200 dark:shadow-blue-500/20">0{o['n']}</span>
+            <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-ember-500 font-mono text-sm font-medium text-stone-950">0{o['n']}</span>
             <div class="min-w-0 flex-1">
-              <h2 class="text-xl font-semibold tracking-tight text-slate-900 dark:text-white">{e(o['title'])}</h2>
+              <h2 class="text-xl font-semibold tracking-tight text-stone-900 dark:text-white">{e(o['title'])}</h2>
               <div class="mt-2 flex flex-wrap gap-2">{chips}</div>
             </div>
           </div>
@@ -916,7 +957,7 @@ def install_options_for(product):
 def install_options(product):
     opts = install_options_for(product)
     jump = "".join(
-        f'<a href="#{o["id"]}" class="{CARD} block transition hover:border-slate-400 dark:hover:border-slate-600"><span class="font-mono text-xs text-blue-600 dark:text-blue-400">Option {o["n"]}</span><span class="mt-1 block font-semibold text-slate-900 dark:text-white">{e(o["title"])}</span><span class="mt-1 block text-xs {P}">{"Recommended for most people" if o["rec"] else ", ".join(l for l, _ in o["plats"])}</span></a>'
+        f'<a href="#{o["id"]}" class="{CARD} block transition hover:border-stone-400 dark:hover:border-stone-600"><span class="font-mono text-xs text-ember-700 dark:text-ember-500">Option {o["n"]}</span><span class="mt-1 block font-semibold text-stone-900 dark:text-white">{e(o["title"])}</span><span class="mt-1 block text-xs {P}">{"Recommended for most people" if o["rec"] else ", ".join(l for l, _ in o["plats"])}</span></a>'
         for o in opts
     )
     intro = section("Choose how to install", f'<div class="grid gap-4 sm:grid-cols-3">{jump}</div>', sid="options")
@@ -941,7 +982,7 @@ def requirements(extra_row=None, git=True):
 
 def link_cards(items):
     return '<div class="grid gap-4 sm:grid-cols-3">' + "".join(
-        f'<a href="{href}" class="{CARD} block hover:border-slate-400 dark:hover:border-slate-600"><span class="font-semibold text-slate-900 dark:text-white">{e(t)}</span><p class="mt-1 text-sm {P}">{d}</p></a>'
+        f'<a href="{href}" class="{CARD} block hover:border-stone-400 dark:hover:border-stone-600"><span class="font-semibold text-stone-900 dark:text-white">{e(t)}</span><p class="mt-1 text-sm {P}">{d}</p></a>'
         for href, t, d in items
     ) + "</div>"
 
@@ -951,11 +992,11 @@ def install_page():
         "macOS · Linux · Windows",
         "Install SEO Agent Pro",
         f'Bought Pro? These steps take a few minutes. Looking for the free version? <a href="/download/" class="{LINK}">Download Lite</a>.',
-        f'<span class="{CHIP} border-blue-500/30 bg-blue-500/10 text-blue-700 dark:text-blue-300">Pro</span>',
+        f'<span class="{CHIP} border-ember-500/30 bg-ember-500/10 text-ember-800 dark:text-ember-300">Pro</span>',
     )
     body += section(
         "Before you start",
-        f'<div class="rounded-2xl border border-blue-500/20 bg-blue-500/5 p-6"><p class="{P}">Your purchase email from Polar, our reseller, contains your receipt, your <strong class="text-slate-900 dark:text-white">licence key</strong> and a link to download <strong class="text-slate-900 dark:text-white">seo-agent-pro.zip</strong>. Download and unzip it, and keep the key handy.</p><p class="mt-3 text-sm {P}">Cannot find the email? Check your spam folder, or contact <a href="mailto:{SUPPORT_EMAIL}" class="{LINK}">{SUPPORT_EMAIL}</a>.</p></div>',
+        f'<div class="rounded-2xl border border-ember-500/20 bg-ember-500/5 p-6"><p class="{P}">Your purchase email from Polar, our reseller, contains your receipt, your <strong class="text-stone-900 dark:text-white">licence key</strong> and a link to download <strong class="text-stone-900 dark:text-white">seo-agent-pro.zip</strong>. Download and unzip it, and keep the key handy.</p><p class="mt-3 text-sm {P}">Cannot find the email? Check your spam folder, or contact <a href="mailto:{SUPPORT_EMAIL}" class="{LINK}">{SUPPORT_EMAIL}</a>.</p></div>',
     )
     body += requirements(["Licence key", "Unlocks Pro on up to 3 of your computers", "In your purchase email"], git=False)
     body += f'<section id="homebrew" class="scroll-mt-10 pb-16">{homebrew_box()}</section>'
@@ -1066,49 +1107,51 @@ PROOF_FIGURES = [
 ]
 
 
-def proof_strip(centered=True):
+def proof_strip(centered=True, note=True):
     align = "mx-auto text-center" if centered else ""
-    tiles = "".join(
-        f'<div class="rounded-xl border border-slate-200 bg-white/70 px-4 py-3 dark:border-slate-800 dark:bg-slate-950/70"><p class="text-2xl font-semibold tracking-tight text-slate-900 dark:text-white">{e(n)}</p><p class="text-xs text-slate-500 dark:text-slate-400">{e(label)}</p></div>'
+    figures = "".join(
+        f'<div class="px-4 first:pl-0"><p class="font-display text-4xl font-normal text-stone-900 tabular-nums dark:text-white">{e(n)}</p><p class="mt-1 text-sm text-stone-600 dark:text-stone-400">{e(label)}</p></div>'
         for n, label in PROOF_FIGURES
     )
-    return f"""<div class="{align} flex w-full max-w-2xl flex-col gap-3">
-          <p class="text-sm {P}">Free to try. Pro is {PRICE} once, VAT included, with no subscription.</p>
-          <div class="grid grid-cols-2 gap-3 text-center sm:grid-cols-4">{tiles}</div>
+    line = f'<p class="text-sm {P}">Free to try. Pro is {PRICE} once, VAT included, with no subscription.</p>' if note else ""
+    return f"""<div class="{align} flex w-full max-w-3xl flex-col gap-4">
+          {line}
+          <div class="grid grid-cols-2 gap-y-6 divide-stone-200 sm:grid-cols-4 sm:divide-x dark:divide-stone-800">{figures}</div>
         </div>"""
 
 
 def tick_list(items, accent=False):
-    colour = "text-blue-600 dark:text-blue-400" if accent else "text-emerald-600 dark:text-emerald-400"
+    colour = "text-stone-900 dark:text-white" if accent else "text-stone-400 dark:text-stone-500"
     lis = "".join(
-        f'<li class="flex gap-3"><svg class="mt-1 h-4 w-4 shrink-0 {colour}" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m3.5 8.5 3 3 6-7"/></svg><span>{i}</span></li>'
+        f'<li class="flex gap-3"><svg class="mt-0.5 h-4 w-4 shrink-0 {colour}" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="m3.5 8.5 3 3 6-7"/></svg><span>{i}</span></li>'
         for i in items
     )
     return f'<ul class="flex flex-col gap-2.5 text-sm {P}">{lis}</ul>'
 
 
-def pricing_cards(buy_href="/pricing/#buy", show_price=False):
+def pricing_cards(buy_href="/pricing/#buy", show_price=False, receipt=False):
+    """receipt=True swaps the Pro card for the till receipt (homepage)."""
     pro_price = (
-        f'<span class="text-4xl font-semibold tracking-tight text-slate-900 dark:text-white">{PRICE}</span><span class="text-sm {P}">one-time, VAT included</span>'
+        f'<span class="text-4xl font-medium tracking-[-0.02em] text-stone-900 tabular-nums dark:text-white">{PRICE}</span><span class="text-sm {P}">one-time, VAT included</span>'
         if show_price
-        else f'<span class="text-4xl font-semibold tracking-tight text-slate-900 dark:text-white">One-time</span><span class="text-sm {P}">no subscription</span>'
+        else f'<span class="text-4xl font-medium tracking-[-0.02em] text-stone-900 tabular-nums dark:text-white">{PRICE}</span><span class="text-sm {P}">one-time, no subscription</span>'
     )
-    return f"""<div class="grid gap-6 md:grid-cols-2">
-      <div class="flex flex-col rounded-2xl border border-slate-200 p-7 dark:border-slate-800">
-        <h3 class="text-lg font-semibold text-slate-900 dark:text-white">SEO Agent Lite</h3>
-        <p class="mt-1 text-sm {P}">Try the approach on a small site.</p>
-        <p class="mt-5 text-4xl font-semibold tracking-tight text-slate-900 dark:text-white">Free</p>
-        <div class="mt-6 flex-1">{tick_list(LITE_FEATURES)}</div>
-        <a href="/download/" {BTN2.replace('px-5', 'px-5 text-center mt-8')}>Download Lite</a>
-      </div>
-      <div class="glow-border relative flex flex-col rounded-2xl border-2 border-blue-500/40 p-7 shadow-xl shadow-blue-600/10 dark:bg-[#040c1f]">
-        <span class="absolute -top-3 left-7 rounded-full bg-blue-600 px-3 py-0.5 text-xs font-medium text-white">Best for client work</span>
-        <h3 class="text-lg font-semibold text-slate-900 dark:text-white">SEO Agent Pro</h3>
+    pro = receipt_card(buy_href) if receipt else f"""<div class="flex flex-col rounded-2xl border border-ember-500/60 bg-white p-7 shadow-[0_8px_24px_rgba(0,0,0,0.06)] dark:bg-stone-900 dark:shadow-none">
+        <div class="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1"><h3 class="text-lg font-medium text-stone-900 dark:text-white">SEO Agent Pro</h3><span class="font-mono text-xs text-ember-700 dark:text-ember-500">Best for client work</span></div>
         <p class="mt-1 text-sm {P}">Client-ready audits for any size of site.</p>
         <p class="mt-5 flex items-baseline gap-2">{pro_price}</p>
         <div class="mt-6 flex-1">{tick_list(PRO_FEATURES, accent=True)}</div>
         <a href="{buy_href}" {BTN.replace('px-5', 'px-5 text-center mt-8')}>{'Buy SEO Agent Pro' if show_price else 'See Pro pricing'}</a>
+      </div>"""
+    return f"""<div class="grid gap-6 md:grid-cols-2 {"md:items-start md:gap-10" if receipt else ""}">
+      <div class="flex flex-col rounded-2xl border border-stone-200 p-7 dark:border-stone-800">
+        <h3 class="text-lg font-medium text-stone-900 dark:text-white">SEO Agent Lite</h3>
+        <p class="mt-1 text-sm {P}">Try the approach on a small site.</p>
+        <p class="mt-5 text-4xl font-medium tracking-[-0.02em] text-stone-900 dark:text-white">Free</p>
+        <div class="mt-6 flex-1">{tick_list(LITE_FEATURES)}</div>
+        <a href="/download/" {BTN2.replace('px-5', 'px-5 text-center mt-8')}>Download Lite</a>
       </div>
+      {pro}
     </div>"""
 
 
@@ -1192,13 +1235,13 @@ def download_page():
         "Free · MIT licensed",
         "Download SEO Agent Lite",
         "Lite runs Snapshot audits and single-page analysis in Claude Code, free. It is the quickest way to see how SEO Agent works before upgrading.",
-        f'<span class="{CHIP} border-emerald-500/30 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300">Lite</span>',
+        f'<span class="{CHIP} border-emerald-500/30 bg-emerald-500/10 text-emerald-800 dark:text-emerald-300">Lite</span>',
     )
     body += section(
         "What Lite includes",
         '<div class="grid gap-6 md:grid-cols-2">'
-        + f'<div class="{CARD}"><h3 class="mb-4 font-semibold text-slate-900 dark:text-white">Included</h3>{tick_list(LITE_FEATURES)}</div>'
-        + f'<div class="{CARD}"><h3 class="mb-4 font-semibold text-slate-900 dark:text-white">Pro only</h3>{tick_list(["Full audits of up to 500 pages", "Client-ready PDF reports", "Content, local, AI search, backlinks, strategy and Google commands", "Focus modes for technical, schema, sitemap, images and hreflang", "Screaming Frog, Ahrefs, Semrush and Sitebulb integrations"], accent=True)}<a href="/pricing/" class="mt-5 inline-block text-sm {LINK}">See Pro pricing</a></div>'
+        + f'<div class="{CARD}"><h3 class="mb-4 font-semibold text-stone-900 dark:text-white">Included</h3>{tick_list(LITE_FEATURES)}</div>'
+        + f'<div class="{CARD}"><h3 class="mb-4 font-semibold text-stone-900 dark:text-white">Pro only</h3>{tick_list(["Full audits of up to 500 pages", "Client-ready PDF reports", "Content, local, AI search, backlinks, strategy and Google commands", "Focus modes for technical, schema, sitemap, images and hreflang", "Screaming Frog, Ahrefs, Semrush and Sitebulb integrations"], accent=True)}<a href="/pricing/" class="mt-5 inline-block text-sm {LINK}">See Pro pricing</a></div>'
         + "</div>",
     )
     body += requirements()
@@ -1252,7 +1295,7 @@ def thanks_page():
 def prose(sections_):
     out = []
     for h, paras in sections_:
-        out.append(f'<h2 class="mt-10 mb-3 text-xl font-semibold tracking-tight text-slate-900 dark:text-white">{e(h)}</h2>')
+        out.append(f'<h2 class="mt-10 mb-3 text-xl font-semibold tracking-tight text-stone-900 dark:text-white">{e(h)}</h2>')
         for para in paras:
             if isinstance(para, list):
                 out.append(f'<div class="mb-4">{ul(para)}</div>')
@@ -1386,16 +1429,16 @@ AUDIT_FORM_KEY = os.environ.get("AUDIT_FORM_KEY", "692c70f3-b95d-40ab-9354-cf5e1
 if AUDIT_FORM_KEY.startswith("REPLACE"):
     print("WARNING: AUDIT_FORM_KEY is not set, so the audit request form will not deliver yet.", file=sys.stderr)
 
-LABEL = "mb-1.5 block text-sm font-medium text-slate-900 dark:text-white"
+LABEL = "mb-1.5 block text-sm font-medium text-stone-900 dark:text-white"
 INPUT = (
-    "w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 "
-    "placeholder:text-slate-400 focus:border-blue-500 focus:outline-2 focus:outline-offset-1 focus:outline-blue-500 "
-    "dark:border-slate-700 dark:bg-slate-900 dark:text-white dark:placeholder:text-slate-500"
+    "w-full rounded-lg border border-stone-300 bg-white px-3.5 py-2.5 text-sm text-stone-900 "
+    "placeholder:text-stone-400 focus:border-ember-500 focus:outline-2 focus:outline-offset-1 focus:outline-ember-500 "
+    "dark:border-stone-700 dark:bg-stone-900 dark:text-white dark:placeholder:text-stone-500"
 )
 WA_BTN_CLS = (
-    "hidden cursor-pointer items-center gap-2 rounded-lg border border-slate-200 px-5 py-2.5 text-sm font-medium "
-    "text-slate-700 transition hover:border-slate-400 dark:border-slate-700 dark:text-slate-300 "
-    "dark:hover:border-slate-500 [.js_&]:inline-flex"
+    "hidden cursor-pointer items-center gap-2 rounded-lg border border-stone-200 px-5 py-2.5 text-sm font-medium "
+    "text-stone-700 transition hover:border-stone-400 dark:border-stone-700 dark:text-stone-300 "
+    "dark:hover:border-stone-500 [.js_&]:inline-flex"
 )
 
 
@@ -1409,7 +1452,7 @@ def audit_request_page():
         <div class="grid gap-8 lg:grid-cols-5">
           <div class="lg:col-span-3">
             <div id="audit-success" tabindex="-1" hidden class="{CARD} border-emerald-500/40 bg-emerald-500/5 dark:border-emerald-400/30">
-              <h3 class="text-lg font-semibold text-slate-900 dark:text-white">Thank you, your request is in</h3>
+              <h3 class="text-lg font-semibold text-stone-900 dark:text-white">Thank you, your request is in</h3>
               <p class="mt-2 {P}">Dan will run the audit and email the results to the address you gave. If you do not hear back in a few working days, check your spam folder or email <a href="mailto:{SUPPORT_EMAIL}" class="{LINK}">{SUPPORT_EMAIL}</a>.</p>
             </div>
             <form id="audit-form" action="{AUDIT_FORM_ENDPOINT}" method="POST" class="{CARD} flex flex-col gap-5">
@@ -1430,7 +1473,7 @@ def audit_request_page():
                 <input id="af-email" name="email" type="email" required autocomplete="email" class="{INPUT}" placeholder="you@example.com" />
               </div>
               <div>
-                <label for="af-message" class="{LABEL}">Anything Dan should know <span class="font-normal text-slate-500 dark:text-slate-400">(optional)</span></label>
+                <label for="af-message" class="{LABEL}">Anything Dan should know <span class="font-normal text-stone-600 dark:text-stone-400">(optional)</span></label>
                 <textarea id="af-message" name="message" rows="4" class="{INPUT}" placeholder="Your goals, competitors, pages you are worried about, or what you have already tried."></textarea>
               </div>
               <p id="audit-error" role="alert" hidden class="rounded-lg border border-red-500/40 bg-red-500/5 p-3 text-sm text-red-700 dark:text-red-300">Sorry, that did not send. Please email <a href="mailto:{SUPPORT_EMAIL}" class="{LINK}">{SUPPORT_EMAIL}</a> with your website address, or message Dan on WhatsApp.</p>
@@ -1442,7 +1485,7 @@ def audit_request_page():
             </form>
           </div>
           <aside class="{CARD} h-fit lg:col-span-2">
-            <h3 class="font-semibold text-slate-900 dark:text-white">What the audit covers</h3>
+            <h3 class="font-semibold text-stone-900 dark:text-white">What the audit covers</h3>
             <div class="mt-4">{ul([
                 "Technical SEO: crawlability, indexing, speed and security",
                 "Content quality and on-page SEO",
@@ -1555,7 +1598,7 @@ AUDIT_CATS = [
     ("Performance", 38), ("AI search", 48), ("Images", 55),
 ]
 AUDIT_SCORE = 48
-SEV = [("Critical", 2, "rose"), ("High", 5, "amber"), ("Medium", 6, "blue"), ("Low", 2, "slate")]
+SEV = [("Critical", 2, "rose"), ("High", 5, "amber"), ("Medium", 6, "blue"), ("Low", 2, "stone")]
 REDACT = '<span class="redact" aria-label="site name hidden">clientwebsite.co.uk</span>'
 
 
@@ -1569,24 +1612,24 @@ SAMPLE_AGENCY = "Example Agency"
 
 def sample_audit_card():
     bars = "".join(
-        f'<div class="grid grid-cols-[7.5rem_1fr_2rem] items-center gap-3 text-xs"><span class="text-slate-500 dark:text-slate-400">{n}</span><span class="h-1.5 overflow-hidden rounded-full bg-slate-200 dark:bg-slate-800"><span class="score-bar tone-{tone(v)} block h-full rounded-full" style="--w:{v}%"></span></span><span class="text-right font-mono text-slate-700 dark:text-slate-300">{v}</span></div>'
+        f'<div class="grid grid-cols-[7.5rem_1fr_2rem] items-center gap-3 text-xs"><span class="text-stone-600 dark:text-stone-400">{n}</span><span class="h-1.5 overflow-hidden rounded-full bg-stone-200 dark:bg-stone-800"><span class="score-bar tone-{tone(v)} block h-full rounded-full" style="--w:{v}%"></span></span><span class="text-right font-mono text-stone-700 dark:text-stone-300">{v}</span></div>'
         for n, v in AUDIT_CATS
     )
     sev_tiles = "".join(
-        f'<div class="rounded-lg bg-{c}-500/10 py-2"><p class="font-semibold text-{c}-600 dark:text-{c}-300">{n}</p><p class="text-slate-500 dark:text-slate-400">{label}</p></div>'
+        f'<div class="rounded-lg bg-{c}-500/10 py-2"><p class="font-medium text-{c}-700 tabular-nums dark:text-{c}-300">{n}</p><p class="text-stone-600 dark:text-stone-400">{label}</p></div>'
         for label, n, c in SEV
     )
-    return f'''<div class="report-card rounded-2xl border border-slate-200 bg-white p-6 shadow-xl shadow-slate-900/5 dark:border-slate-800 dark:bg-[#040c1f] dark:shadow-blue-900/20">
+    return f'''<div class="report-card rounded-2xl border border-stone-200 bg-white p-6 shadow-[0_8px_24px_rgba(0,0,0,0.06)] dark:border-stone-800 dark:bg-stone-900 dark:shadow-none">
             <div class="flex items-start justify-between gap-4">
-              <div><p class="text-xs font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400">SEO audit</p><p class="mt-1 font-semibold text-slate-900 dark:text-white">{REDACT}</p><p class="text-xs text-slate-500 dark:text-slate-400">Events company · Full audit · 40 pages checked</p></div>
+              <div><p class="text-xs text-stone-600 dark:text-stone-400">SEO audit</p><p class="mt-1 font-medium text-stone-900 dark:text-white">{REDACT}</p><p class="text-xs text-stone-600 dark:text-stone-400">Events company · Full audit · 40 pages checked</p></div>
               <div class="relative h-24 w-24 shrink-0">
-                <svg viewBox="0 0 100 100" class="h-24 w-24 -rotate-90" aria-hidden="true"><circle cx="50" cy="50" r="42" fill="none" stroke-width="9" class="stroke-slate-200 dark:stroke-slate-800"/><circle cx="50" cy="50" r="42" fill="none" stroke-width="9" stroke-linecap="round" class="score-ring stroke-amber-500" pathLength="100" style="--score:{AUDIT_SCORE}"/></svg>
-                <span class="absolute inset-0 flex flex-col items-center justify-center"><span class="score-count text-2xl font-semibold text-slate-900 dark:text-white" data-target="{AUDIT_SCORE}">{AUDIT_SCORE}</span><span class="text-[10px] text-slate-500 dark:text-slate-400">/ 100</span></span>
+                <svg viewBox="0 0 100 100" class="h-24 w-24 -rotate-90" aria-hidden="true"><circle cx="50" cy="50" r="42" fill="none" stroke-width="9" class="stroke-stone-200 dark:stroke-stone-800"/><circle cx="50" cy="50" r="42" fill="none" stroke-width="9" stroke-linecap="round" class="score-ring stroke-amber-500" pathLength="100" style="--score:{AUDIT_SCORE}"/></svg>
+                <span class="absolute inset-0 flex flex-col items-center justify-center"><span class="score-count text-2xl font-medium text-stone-900 tabular-nums dark:text-white" data-target="{AUDIT_SCORE}">{AUDIT_SCORE}</span><span class="text-[11px] text-stone-600 dark:text-stone-400">/ 100</span></span>
               </div>
             </div>
             <div class="mt-6 flex flex-col gap-2.5">{bars}</div>
             <div class="mt-6 grid grid-cols-4 gap-2 text-center text-xs">{sev_tiles}</div>
-            <p class="mt-4 text-[11px] text-slate-400 dark:text-slate-500">Test audit of a live site, September 2026. Site name hidden.</p>
+            <p class="mt-4 text-xs text-stone-600 dark:text-stone-400">Test audit of a live site, September 2026. Site name hidden.</p>
           </div>'''
 
 
@@ -1604,17 +1647,17 @@ WL_MARKS = {
 
 WL_COVERS = [
     {"name": "No brand set", "note": "The clean default design", "layout": "band", "mark": "seo", "wordmark": "SEO Agent",
-     "vars": {"bg": "#ffffff", "ink": "#0b1220", "muted": "#64748b", "line": "#e2e8f0", "accent": "#0f766e", "accent2": "#14b8a6", "on-accent": "#ffffff", "ring": "#0f766e", "track": "#e2e8f0", "deco": "linear-gradient(135deg, #0b1220, #0f766e)", "font": "var(--font-inter)"}},
+     "vars": {"bg": "#ffffff", "ink": "#0b1220", "muted": "#64748b", "line": "#e2e8f0", "accent": "#0f766e", "accent2": "#14b8a6", "on-accent": "#ffffff", "ring": "#0f766e", "track": "#e2e8f0", "deco": "linear-gradient(135deg, #0b1220, #0f766e)", "font": "var(--font-sans)"}},
     {"name": "Boutique", "note": "Serif type and a side panel", "layout": "side", "mark": "crest",
      "vars": {"bg": "#fbf7f0", "ink": "#4a1426", "muted": "#8a6f62", "line": "#e8dccb", "accent": "#c8a253", "accent2": "#7a1f3d", "on-accent": "#7a1f3d", "ring": "#c8a253", "track": "rgb(255 255 255 / 0.18)", "deco": "#7a1f3d", "font": "Georgia, 'Times New Roman', serif"}},
     {"name": "Studio", "note": "Minimal, mono and one sharp accent", "layout": "mini", "mark": "dot",
      "vars": {"bg": "#ffffff", "ink": "#111111", "muted": "#6b6b6b", "line": "#111111", "accent": "#2b59ff", "accent2": "#2b59ff", "on-accent": "#ffffff", "ring": "#2b59ff", "track": "#ececec", "deco": "#2b59ff", "font": "ui-monospace, 'SF Mono', Menlo, Consolas, monospace"}},
     {"name": "Executive", "note": "Dark cover with gold detail", "layout": "dark", "mark": "diamond",
-     "vars": {"bg": "#0e1726", "ink": "#f5f1e6", "muted": "#a9b1c2", "line": "rgb(212 175 55 / 0.35)", "accent": "#d4af37", "accent2": "#d4af37", "on-accent": "#0e1726", "ring": "#d4af37", "track": "rgb(255 255 255 / 0.12)", "deco": "radial-gradient(70% 45% at 50% 0%, rgb(212 175 55 / 0.22), transparent 70%)", "font": "var(--font-inter)"}},
+     "vars": {"bg": "#0e1726", "ink": "#f5f1e6", "muted": "#a9b1c2", "line": "rgb(212 175 55 / 0.35)", "accent": "#d4af37", "accent2": "#d4af37", "on-accent": "#0e1726", "ring": "#d4af37", "track": "rgb(255 255 255 / 0.12)", "deco": "radial-gradient(70% 45% at 50% 0%, rgb(212 175 55 / 0.22), transparent 70%)", "font": "var(--font-sans)"}},
     {"name": "Bold", "note": "Big shapes and warm colours", "layout": "bold", "mark": "bars",
      "vars": {"bg": "#fff4ec", "ink": "#1d1d1f", "muted": "#6e5b52", "line": "#f3d3c2", "accent": "#ff5a36", "accent2": "#ffc53d", "on-accent": "#ffffff", "ring": "#ffffff", "track": "rgb(255 255 255 / 0.3)", "deco": "#ff5a36", "font": "'Arial Black', 'Helvetica Neue', Arial, sans-serif"}},
     {"name": "Soft", "note": "Pastel gradient and rounded cards", "layout": "soft", "mark": "bloom",
-     "vars": {"bg": "linear-gradient(160deg, #ede9fe, #e0f2fe 55%, #dcfce7)", "ink": "#312e81", "muted": "#6366a0", "line": "#e4e2f5", "accent": "#8b5cf6", "accent2": "#38bdf8", "on-accent": "#ffffff", "ring": "#10b981", "track": "#e9e7f7", "deco": "#ffffff", "font": "'Trebuchet MS', 'Avenir Next', var(--font-inter)"}},
+     "vars": {"bg": "linear-gradient(160deg, #ede9fe, #e0f2fe 55%, #dcfce7)", "ink": "#312e81", "muted": "#6366a0", "line": "#e4e2f5", "accent": "#8b5cf6", "accent2": "#38bdf8", "on-accent": "#ffffff", "ring": "#10b981", "track": "#e9e7f7", "deco": "#ffffff", "font": "'Trebuchet MS', 'Avenir Next', var(--font-sans)"}},
 ]
 
 
@@ -1634,7 +1677,7 @@ def wl_cover(cv, n):
         f'<circle cx="50" cy="50" r="42" fill="none" stroke="var(--wl-ring)" stroke-width="9" stroke-linecap="round" pathLength="100" stroke-dasharray="{AUDIT_SCORE} 100" transform="rotate(-90 50 50)"/></svg>'
     )
     return f"""<figure class="wl-slide" role="group" aria-roledescription="slide" aria-label="{n} of {len(WL_COVERS)}: {e(cv['name'])}">
-            <div class="wl-sheet"><div class="wl-cover wl-{cv['layout']}" style="{style}">
+            <div class="wl-sheet" role="img" aria-label="Example report cover in the {e(cv['name'])} style: health score {AUDIT_SCORE} out of 100, 15 issues found, 2 critical, 40 pages checked. Agency and site names are hidden."><div class="wl-cover wl-{cv['layout']}" style="{style}">
               <div class="wl-deco" aria-hidden="true"></div><div class="wl-deco2" aria-hidden="true"></div>
               <div class="wl-logo" role="img" aria-label="{e(logo_label)}">{WL_MARKS[cv['mark']]}{word_html}</div>
               <div class="wl-title"><p class="wl-kicker">SEO audit report</p><p class="wl-site"><span class="wl-blur" aria-label="site name hidden">clientwebsite.co.uk</span></p><p class="wl-date">Full audit · 30 September 2026</p></div>
@@ -1642,126 +1685,398 @@ def wl_cover(cv, n):
               <div class="wl-stats"><div><b>15</b><span>issues found</span></div><div><b>2</b><span>critical</span></div><div><b>40</b><span>pages checked</span></div></div>
               <div class="wl-foot">{by}<span>Confidential</span></div>
             </div></div>
-            <figcaption class="mt-3 flex items-center justify-between gap-3 text-sm"><span><span class="block font-medium text-slate-900 dark:text-white">{e(cv['name'])}</span><span class="block text-xs text-slate-500 dark:text-slate-400">{e(cv['note'])}</span></span><span class="flex shrink-0 gap-1" aria-hidden="true">{"".join(f'<i class="h-3.5 w-3.5 rounded-full ring-1 ring-slate-900/10 dark:ring-white/20" style="background:{sw}"></i>' for sw in swatches)}</span></figcaption>
+            <figcaption class="mt-3 flex items-center justify-between gap-3 text-sm"><span><span class="block font-medium text-stone-900 dark:text-white">{e(cv['name'])}</span><span class="block text-xs text-stone-600 dark:text-stone-400">{e(cv['note'])}</span></span><span class="flex shrink-0 gap-1" aria-hidden="true">{"".join(f'<i class="h-3.5 w-3.5 rounded-full ring-1 ring-stone-900/10 dark:ring-white/20" style="background:{sw}"></i>' for sw in swatches)}</span></figcaption>
           </figure>"""
 
 
 def brand_gallery():
     slides = "".join(wl_cover(cv, n) for n, cv in enumerate(WL_COVERS, 1))
-    arrow = lambda d, label, path: f'<button type="button" class="wl-nav flex h-9 w-9 items-center justify-center rounded-full border border-slate-200 text-slate-600 transition hover:border-slate-400 disabled:opacity-40 dark:border-slate-700 dark:text-slate-300 dark:hover:border-slate-500" data-dir="{d}" aria-label="{label}"><svg class="h-4 w-4" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="{path}"/></svg></button>'
+    arrow = lambda d, label, path: f'<button type="button" class="wl-nav flex h-11 w-11 items-center justify-center rounded-full border border-stone-200 text-stone-600 transition hover:border-stone-400 disabled:opacity-40 dark:border-stone-700 dark:text-stone-300 dark:hover:border-stone-500" data-dir="{d}" aria-label="{label}"><svg class="h-4 w-4" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="{path}"/></svg></button>'
     return f"""<div class="wl-gallery" aria-roledescription="carousel" aria-label="Example report covers in different brands">
           <div class="wl-track" tabindex="0">{slides}</div>
           <div class="mt-2 flex items-center justify-between gap-4">
-            <p class="text-xs text-slate-500 dark:text-slate-400">Illustrative covers from one audit, for made-up agencies. Names and logos are blurred.</p>
+            <p class="text-xs text-stone-600 dark:text-stone-400">Illustrative covers from one audit, for made-up agencies. Names and logos are blurred.</p>
             <div class="flex shrink-0 gap-2">{arrow(-1, "Previous cover", "M10 3 5 8l5 5")}{arrow(1, "Next cover", "m6 3 5 5-5 5")}</div>
           </div>
         </div>"""
 
 
+# ---------------------------------------------------------------- homepage bento, compare slider and receipt
+# Small dark "screens" that sketch what each command produces. Decorative, so hidden from screen readers.
+# .bva elements animate once when the visual scrolls into view (style.css), --d is the delay in ms.
+BV = "bv flex h-32 flex-col justify-center gap-1 overflow-hidden rounded-lg border border-white/10 bg-stone-950 px-4 font-mono text-[11px] leading-5 text-stone-300"
+BV_OK = '<span class="text-[#4cc38a]">✓</span>'
+BV_BAD = '<span class="text-[#ff8f8f]">✗</span>'
+
+
+def bento_visual(slug):
+    if slug == "audit":
+        bars = "".join(
+            f'<div class="{"hidden lg:grid" if i > 3 else "grid"} grid-cols-[1fr_1.5rem] items-center gap-2 sm:grid-cols-[6.75rem_1fr_1.5rem]"><span class="hidden truncate text-stone-400 sm:block">{n}</span><span class="h-1.5 overflow-hidden rounded-full bg-white/10"><span class="score-bar tone-{tone(v)} block h-full rounded-full" style="--w:{v}%"></span></span><span class="text-right text-stone-200">{v}</span></div>'
+            for i, (n, v) in enumerate(AUDIT_CATS)
+        )
+        return f"""<div class="{BV} report-card flex-row items-center gap-5 lg:h-auto lg:min-h-64 lg:flex-1 lg:px-6" aria-hidden="true">
+            <div class="relative h-24 w-24 shrink-0 lg:h-28 lg:w-28">
+              <svg viewBox="0 0 100 100" class="h-full w-full -rotate-90"><circle cx="50" cy="50" r="42" fill="none" stroke="rgb(255 255 255 / 0.12)" stroke-width="9"/><circle cx="50" cy="50" r="42" fill="none" stroke="#f59e0b" stroke-width="9" stroke-linecap="round" class="score-ring" pathLength="100" style="--score:{AUDIT_SCORE}"/></svg>
+              <span class="absolute inset-0 flex flex-col items-center justify-center"><span class="score-count font-sans text-2xl font-medium text-white tabular-nums" data-target="{AUDIT_SCORE}">{AUDIT_SCORE}</span><span class="text-stone-400">/ 100</span></span>
+            </div>
+            <div class="flex min-w-0 flex-1 flex-col gap-1.5">{bars}</div>
+          </div>"""
+    if slug == "analyse":
+        rows = [(BV_OK, "title", "54 chars"), (BV_BAD, "canonical", "missing"), (BV_OK, "h1", "1 found"), (BV_BAD, "schema", "none")]
+        inner = "".join(f'<p class="bva bva-fade grid grid-cols-[1rem_5rem_1fr]" style="--d:{i * 140}">{m}<span>{k}</span><span class="text-stone-400">{v}</span></p>' for i, (m, k, v) in enumerate(rows))
+        return f'<div class="{BV}" aria-hidden="true">{inner}</div>'
+    if slug == "content":
+        cols = [("Exp", 72, "good"), ("Expt", 46, "warn"), ("Auth", 58, "warn"), ("Trust", 84, "good")]
+        inner = "".join(f'<div class="flex h-full flex-1 flex-col items-center justify-end gap-1"><i class="bva bva-rise tone-{t} block w-full rounded-sm" style="height:{h}%;--d:{i * 120}"></i><span class="text-stone-400">{n}</span></div>' for i, (n, h, t) in enumerate(cols))
+        return f'<div class="{BV} flex-row items-end gap-3 py-3" aria-hidden="true">{inner}</div>'
+    if slug == "local":
+        dots = []
+        for y in range(5):
+            for x in range(5):
+                d = max(abs(x - 2), abs(y - 2))
+                colour = "bg-ember-500" if d == 0 else "bg-[#3fa877]" if d == 1 else "bg-[#e5484d]" if abs(x - 2) == abs(y - 2) else "bg-[#f59e0b]"
+                dots.append(f'<i class="bva bva-pop block h-2.5 w-2.5 rounded-full {colour}" style="--d:{d * 180 + (x + y) * 25}"></i>')
+        return f'<div class="{BV} flex-row items-center gap-4" aria-hidden="true"><div class="grid shrink-0 grid-cols-5 gap-1.5">{"".join(dots)}</div><div class="min-w-0"><p>Map pack</p><p class="text-stone-400">5 × 5 grid</p></div></div>'
+    if slug == "geo":
+        rows = [("AI Overviews", True), ("ChatGPT search", False), ("Perplexity", True), ("Copilot", False)]
+        chip = lambda ok: f'<span class="rounded px-1.5 {"bg-[#3fa877]/20 text-[#7fdcae]" if ok else "bg-white/10 text-stone-300"}">{"cited" if ok else "not cited"}</span>'
+        inner = "".join(f'<p class="bva bva-fade flex items-center justify-between gap-3" style="--d:{i * 140}"><span class="truncate">{n}</span>{chip(ok)}</p>' for i, (n, ok) in enumerate(rows))
+        return f'<div class="{BV} sm:grid sm:grid-cols-2 sm:content-center sm:gap-x-8 sm:gap-y-2" aria-hidden="true">{inner}</div>'
+    if slug == "backlinks":
+        nodes = [(14, 16, 0), (106, 14, 0), (112, 58, 1), (62, 72, 0), (10, 60, 0), (60, 8, 0)]
+        lines = "".join(f'<line x1="60" y1="40" x2="{x}" y2="{y}" pathLength="1" class="bva bva-draw" style="--d:{i * 110}" stroke="{"#e5484d" if bad else "#78716c"}" stroke-width="1.5"/>' for i, (x, y, bad) in enumerate(nodes))
+        outer = "".join(f'<circle cx="{x}" cy="{y}" r="4.5" class="bva bva-pop" style="--d:{i * 110 + 250}" fill="{"#e5484d" if bad else "#d6d3d1"}"/>' for i, (x, y, bad) in enumerate(nodes))
+        return f'<div class="{BV} flex-row items-center gap-4" aria-hidden="true"><svg viewBox="0 0 122 80" class="h-16 w-24 shrink-0">{lines}{outer}<circle cx="60" cy="40" r="7" fill="#ff6a3d"/></svg><div class="min-w-0 whitespace-nowrap"><p>6 links</p><p class="text-[#ff8f8f]">1 toxic</p></div></div>'
+    if slug == "strategy":
+        rows = [("Week 1", 0, 28, "#e5484d"), ("Weeks 2-3", 22, 34, "#f59e0b"), ("Month 2", 50, 34, "#3b82f6"), ("Ongoing", 78, 22, "#3fa877")]
+        inner = "".join(f'<p class="grid grid-cols-[4.75rem_1fr] items-center gap-2"><span class="text-stone-400">{n}</span><span><i class="bva bva-grow block h-2 rounded-sm" style="margin-left:{o}%;width:{w}%;background:{col};--d:{i * 150}"></i></span></p>' for i, (n, o, w, col) in enumerate(rows))
+        return f'<div class="{BV} gap-1.5" aria-hidden="true">{inner}</div>'
+    # google
+    return f'<div class="{BV} gap-2" aria-hidden="true"><p class="flex justify-between"><span>Search Console</span><span class="text-stone-400">clicks</span></p><svg viewBox="0 0 200 50" preserveAspectRatio="none" class="h-12 w-full"><path d="M0 42 L22 38 L44 40 L66 30 L88 33 L110 22 L132 26 L154 14 L176 17 L200 6" pathLength="1" class="bva bva-draw" style="--d:100" fill="none" stroke="#ff6a3d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/></svg></div>'
+
+
+def bento_commands():
+    """Homepage commands as a bento grid: a side-scrolling row on phones, a tiled grid from sm up."""
+    order = ["audit", "analyse", "content", "local", "backlinks", "geo", "strategy", "google"]
+    span = {"audit": "sm:col-span-2 lg:row-span-2", "geo": "sm:col-span-2"}
+    tiles = "".join(
+        f"""<li class="flex w-[82%] shrink-0 snap-start sm:w-auto {span.get(slug, "")}" style="--i:{i}"><a href="/commands/{slug}/" class="bento-tile flex w-full flex-col gap-4 rounded-2xl border border-stone-200 bg-white p-4 transition-[border-color,transform,box-shadow] duration-200 hover:-translate-y-0.5 hover:border-ember-500/60 hover:shadow-[0_12px_28px_-12px_rgba(28,25,23,0.25)] sm:p-5 dark:border-stone-800 dark:bg-stone-900 dark:hover:shadow-none {FOCUS}">
+          {bento_visual(slug)}
+          <span class="flex flex-1 flex-col items-start gap-1.5 {"lg:flex-none" if slug == "audit" else ""}"><span class="font-mono text-sm text-stone-900 dark:text-white">{e(BY_SLUG[slug]["cmd"])}</span><span class="text-sm {P}">{e(BY_SLUG[slug]["short"])}</span><span class="mt-auto pt-1.5">{tier_tag(BY_SLUG[slug], small=True)}</span></span>
+        </a></li>"""
+        for i, slug in enumerate(order)
+    )
+    return f"""<ul class="bento -mx-6 flex snap-x snap-mandatory gap-4 overflow-x-auto px-6 pb-3 sm:mx-0 sm:grid sm:grid-cols-2 sm:overflow-visible sm:px-0 sm:pb-0 lg:grid-cols-4" tabindex="0" aria-label="The eight commands">{tiles}</ul>
+        <p class="mt-3 text-xs text-stone-600 dark:text-stone-400">Illustrative previews. Real output reports what is found on your site.</p>"""
+
+
+def compare_slider():
+    """One finding shown two ways. A range input drives --pos (main.js), so it works by keyboard and touch."""
+    sev = lambda label, colour: f'<span class="rounded px-1.5 py-0.5 font-mono text-[11px] {colour}">{label}</span>'
+    label = "absolute top-3 rounded-full px-2.5 py-0.5 font-mono text-[11px]"
+    raw_lines = [
+        "## SEO audit summary", "",
+        "- Your robots.txt file may have issues.", "  Consider reviewing it.",
+        "- Some pages have duplicate titles.", "  Unique titles are a best practice.",
+        "- Consider adding canonical tags.",
+        "- Improve page speed for better rankings.",
+        "- Add schema markup where relevant.", "",
+        "Overall: needs improvement.",
+    ]
+    raw = "".join(f'<p class="min-h-6">{e(l)}</p>' for l in raw_lines)
+    code_cls = "mt-2 block rounded bg-stone-100 px-2 py-1 font-mono text-[11px] text-stone-800 dark:bg-stone-800 dark:text-stone-200"
+    return f"""<figure class="compare lg:order-first" style="--pos:38%">
+            <div class="compare-stage relative h-[27rem] overflow-hidden lg:h-[24rem] rounded-2xl border border-stone-200 shadow-[0_8px_24px_rgba(0,0,0,0.06)] select-none dark:border-stone-800 dark:shadow-none">
+              <div class="absolute inset-0 bg-stone-100 px-5 pt-12 font-mono text-xs leading-6 text-stone-600 dark:bg-stone-950 dark:text-stone-400">
+                <span class="{label} left-3 bg-stone-200 text-stone-700 dark:bg-stone-800 dark:text-stone-300">Typical raw output</span>
+                {raw}
+              </div>
+              <div class="compare-pro absolute inset-0 bg-white px-5 pt-12 text-sm dark:bg-stone-900">
+                <span class="{label} right-3 bg-ember-500 text-stone-950">SEO Agent Pro</span>
+                <div class="rounded-xl border border-stone-200 p-4 dark:border-stone-700">
+                  <p class="flex flex-wrap items-center gap-2 font-medium text-stone-900 dark:text-white">{sev("Critical", "bg-rose-500/15 text-rose-800 dark:text-rose-300")}robots.txt serves the homepage</p>
+                  <code class="{code_cls}">GET /robots.txt → 200 · text/html</code>
+                  <p class="mt-2 text-[13px] leading-5 {P}"><b class="font-medium text-stone-900 dark:text-white">Impact</b> Search engines receive a web page instead of crawl rules, so nothing points to the 246-URL sitemap.</p>
+                  <p class="mt-1.5 text-[13px] leading-5 {P}"><b class="font-medium text-stone-900 dark:text-white">Fix</b> Serve a plain-text robots.txt that references /sitemap.xml.</p>
+                </div>
+                <div class="mt-3 rounded-xl border border-stone-200 p-4 dark:border-stone-700">
+                  <p class="flex flex-wrap items-center gap-2 font-medium text-stone-900 dark:text-white">{sev("High", "bg-amber-500/20 text-amber-900 dark:text-amber-300")}One title shared by 9 pages</p>
+                  <code class="{code_cls}">"Gallery | Corporate Events…" ×9</code>
+                  <p class="mt-2 text-[13px] leading-5 {P}"><b class="font-medium text-stone-900 dark:text-white">Fix</b> Write a unique title and description for each gallery.</p>
+                </div>
+              </div>
+              <input type="range" min="0" max="100" value="38" class="compare-range" aria-label="Compare typical raw output with an SEO Agent Pro finding" />
+              <div class="compare-handle" aria-hidden="true"><span><svg class="h-4 w-4" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4 2.5 8 6 12M10 4l3.5 4L10 12"/></svg></span></div>
+            </div>
+            <figcaption class="mt-3 text-xs text-stone-600 dark:text-stone-400">Illustrative. Drag the handle to compare the same findings written two ways.</figcaption>
+          </figure>"""
+
+
+def findings_ticker():
+    """Two rows of findings and fixes drifting in opposite directions. Decorative: the same findings are
+    in the report sections, so the strip is hidden from screen readers. Each row holds its items twice
+    so the loop is seamless."""
+    chip = {"Critical": "bg-rose-500/20 text-rose-300", "High": "bg-amber-500/20 text-amber-300", "Medium": "bg-blue-500/20 text-blue-300"}
+    found = [
+        ("Critical", "robots.txt serves the homepage"), ("High", "One title shared by 9 pages"), ("Medium", "28 images with no width or height"),
+        ("Critical", "No canonical tags on 40 pages"), ("High", "Internal links mix http and https"), ("Medium", "Share image URL is missing https://"),
+        ("High", "No LocalBusiness schema"), ("Medium", "11 thin pages"),
+    ]
+    fixes = [
+        "Serve a plain-text robots.txt", "Write a unique title for each gallery", "Add width and height to images", "Add a self-referencing canonical",
+        "Point every internal link at https://www", "Add LocalBusiness schema", "Compress 2.8 MB of images", "Re-audit monthly",
+    ]
+    row1 = "".join(f'<span><i class="rounded px-1.5 not-italic {chip[sv]}">{sv}</i>{e(t)}</span>' for sv, t in found)
+    row2 = "".join(f'<span><i class="text-[#4cc38a] not-italic">✓</i>{e(t)}</span>' for t in fixes)
+    return f"""
+      <div class="ticker" aria-hidden="true">
+        <div class="ticker-row"><div>{row1}</div><div>{row1}</div></div>
+        <div class="ticker-row"><div>{row2}</div><div>{row2}</div></div>
+      </div>"""
+
+
+def integration_hub():
+    """Homepage integrations as a hub: tool logos wired into the SEO Agent mark, with data pulsing inwards.
+    The diagram is decorative; the list beside it carries the names and descriptions."""
+    spots = [(64, 84), (336, 84), (64, 300), (336, 300)]
+    lines, pulses, nodes, rows = [], [], [], []
+    for i, (x, (px, py)) in enumerate(zip(INTEGRATIONS, spots)):
+        src = next((f'/assets/integrations/{x["logo"]}.{ext}' for ext in ("svg", "png") if os.path.exists(os.path.join(SRC, "public", "assets", "integrations", f'{x["logo"]}.{ext}'))), "")
+        img = lambda size: f'<img src="{src}" alt="" width="{size}" height="{size}" loading="lazy" class="object-contain" style="width:{size}px;height:{size}px">' if src else ""
+        lines.append(f'<line class="hub-line" data-hub="{i}" x1="{px}" y1="{py}" x2="200" y2="200"/>')
+        pulses += [f'<circle class="hub-pulse" cx="{px}" cy="{py}" r="3.5" style="--tx:{200 - px}px;--ty:{200 - py}px;--d:{i * 450 + k * 1300}"/>' for k in range(2)]
+        nodes.append(f'<div class="hub-node absolute flex -translate-x-1/2 -translate-y-7 flex-col items-center gap-1.5" data-hub="{i}" style="left:{px / 4}%;top:{py / 4}%"><span class="flex h-14 w-14 items-center justify-center rounded-xl bg-white shadow-[0_6px_16px_rgba(28,25,23,0.12)] ring-1 ring-stone-900/10 transition-transform duration-200 dark:shadow-none">{img(34)}</span><span class="text-xs font-medium whitespace-nowrap text-stone-900 dark:text-white">{e(x["name"])}</span></div>')
+        rows.append(f'<li class="hub-row -mx-3 flex gap-4 rounded-xl p-3 transition-colors" data-hub="{i}"><span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-white ring-1 ring-stone-900/10 dark:ring-white/10">{img(24)}</span><div><div class="flex flex-wrap items-center gap-x-3 gap-y-1"><h3 class="font-medium text-stone-900 dark:text-white">{e(x["name"])}</h3><span class="{BADGE}">{e(x["badge"])}</span></div><p class="mt-1 text-sm {P}">{e(x["short"])}</p></div></li>')
+    return f"""<div class="grid items-center gap-x-16 gap-y-10 lg:grid-cols-2">
+          <div>
+            <p class="{EYEBROW}">Works with your SEO stack</p>
+            <h2 class="mt-4 {H_SECTION}">Plug in the tools you already use</h2>
+            <p class="mt-5 text-lg {P}">Use the crawler and data tools your team already pays for. Crawl faster, use less of Claude's context and put trusted data in front of the client.</p>
+            <ul class="mt-6 flex flex-col gap-1">{"".join(rows)}</ul>
+            <p class="mt-2 text-sm"><a href="/integrations/" class="inline-block py-3 {LINK}">See how the integrations work</a></p>
+          </div>
+          <div class="hub relative mx-auto aspect-square w-full max-w-md lg:order-first" aria-hidden="true">
+            <svg viewBox="0 0 400 400" class="absolute inset-0 h-full w-full" fill="none">
+              <circle class="hub-ring" cx="200" cy="200" r="70"/><circle class="hub-ring hub-ring-2" cx="200" cy="200" r="124"/>
+              {"".join(lines)}{"".join(pulses)}
+            </svg>
+            <div class="hub-core absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2">{MARK_SVG.format(cls="h-[4.5rem] w-[4.5rem] rounded-2xl ring-1 ring-white/15")}</div>
+            {"".join(nodes)}
+          </div>
+        </div>"""
+
+
+def receipt_card(buy_href="/pricing/#buy"):
+    """Pro as a till receipt. Paper stays white in both themes, so no dark: classes inside it."""
+    row = lambda k, v, cls="": f'<p class="flex justify-between gap-4 {cls}"><span>{k}</span><span class="tabular-nums">{v}</span></p>'
+    rule = '<div class="my-3 border-t border-dashed border-stone-400" aria-hidden="true"></div>'
+    items = "".join(
+        f'<li class="flex gap-2"><span aria-hidden="true">+</span><span>{i}</span></li>'
+        for i in [
+            "All 8 commands and every mode",
+            "Full audits of up to 500 pages",
+            "PDF reports in your own branding",
+            "Use it for client work",
+            "Up to 3 of your computers",
+            "Direct access to Dan, the creator",
+        ]
+    )
+    return f"""<div class="receipt-wrap relative mx-auto w-full max-w-sm">
+        <div class="receipt-slot" aria-hidden="true"></div>
+        <div class="receipt-clip"><div class="receipt-swing relative">
+        <div class="receipt flex flex-col bg-white px-7 pt-7 pb-9 font-mono text-[13px] leading-6 text-stone-700">
+          <p class="flex items-center gap-2 font-semibold tracking-[0.12em] text-stone-950">{MARK_SVG.format(cls="h-6 w-6 rounded-md")}SEO AGENT</p>
+          <p class="mt-1 text-xs text-stone-600">claudeseo.co.uk</p>
+          {rule}
+          <h3 class="flex justify-between gap-4 font-semibold text-stone-950"><span>1 x SEO Agent Pro</span><span class="tabular-nums">{PRICE}.00</span></h3>
+          <ul class="mt-1 flex flex-col text-xs leading-5 text-stone-600">{items}</ul>
+          {rule}
+          {row("Subscription", "£0.00")}
+          {row("3.x updates", "included")}
+          {row("VAT", "included")}
+          {rule}
+          {row("TOTAL", f"{PRICE}.00", "text-xl font-semibold text-stone-950")}
+          <p class="text-xs text-stone-600">Paid once. No renewal.</p>
+          <a href="{buy_href}" {BTN.replace('px-5', 'px-5 text-center mt-6 font-sans')}>See Pro pricing</a>
+          <div class="receipt-barcode mt-6" aria-hidden="true"></div>
+        </div>
+        <div class="stamp" aria-hidden="true"><span class="text-[10px] font-semibold tracking-[0.02em]">ONE-TIME</span><span class="text-[8px] tracking-[0.1em]">PAYMENT</span></div>
+        </div></div>
+      </div>"""
+
+
 # ---------------------------------------------------------------- home
 def home_page():
-    rows = "".join(
-        f'<tr class="border-b border-slate-200 last:border-0 dark:border-slate-800"><td class="block px-5 pt-3 pb-0.5 font-mono text-slate-900 sm:table-cell sm:w-64 sm:py-3 sm:whitespace-nowrap dark:text-white"><a href="/commands/{x["slug"]}/" class="underline decoration-slate-300 underline-offset-4 hover:decoration-slate-900 dark:decoration-slate-600 dark:hover:decoration-white">{e(x["cmd"])}</a></td><td class="block px-5 pt-0.5 pb-3 text-slate-600 sm:table-cell sm:py-3 dark:text-slate-400">{e(x["short"])}</td><td class="hidden px-5 py-3 text-right sm:table-cell">{tier_tag(x)}</td></tr>'
-        for x in COMMANDS
-    )
+    def intro(label, title, lead="", center=False):
+        """Mono prompt label, serif headline and an optional lead, as each homepage section opens."""
+        box = "mx-auto items-center text-center" if center else ""
+        lead_html = f'<p class="mt-5 max-w-2xl text-lg {P}">{lead}</p>' if lead else ""
+        return f'<div class="mb-12 flex flex-col {box}"><p class="{EYEBROW}">{e(label)}</p><h2 class="mt-4 max-w-3xl {H_SECTION}">{e(title)}</h2>{lead_html}</div>'
+
+    # Large faint serif numerals on panels, as on a printed spec sheet.
+    numeral = lambda n, size="text-6xl": f'<span class="font-display {size} leading-none text-ember-200 tabular-nums dark:text-ember-900" aria-hidden="true">{n:02d}</span>'
+
     body = f"""
-      <section class="relative isolate flex flex-col items-center gap-6 overflow-hidden py-20 text-center sm:py-28">
-        <canvas id="snake-canvas" class="pointer-events-none absolute inset-0 -z-10 h-full w-full" aria-hidden="true"></canvas>
-        <span class="rounded-full border border-slate-200 bg-white/70 px-3 py-1 text-xs font-medium text-slate-500 dark:border-slate-700 dark:bg-slate-950/70 dark:text-slate-400">One-time payment &middot; Runs locally &middot; Client-ready audits</span>
-        <h1 class="max-w-2xl text-4xl font-semibold tracking-tight text-slate-900 sm:text-5xl dark:text-white">Your SEO team, in the terminal</h1>
-        <p class="max-w-xl text-lg text-slate-600 dark:text-slate-400">SEO Agent turns Claude Code into a full SEO department. Eight commands run specialist agents that crawl a site, diagnose technical, content and AI search issues, then hand you a health score, a prioritised action plan and a report ready to send to a client.</p>
-        <div class="flex flex-wrap items-center justify-center gap-3 pt-2">
+      <section class="relative isolate flex flex-col items-center pt-20 pb-24 text-center sm:pt-28">
+        <canvas id="snake-canvas" class="pointer-events-none absolute inset-y-0 left-1/2 -z-10 h-full w-screen -translate-x-1/2 [mask-image:linear-gradient(to_bottom,#000_40%,transparent_85%)]" aria-hidden="true"></canvas>
+        <p class="{EYEBROW}">SEO audits in Claude Code</p>\n        <h1 class="mt-6 max-w-4xl font-display text-5xl leading-[1.02] font-normal tracking-[-0.02em] text-balance text-stone-950 sm:text-7xl lg:text-[5.5rem] dark:text-white">Your SEO team, in the terminal</h1>
+        <p class="mt-6 max-w-xl text-lg leading-8 text-stone-600 dark:text-stone-400">Eight Claude Code commands that audit a website from your own computer, covering technical SEO, content and AI search, and write it all up as a scored report ready for a client</p>
+        <div class="mt-8 flex flex-wrap items-center justify-center gap-3">
           <a href="/pricing/" {BTN}>Get Pro</a>
           <a href="/download/" {BTN2}>Try Lite free</a>
         </div>
-        {proof_strip()}
-        <figure class="w-full max-w-5xl pt-6">
+        <figure class="mt-16 w-full">
           <picture>
             <source media="(min-width: 768px)" srcset="/assets/brand/seo-agent-hero.svg">
-            <img src="/assets/brand/seo-agent-hero-static.png" width="1200" height="420" alt="SEO Agent audits a website, fixing noindex, 404 errors, toxic links and slow pages while the site climbs in Google" class="h-auto w-full rounded-2xl shadow-2xl shadow-slate-900/20">
+            <img src="/assets/brand/seo-agent-hero-static.png" width="1200" height="420" alt="SEO Agent audits a website, fixing noindex, 404 errors, toxic links and slow pages while the site climbs in Google" class="h-auto w-full rounded-2xl shadow-[0_8px_24px_rgba(0,0,0,0.08)] ring-1 ring-stone-900/10 dark:shadow-none dark:ring-white/10">
           </picture>
-          <figcaption class="mt-3 text-center text-xs text-slate-500 dark:text-slate-400">Illustrative. Rankings depend on far more than an audit.</figcaption>
+          <figcaption class="mt-3 text-center text-xs text-stone-600 dark:text-stone-400">Illustrative. Rankings depend on far more than an audit.</figcaption>
         </figure>
+        <div class="mt-16 w-full">{proof_strip(note=False)}</div>
       </section>
-      <section class="reveal -mt-6 pb-20" aria-label="Example audit run">
-        <div class="terminal mx-auto max-w-3xl overflow-hidden rounded-2xl border border-slate-800 bg-[#030712] text-left shadow-2xl shadow-blue-900/30">
-          <div class="flex items-center gap-3 border-b border-slate-800 bg-[#040c1f] px-4 py-2.5">
-            <span class="flex gap-1.5" aria-hidden="true"><span class="h-3 w-3 rounded-full bg-rose-400/80"></span><span class="h-3 w-3 rounded-full bg-amber-400/80"></span><span class="h-3 w-3 rounded-full bg-emerald-400/80"></span></span>
-            <span class="font-mono text-xs text-slate-400">claude · seo agent pro</span>
-            <button type="button" class="terminal-replay ml-auto rounded-md border border-slate-700 px-2 py-0.5 font-mono text-[11px] text-slate-300 hover:border-slate-500">replay</button>
+      <div class="band band-sand">
+      <section class="pin-fallback reveal pb-24" aria-label="Example audit run">
+        <div class="terminal mx-auto max-w-3xl overflow-hidden rounded-2xl border border-stone-800 bg-stone-950 text-left shadow-[0_24px_48px_-24px_rgba(28,25,23,0.45)] dark:shadow-none">
+          <div class="flex items-center gap-3 border-b border-stone-800 bg-stone-900 pr-2 pl-4">
+            <span class="flex gap-1.5" aria-hidden="true"><span class="h-3 w-3 rounded-full bg-stone-700"></span><span class="h-3 w-3 rounded-full bg-stone-700"></span><span class="h-3 w-3 rounded-full bg-stone-700"></span></span>
+            <span class="font-mono text-xs text-stone-400">claude · seo agent pro</span>
+            <button type="button" class="terminal-replay group ml-auto inline-flex min-h-11 cursor-pointer items-center px-2"><span class="rounded-md border border-stone-700 px-2 py-0.5 font-mono text-[11px] text-stone-300 transition-colors group-hover:border-stone-500 group-hover:text-white">replay</span></button>
           </div>
-          <div id="terminal-demo" class="terminal-body font-mono text-[12.5px] leading-6 text-slate-200 sm:text-sm" aria-live="off"></div>
+          <div id="terminal-demo" class="terminal-body font-mono text-[12.5px] leading-6 text-stone-200 sm:text-sm" aria-live="off"></div>
         </div>
-        <p class="mt-3 text-center text-xs text-slate-500 dark:text-slate-400">Illustrative run on a demo site. Real audits take longer and report the actual pages found.</p>
+        <p class="mt-3 text-center text-xs text-stone-600 dark:text-stone-400">Illustrative run on a demo site. Real audits take longer and report the actual pages found.</p>
       </section>"""
-    body += section(
-        "How it works",
-        steps(
-            [
-                ("Install", f'Add SEO Agent to Claude Code in a few minutes. <a href="/install/" class="{LINK}">Install guide</a>.'),
-                ("Run an audit", f"Type {c('/seo audit https://client-site.com')}. Specialist agents crawl and check the site in parallel."),
-                ("Review the findings", "Every issue comes with the affected URLs and the values found, ranked Critical to Low."),
-                ("Send the report", "Hand the client a PDF in your own branding, with a health score, action plan and roadmap."),
-            ]
+    # ---- How it works: white panels on sand, each opening with a small piece
+    # of the real product. The visuals are dark objects in both themes.
+    MV = "flex h-32 flex-col justify-center gap-1 overflow-hidden rounded-md border border-white/10 bg-stone-950 px-4 font-mono text-xs leading-5 text-stone-300"
+    ok = '<span class="text-[#4cc38a]">✓</span>'
+    sev = lambda label, colour: f'<span class="w-[4.5rem] shrink-0 rounded px-1.5 text-center text-[11px] {colour}">{label}</span>'
+    agent = lambda mark, name, note: f'<p class="grid grid-cols-[1rem_7.5rem_1fr]">{mark}<span>{name}</span><span class="text-stone-400">{note}</span></p>'
+    cover_ring = f'<svg viewBox="0 0 100 100" class="h-8 w-8" aria-hidden="true"><circle cx="50" cy="50" r="40" fill="none" stroke="#e7e5e4" stroke-width="12"/><circle cx="50" cy="50" r="40" fill="none" stroke="#f59e0b" stroke-width="12" stroke-linecap="round" pathLength="100" stroke-dasharray="{AUDIT_SCORE} 100" transform="rotate(-90 50 50)"/></svg>'
+    how_steps = [
+        (
+            "Install",
+            f'Add SEO Agent to Claude Code in a few minutes. <a href="/install/" class="{LINK}">Install guide</a>.',
+            f'<div class="{MV}"><p><span class="text-stone-400">$</span> cd ~/Downloads/seo-agent-pro</p><p><span class="text-stone-400">$</span> bash install.sh</p><p><span class="text-ember-500">&gt;</span> /seo setup</p></div>',
         ),
+        (
+            "Run an audit",
+            f"Type {c('/seo audit https://client-site.com')}. Specialist agents crawl and check the site in parallel.",
+            f'<div class="{MV}"><p class="mb-1"><span class="text-ember-500">&gt;</span> /seo audit client-site.com</p>'
+            + agent(ok, "seo-technical", "9 findings")
+            + agent(ok, "seo-content", "6 findings")
+            + agent('<span class="text-ember-500">◌</span>', "seo-geo", "running")
+            + "</div>",
+        ),
+        (
+            "Review the findings",
+            "Every issue comes with the affected URLs and the values found, ranked Critical to Low.",
+            f'<div class="{MV} gap-2">'
+            f'<p class="flex items-center gap-3">{sev("Critical", "bg-rose-500/15 text-rose-300")}<span class="min-w-0 truncate">robots.txt serves the homepage</span></p>'
+            f'<p class="flex items-center gap-3">{sev("High", "bg-amber-500/15 text-amber-300")}<span class="min-w-0 truncate">One title shared by 9 pages</span></p>'
+            f'<p class="flex items-center gap-3">{sev("Medium", "bg-blue-500/15 text-blue-300")}<span class="min-w-0 truncate">28 images with no width or height</span></p>'
+            "</div>",
+        ),
+        (
+            "Send the report",
+            "Hand the client a PDF in your own branding, with a health score, action plan and roadmap.",
+            f'<div class="{MV} flex-row items-center justify-start gap-4">'
+            f'<div class="h-24 w-[4.25rem] shrink-0 overflow-hidden rounded-[4px] bg-white" aria-hidden="true">'
+            f'<div class="flex h-9 flex-col gap-1 bg-[#14213d] px-1.5 pt-2"><i class="block h-1 w-6 rounded-full bg-white/40"></i><i class="block h-1.5 w-10 rounded-full bg-white/80"></i></div>'
+            f'<div class="-mt-2 ml-1.5 w-fit rounded-full bg-white">{cover_ring}</div>'
+            f'<div class="mt-1.5 flex gap-1 px-1.5"><i class="block h-2.5 flex-1 rounded-sm bg-stone-200"></i><i class="block h-2.5 flex-1 rounded-sm bg-rose-200"></i><i class="block h-2.5 flex-1 rounded-sm bg-stone-200"></i></div>'
+            f"</div>"
+            f'<div><p class="text-stone-400">PDF report</p><p class="mt-1 text-base text-white tabular-nums">{AUDIT_SCORE}<span class="text-xs text-stone-400"> / 100</span></p><p class="text-stone-400">15 issues · 2 critical</p></div>'
+            "</div>",
+        ),
+    ]
+    how_cards = "".join(
+        f'''<li class="flex min-w-0 flex-col gap-6 rounded-2xl border border-stone-200 bg-white p-6 dark:border-stone-800 dark:bg-stone-900">
+          {visual}
+          <div class="flex items-start justify-between gap-6"><div><p class="font-mono text-xs text-ember-700 dark:text-ember-500">Step {n}</p><h3 class="mt-2 font-display text-2xl text-stone-950 dark:text-white">{e(t)}</h3><p class="mt-2 text-sm {P}">{d}</p></div>{numeral(n)}</div>
+        </li>'''
+        for n, (t, d, visual) in enumerate(how_steps, 1)
     )
-    body += section(
-        "Commands",
-        f'<div class="overflow-hidden rounded-xl border border-slate-200 dark:border-slate-800"><table class="w-full border-collapse text-left text-sm"><tbody>{rows}</tbody></table></div>'
-        f'<p class="mt-3 text-sm text-slate-500 dark:text-slate-400"><a href="/commands/" class="font-medium text-slate-700 underline underline-offset-2 dark:text-slate-300">See every command in detail</a></p>',
+    # Desktop with JS: one terminal stays pinned on the left while the four steps scroll past on the
+    # right, and its screen changes with the step in view (main.js). .t-in lines fade in one by one.
+    tin = lambda html, d, cls="": f'<p class="t-in {cls}" style="--d:{d}">{html}</p>'
+    t_ok = '<span class="t-ok">✓</span>'
+    t_sev = lambda label, colour: f'<span class="mr-3 inline-block w-[4.75rem] rounded px-1.5 text-center text-xs {colour}">{label}</span>'
+    pane = "pin-pane terminal-body absolute inset-0 font-mono text-sm leading-6 text-stone-200"
+    panes = [
+        f'<div class="{pane}">'
+        + tin('<span class="t-dim">$</span> cd ~/Downloads/seo-agent-pro', 0)
+        + tin('<span class="t-dim">$</span> bash install.sh', 250)
+        + tin(f"{t_ok} 8 commands installed", 700, "pl-[2ch]")
+        + tin(f"{t_ok} Specialist agents ready", 950, "pl-[2ch]")
+        + tin("&nbsp;", 1100)
+        + tin('<span class="t-accent">&gt;</span> /seo setup', 1300)
+        + tin(f'{t_ok} Ready. Try <span class="t-score">/seo audit &lt;url&gt;</span>', 1750, "pl-[2ch]")
+        + "</div>",
+        f'<div class="{pane} terminal-run"></div>',
+        f'<div class="{pane}">'
+        + tin('<span class="t-accent">&gt;</span> Findings, ranked Critical to Low', 0)
+        + tin("&nbsp;", 100)
+        + tin(f'{t_sev("Critical", "bg-rose-500/15 text-rose-300")} robots.txt serves the homepage', 250)
+        + tin('<span class="t-dim">GET /robots.txt → 200 · text/html</span>', 400, "pl-[5.5rem]")
+        + tin(f'{t_sev("Critical", "bg-rose-500/15 text-rose-300")} No canonical tags', 600)
+        + tin('<span class="t-dim">0 of 40 pages</span>', 750, "pl-[5.5rem]")
+        + tin(f'{t_sev("High", "bg-amber-500/15 text-amber-300")} One title shared by 9 pages', 950)
+        + tin(f'{t_sev("High", "bg-amber-500/15 text-amber-300")} Mixed http and https signals', 1150)
+        + tin(f'{t_sev("Medium", "bg-blue-500/15 text-blue-300")} 28 images with no width or height', 1350)
+        + tin("&nbsp;", 1450)
+        + tin('<span class="t-dim">… more in</span> ACTION-PLAN.md', 1600, "pl-[5.5rem]")
+        + "</div>",
+        f'<div class="{pane}">'
+        + tin(f"{t_ok} PDF report written", 0)
+        + tin('<span class="t-dim">in your own branding, ready to send</span>', 250, "pl-[2ch]")
+        + f'<div class="t-in mt-6 flex items-center gap-6" style="--d:600">'
+        f'<div class="h-44 w-32 shrink-0 overflow-hidden rounded-md bg-white shadow-[0_12px_30px_rgba(0,0,0,0.5)]">'
+        f'<div class="flex h-16 flex-col gap-1.5 bg-[#14213d] px-3 pt-4"><i class="block h-1.5 w-10 rounded-full bg-white/40"></i><i class="block h-2 w-16 rounded-full bg-white/80"></i></div>'
+        f'<div class="-mt-4 ml-3 w-fit rounded-full bg-white p-0.5"><svg viewBox="0 0 100 100" class="h-14 w-14"><circle cx="50" cy="50" r="40" fill="none" stroke="#e7e5e4" stroke-width="12"/><circle cx="50" cy="50" r="40" fill="none" stroke="#3fa877" stroke-width="12" stroke-linecap="round" pathLength="100" stroke-dasharray="72 100" transform="rotate(-90 50 50)"/></svg></div>'
+        f'<div class="mt-3 flex gap-1.5 px-3"><i class="block h-4 flex-1 rounded-sm bg-stone-200"></i><i class="block h-4 flex-1 rounded-sm bg-rose-200"></i><i class="block h-4 flex-1 rounded-sm bg-stone-200"></i></div>'
+        f'<div class="mt-2 flex flex-col gap-1 px-3"><i class="block h-1 rounded-full bg-stone-200"></i><i class="block h-1 w-4/5 rounded-full bg-stone-200"></i></div>'
+        f"</div>"
+        f'<div class="font-sans"><p class="text-xs text-stone-400">Health score</p><p class="text-4xl font-medium text-white tabular-nums">72<span class="text-base text-stone-400"> / 100</span></p><p class="mt-2 font-mono text-xs text-stone-300">Action plan · 4 phases</p></div>'
+        f"</div></div>",
+    ]
+    pin_steps = "".join(
+        f'<li class="relative flex min-h-[62vh] flex-col justify-center border-l border-stone-300 pl-10 dark:border-stone-700">{numeral(n, "text-7xl")}<p class="mt-5 font-mono text-xs text-ember-800 dark:text-ember-500">Step {n}</p><h3 class="mt-2 font-display text-4xl text-stone-950 dark:text-white">{e(t)}</h3><p class="mt-3 max-w-md text-lg {P}">{d}</p></li>'
+        for n, (t, d, _) in enumerate(how_steps, 1)
     )
-    why_pro = "".join(
-        f'<div class="{CARD}"><h3 class="font-semibold text-slate-900 dark:text-white">{t}</h3><p class="mt-1 text-sm {P}">{d}</p></div>'
-        for t, d in [
-            ("Evidence on every finding", "Each issue names the affected URLs and the value found on the page. Anything that would apply to any site is cut before the report is written."),
-            ("A report you can send", "A clean A4 PDF with the health score, charts and an action plan in four phases."),
-            ("Your brand on every report", "Set your logo, colours and tone of voice once and every export follows them. White-label reports are included in Pro."),
-            ("Licensed for client work", "Your Pro licence covers audits and reports you deliver to clients. The reports are yours."),
-            ("Eight commands, not a long menu", "Audit, content, local, AI search, backlinks, strategy and Google data, so there is less to learn before you get a result."),
-        ]
-    )
+    pinned = f"""<div class="pin grid-cols-[1.15fr_1fr] gap-16">
+          <div><div class="sticky top-24"><div class="terminal overflow-hidden rounded-2xl border border-stone-800 bg-stone-950 text-left shadow-[0_24px_48px_-24px_rgba(28,25,23,0.45)] dark:shadow-none">
+            <div class="flex items-center gap-3 border-b border-stone-800 bg-stone-900 pr-2 pl-4">
+              <span class="flex gap-1.5" aria-hidden="true"><span class="h-3 w-3 rounded-full bg-stone-700"></span><span class="h-3 w-3 rounded-full bg-stone-700"></span><span class="h-3 w-3 rounded-full bg-stone-700"></span></span>
+              <span class="font-mono text-xs text-stone-400">claude · seo agent pro</span>
+              <span class="pin-count ml-auto font-mono text-xs text-stone-400" aria-hidden="true">1 / 4</span>
+              <button type="button" class="terminal-replay group inline-flex min-h-11 cursor-pointer items-center px-2"><span class="rounded-md border border-stone-700 px-2 py-0.5 font-mono text-[11px] text-stone-300 transition-colors group-hover:border-stone-500 group-hover:text-white">replay</span></button>
+            </div>
+            <div class="relative h-[25rem]" aria-hidden="true">{"".join(panes)}</div>
+            <div class="h-0.5 bg-stone-800" aria-hidden="true"><i class="pin-bar block h-full w-1/4 bg-ember-500"></i></div>
+          </div>
+          <p class="mt-3 text-center text-xs text-stone-600 dark:text-stone-400">Illustrative run on a demo site.</p></div></div>
+          <ol class="pin-steps">{pin_steps}</ol>
+        </div>"""
+    arrow_down = '<svg class="ml-2 h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></svg>'
     body += f'''
-      <section class="reveal scroll-mt-10 pb-20" id="why-pro">
-        <h2 class="max-w-2xl text-3xl font-semibold tracking-tight text-slate-900 sm:text-4xl dark:text-white">Free tools find problems. Pro puts them in front of the client.</h2>
-        <p class="mt-4 max-w-2xl text-lg {P}">Free Claude Code SEO agents are a good way to learn what is possible, and Lite is free for the same reason. Pro is for people who hand audits to clients or a boss, where the output has to read well without a clean-up session first.</p>
-        <div class="mt-8 grid gap-4 sm:grid-cols-2">{why_pro}</div>
-        <p class="mt-8 {P}">Try Lite first. If 10 pages covers what you do, you may not need Pro.</p>
-        <div class="mt-5 flex flex-wrap gap-3"><a href="/download/" {BTN}>Try Lite free</a><a href="/pricing/" {BTN2}>See Pro pricing</a></div>
-      </section>'''
-    body += section(
-        "Works with your SEO stack",
-        f'<p class="mb-5 max-w-2xl {P}">Plug in the crawler and data tools your team already pays for. Crawl faster, use less of Claude\'s context and put trusted data in front of the client.</p>'
-        + integration_cards()
-        + f'<p class="mt-4 text-sm"><a href="/integrations/" class="{LINK}">See how the integrations work</a></p>',
-    )
-    features = "".join(
-        f'<li class="flex gap-4"><span class="mt-1 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-blue-500/10 text-xs font-semibold text-blue-600 dark:text-blue-300">{i}</span><div><h3 class="font-semibold text-slate-900 dark:text-white">{t}</h3><p class="mt-1 text-sm {P}">{d}</p></div></li>'
-        for i, (t, d) in enumerate([
-            ("A score anyone gets", "One number out of 100, weighted across seven categories. Clients understand it in seconds."),
-            ("Evidence on every issue", "The URL, the value found and why it costs rankings. No guesswork. No filler."),
-            ("A plan, not a pile of problems", "Fixes ranked Critical to Low and grouped into four phases, so everyone knows what happens first."),
-            ("A PDF in your branding", "Colour-coded, charted and ready to present the moment the audit finishes."),
-        ], 1)
-    )
-    body += f'''
-      <section class="reveal scroll-mt-10 pb-24">
-        <h2 class="{H2}">What you and your clients receive</h2>
-        <p class="max-w-2xl text-3xl font-semibold tracking-tight text-slate-900 sm:text-4xl dark:text-white">Proof, not opinions.</p>
-        <p class="mt-4 max-w-2xl text-lg {P}">Every finding arrives with the URL, the evidence and the fix. Below is a real test audit of a UK events company. Their name is hidden. The problems are real.</p>
-        <div class="mt-10 grid items-center gap-10 md:grid-cols-2">
-          {sample_audit_card()}
-          <ul class="flex flex-col gap-6">{features}</ul>
-        </div>
-      </section>'''
+      <section class="reveal scroll-mt-10 pb-24" id="how-it-works">
+        {intro("How it works", "From install to client report in four steps", center=True)}
+        <ol class="pin-fallback grid grid-cols-1 gap-5 sm:grid-cols-2">{how_cards}</ol>
+        {pinned}
+        <div class="mt-10 flex justify-center"><a href="#pdf-preview" {BTN2}>Show me an example{arrow_down}</a></div>
+      </section>
+      </div>'''
 
     # ---- PDF preview ---------------------------------------------------------
     def pdf_head(title, n):
         return f'<div class="pdf-runner"><span class="pdf-brand"><i></i>{SAMPLE_AGENCY}</span><span>{title}</span><span>{n} / 4</span></div>'
 
-    ring = lambda size, stroke: f'<svg viewBox="0 0 100 100" class="pdf-ring" style="width:{size}px;height:{size}px" aria-hidden="true"><defs><linearGradient id="pdfg{size}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f59e0b"/><stop offset="1" stop-color="#ef4444"/></linearGradient></defs><circle cx="50" cy="50" r="42" fill="none" stroke="rgba(148,163,184,.25)" stroke-width="{stroke}"/><circle cx="50" cy="50" r="42" fill="none" stroke="url(#pdfg{size})" stroke-width="{stroke}" stroke-linecap="round" pathLength="100" class="pdf-arc" style="--score:{AUDIT_SCORE}"/></svg>'
+    ring = lambda size, stroke: f'<svg viewBox="0 0 100 100" class="pdf-ring" style="width:{size}px;height:{size}px" aria-hidden="true"><defs></defs><circle cx="50" cy="50" r="42" fill="none" stroke="rgba(148,163,184,.25)" stroke-width="{stroke}"/><circle cx="50" cy="50" r="42" fill="none" stroke="#f59e0b" stroke-width="{stroke}" stroke-linecap="round" pathLength="100" class="pdf-arc" style="--score:{AUDIT_SCORE}"/></svg>'
 
     cover = f'''<div class="pdf-page" data-page="0">
-          <div class="pdf-cover-band"><div class="pdf-mesh"></div>
+          <div class="pdf-cover-band">
             <p class="pdf-kicker">SEO audit report</p>
             <p class="pdf-cover-title">{REDACT}</p>
             <p class="pdf-cover-sub">Full audit · 30 September 2026</p>
@@ -1787,7 +2102,7 @@ def home_page():
     total = sum(n for _, n, _ in SEV)
     acc = 0
     stops = []
-    colours = {"rose": "#f43f5e", "amber": "#f59e0b", "blue": "#3b82f6", "slate": "#94a3b8"}
+    colours = {"rose": "#f43f5e", "amber": "#f59e0b", "blue": "#3b82f6", "stone": "#a8a29e"}
     for _, n, col in SEV:
         start = acc / total * 100
         acc += n
@@ -1863,45 +2178,132 @@ def home_page():
             ("Action plan", "Four phases, ready to quote from."),
         ])
     )
+    # The report sits on a clay panel, like pages laid out on a desk.
     body += f'''
-      <section class="reveal scroll-mt-10 pb-20" id="pdf-preview">
-        <h2 class="{H2}">The PDF report</h2>
-        <div class="grid items-center gap-12 lg:grid-cols-[1.1fr_1fr]">
-          <div class="pdf-stage" aria-label="Preview of an SEO Agent Pro PDF report, white-labelled for a fictional agency">
-            <div class="pdf-sheet pdf-sheet-back2" aria-hidden="true"></div>
-            <div class="pdf-sheet pdf-sheet-back1" aria-hidden="true"></div>
-            <div class="pdf-frame"><div class="pdf-scaler">{cover}{summary}{findings}{plan}</div></div>
-          </div>
-          <div>
-            <p class="text-3xl font-semibold tracking-tight text-slate-900 sm:text-4xl dark:text-white">The report that wins the meeting.</p>
-            <p class="mt-4 text-lg {P}">Pro turns every audit into a colour-coded PDF in your own branding, with charts, evidence and a four-phase plan. Send it as it is, or walk the client through it page by page.</p>
-            <div class="mt-8 flex flex-col gap-2">{thumbs}</div>
-            <div class="mt-8 flex flex-wrap gap-3"><a href="/pricing/" {BTN}>Get Pro</a><a href="/commands/audit/" {BTN2}>See how audits work</a></div>
-            <p class="mt-3 text-xs text-slate-500 dark:text-slate-400">Colour PDF reports are included in SEO Agent Pro.</p>
+      <section class="reveal scroll-mt-10 pb-24" id="pdf-preview">
+        <div class="rounded-[2rem] bg-clay px-5 py-12 sm:px-12 sm:py-16">
+          <div class="grid items-center gap-12 lg:grid-cols-[1.1fr_1fr]">
+            <div class="pdf-stage" role="img" aria-label="Preview of an SEO Agent Pro PDF report, white-labelled for a fictional agency. Four pages: cover with a health score of {AUDIT_SCORE} out of 100, executive summary, findings with evidence, and a four-phase action plan.">
+              <div class="pdf-sheet pdf-sheet-back2" aria-hidden="true"></div>
+              <div class="pdf-sheet pdf-sheet-back1" aria-hidden="true"></div>
+              <div class="pdf-frame"><div class="pdf-scaler">{cover}{summary}{findings}{plan}</div></div>
+            </div>
+            <div>
+              <p class="{EYEBROW}">The PDF report</p>
+              <h2 class="mt-4 {H_SECTION}">Ready to send when the audit ends</h2>
+              <p class="mt-5 text-lg {P}">Pro turns every audit into a colour-coded PDF in your own branding, with charts, evidence and a four-phase plan. Send it as it is, or walk the client through it page by page.</p>
+              <div class="mt-8 flex flex-col gap-2">{thumbs}</div>
+              <div class="mt-8 flex flex-wrap gap-3"><a href="/pricing/" {BTN}>Get Pro</a><a href="/commands/audit/" {BTN2}>See how audits work</a></div>
+              <p class="mt-3 text-xs text-stone-600 dark:text-stone-400">Colour PDF reports are included in SEO Agent Pro.</p>
+            </div>
           </div>
         </div>
       </section>'''
 
+    # ---- Lite or Pro: picture left (one finding, two ways), argument right, then a ruled spec sheet.
+    why_pro = "".join(
+        f'<div class="grid gap-x-8 gap-y-1 border-b border-dashed border-stone-300 py-5 md:grid-cols-[3rem_1fr_1.6fr] md:items-baseline dark:border-stone-700"><span class="font-mono text-xs text-ember-700 dark:text-ember-500" aria-hidden="true">{n:02d}</span><dt class="font-display text-2xl text-stone-950 dark:text-white">{t}</dt><dd class="{P}">{d}</dd></div>'
+        for n, (t, d) in enumerate([
+            ("Evidence on every finding", "Each issue names the affected URLs and the value found on the page. Anything that would apply to any site is cut before the report is written."),
+            ("A report you can send", "A clean A4 PDF with the health score, charts and an action plan in four phases."),
+            ("Your brand on every report", "Set your logo, colours and tone of voice once and every export follows them. White-label reports are included in Pro."),
+            ("Licensed for client work", "Your Pro licence covers audits and reports you deliver to clients. The reports are yours."),
+            ("Eight commands, not a long menu", "Audit, content, local, AI search, backlinks, strategy and Google data, so there is less to learn before you get a result."),
+        ], 1)
+    )
     body += f'''
-      <section class="reveal scroll-mt-10 pb-20" id="white-label">
-        <h2 class="max-w-2xl text-3xl font-semibold tracking-tight text-slate-900 sm:text-4xl dark:text-white">Your brand on every report</h2>
-        <p class="mt-4 max-w-2xl text-lg {P}">Add your logo, colours and tone of voice once. Every audit PDF follows them from then on, with no SEO Agent branding on it.</p>
-        <div class="mt-6">{ul([
+      <section class="reveal scroll-mt-10 pb-24" id="why-pro">
+        <div class="grid items-center gap-12 lg:grid-cols-2">
+          <div>
+            <p class="{EYEBROW}">Lite or Pro</p>
+            <h2 class="mt-4 font-display text-4xl leading-[1.1] font-normal tracking-[-0.01em] text-balance text-stone-950 dark:text-white">Free tools find the problems. Pro puts them in front of the client</h2>
+            <p class="mt-5 text-lg {P}">Free Claude Code SEO agents are a good way to learn what is possible, and Lite is free for the same reason. Pro is for people who hand audits to clients or a boss, where the output has to read well without a clean-up session first.</p>
+            <p class="mt-6 {P}">Try Lite first. If 10 pages covers what you do, you may not need Pro.</p>
+            <div class="mt-6 flex flex-wrap gap-3"><a href="/download/" {BTN}>Try Lite free</a><a href="/pricing/" {BTN2}>See Pro pricing</a></div>
+          </div>
+          {compare_slider()}
+        </div>
+        <dl class="mt-16 border-t-2 border-stone-900 dark:border-stone-200">{why_pro}</dl>
+      </section>'''
+
+    # ---- Proof, then the tools it works with, on a white band.
+    features = "".join(
+        f'<li class="flex gap-5">{numeral(i, "w-12 shrink-0 text-4xl")}<div><h3 class="font-display text-xl text-stone-950 dark:text-white">{t}</h3><p class="mt-1 text-sm {P}">{d}</p></div></li>'
+        for i, (t, d) in enumerate([
+            ("A score anyone gets", "One number out of 100, weighted across seven categories. Clients understand it in seconds."),
+            ("Evidence on every issue", "The URL, the value found and why it costs rankings."),
+            ("A plan, not a pile of problems", "Fixes ranked Critical to Low and grouped into four phases, so everyone knows what happens first."),
+            ("A PDF in your branding", "Colour-coded, charted and ready to present the moment the audit finishes."),
+        ], 1)
+    )
+    body += f'''{findings_ticker()}
+      <div class="band band-white">
+      <section class="reveal scroll-mt-10 pb-24">
+        {intro("What you and your clients receive", "Proof, not opinions", lead="Every finding arrives with the URL, the evidence and the fix. Below is a real test audit of a UK events company, with its name hidden.")}
+        <div class="grid items-center gap-12 md:grid-cols-2">
+          {sample_audit_card()}
+          <ul class="flex flex-col gap-7">{features}</ul>
+        </div>
+      </section>
+      <section class="reveal scroll-mt-10 pb-24" id="integrations">
+        {integration_hub()}
+      </section>
+      </div>'''
+
+    body += f'''
+      <section class="dot-field reveal scroll-mt-10 pb-24" id="commands">
+        {intro("Commands", "Eight commands, one for each job")}
+        {bento_commands()}
+        <p class="mt-1 text-sm"><a href="/commands/" class="inline-block py-3 {LINK}">See every command in detail</a></p>
+      </section>'''
+
+    body += f'''
+      <div class="band band-sand">
+      <section class="reveal scroll-mt-10 pb-24" id="white-label">
+        <div class="grid gap-x-12 gap-y-6 md:grid-cols-2 md:items-end">
+          <div>
+            <p class="{EYEBROW}">White-label reports</p>
+            <h2 class="mt-4 {H_SECTION}">Your brand on every report</h2>
+            <p class="mt-5 text-lg {P}">Add your logo, colours and tone of voice once. Every audit PDF follows them from then on, with no SEO Agent branding on it.</p>
+          </div>
+          {ul([
             "Logo, colours and fonts across the whole report",
             "A tone of voice that matches how your agency writes",
             "A separate profile for each client or brand, if you work for several",
             "A clean default design if you do not set one",
-        ])}</div>
-        <div class="mt-10">{brand_gallery()}</div>
+          ])}
+        </div>
+        <div class="mt-12">{brand_gallery()}</div>
         <div class="mt-8"><a href="/white-label/" {BTN2}>See white-label reports</a></div>
+      </section>
+      </div>'''
+
+    body += f'''
+      <section class="reveal scroll-mt-10 pb-24" id="pricing">
+        {intro("Pricing", f"Free to try. {PRICE} once for Pro", lead="VAT included, with no subscription. Try Lite on a small site first and upgrade when you need full audits and client reports.", center=True)}
+        {pricing_cards(receipt=True)}
       </section>'''
 
-    body += section("Pricing", pricing_cards())
-    body += section(
-        "Built by an SEO, for anyone to use",
-        f'<div class="{CARD} flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-6"><span class="flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-slate-900 text-lg font-semibold text-white dark:bg-white dark:text-slate-900">DL</span><p class="{P}">SEO Agent is built by Dan Lowry, an SEO with more than 12 years in the industry. That experience is built into every command, so you do not need to be an SEO expert or know the technical side to use it. Run a command and you get a professional audit, with the expertise done for you. Pro buyers also get direct access to Dan. <a href="https://linkedin.com/in/dan-lowry-seo" target="_blank" rel="noopener noreferrer" class="{LINK}">Connect on LinkedIn</a>.</p></div>',
-    )
-    body += cta()
+    # ---- About: a stamp-style seal next to the story.
+    body += f'''
+      <div class="band band-white">
+      <section class="reveal scroll-mt-10 pb-24">
+        <div class="grid items-center gap-10 md:grid-cols-[auto_1fr] md:gap-16">
+          <div class="relative mx-auto flex h-44 w-44 flex-col items-center justify-center rounded-full border border-stone-300 bg-paper text-center dark:border-stone-700">
+            <span class="absolute inset-2 rounded-full border border-dashed border-ember-500/50" aria-hidden="true"></span>
+            <span class="font-display text-6xl leading-none text-stone-950 dark:text-white">12+</span>
+            <span class="mt-2 font-mono text-xs text-stone-600 dark:text-stone-400">years in SEO</span>
+          </div>
+          <div>
+            <p class="{EYEBROW}">Built by an SEO, for anyone to use</p>
+            <h2 class="mt-4 font-display text-4xl leading-[1.1] font-normal tracking-[-0.01em] text-balance text-stone-950 dark:text-white">Twelve years of SEO, built into every command</h2>
+            <p class="mt-5 {P}">SEO Agent is built by Dan Lowry, an SEO with more than 12 years in the industry. That experience is built into every command, so you do not need to be an SEO expert or know the technical side to use it. Run a command and you get a professional audit, with the expertise done for you. Pro buyers also get direct access to Dan. <a href="https://linkedin.com/in/dan-lowry-seo" target="_blank" rel="noopener noreferrer" class="{LINK}">Connect on LinkedIn</a>.</p>
+          </div>
+        </div>
+      </section>
+      </div>
+      <div class="band band-dark">{cta(bare=True)}
+      </div>'''
     return page(
         "/",
         "SEO Agent: client-ready SEO audits for Claude Code",
@@ -1912,10 +2314,9 @@ def home_page():
         extra_ld=SOFTWARE_LD,
     )
 
-
 INTEGRATIONS = [
     {
-        "name": "Screaming Frog", "badge": "Built in", "kind": "Crawling",
+        "name": "Screaming Frog", "logo": "screaming-frog", "badge": "Built in", "kind": "Crawling",
         "short": "SEO Agent runs the crawl on your own machine, then reads a compact summary of the results instead of fetching every page.",
         "points": [
             "One command starts a headless crawl and exports the data.",
@@ -1925,7 +2326,7 @@ INTEGRATIONS = [
         "needs": "Your own Screaming Frog installation and licence.",
     },
     {
-        "name": "Ahrefs", "badge": "Official MCP", "kind": "Backlinks and keywords",
+        "name": "Ahrefs", "logo": "ahrefs", "badge": "Official MCP", "kind": "Backlinks and keywords",
         "short": "Connect Ahrefs through its official MCP server and bring link and keyword data straight into backlink and strategy work.",
         "points": [
             "Referring domains, anchors and competitor link gaps.",
@@ -1935,7 +2336,7 @@ INTEGRATIONS = [
         "needs": "An Ahrefs plan with API access (Lite and above).",
     },
     {
-        "name": "Semrush", "badge": "Official MCP", "kind": "Backlinks and keywords",
+        "name": "Semrush", "logo": "semrush", "badge": "Official MCP", "kind": "Backlinks and keywords",
         "short": "Connect Semrush through its remote MCP server for domain, keyword and backlink data alongside your audit.",
         "points": [
             "Domain analytics and competitor research.",
@@ -1945,7 +2346,7 @@ INTEGRATIONS = [
         "needs": "A Semrush plan that includes API units.",
     },
     {
-        "name": "Sitebulb", "badge": "MCP or export", "kind": "Crawling",
+        "name": "Sitebulb", "logo": "sitebulb", "badge": "MCP or export", "kind": "Crawling",
         "short": "Bring Sitebulb audit data into SEO Agent through Sitebulb's MCP connection or an export, and turn it into a client-ready report.",
         "points": [
             "Analyse your Sitebulb exports with the same scoring and action plans.",
@@ -1954,17 +2355,25 @@ INTEGRATIONS = [
         "needs": "Your own Sitebulb licence.",
     },
 ]
-BADGE = "rounded-full border border-blue-500/30 bg-blue-500/10 px-2.5 py-0.5 text-xs font-medium text-blue-700 dark:text-blue-300"
+BADGE = "rounded-md border border-stone-200 px-2 py-0.5 font-mono text-xs text-stone-600 dark:border-stone-800 dark:text-stone-400"
+
+
+def integration_logo(x):
+    """The tool's logo on a white tile, so it reads in both themes. Skipped until the file is in place."""
+    for ext in ("svg", "png"):
+        if os.path.exists(os.path.join(SRC, "public", "assets", "integrations", f"{x['logo']}.{ext}")):
+            return f'<span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-white ring-1 ring-stone-900/10 dark:ring-white/10"><img src="/assets/integrations/{x["logo"]}.{ext}" alt="" width="24" height="24" class="h-6 w-6 object-contain"></span>'
+    return ""
 
 
 def integration_cards(detail=False):
     out = []
     for x in INTEGRATIONS:
         pts = ul(x["points"]) if detail else ""
-        needs = f'<p class="mt-4 text-xs text-slate-500 dark:text-slate-400">Needs: {e(x["needs"])}</p>' if detail else ""
+        needs = f'<p class="mt-4 text-xs text-stone-600 dark:text-stone-400">Needs: {e(x["needs"])}</p>' if detail else ""
         out.append(
-            f'<div class="{CARD}"><div class="flex flex-wrap items-center justify-between gap-2"><h3 class="text-lg font-semibold text-slate-900 dark:text-white">{e(x["name"])}</h3><span class="{BADGE}">{e(x["badge"])}</span></div>'
-            f'<p class="mt-1 font-mono text-xs text-slate-500 dark:text-slate-400">{e(x["kind"])}</p><p class="mt-3 text-sm {P}">{e(x["short"])}</p>{pts}{needs}</div>'
+            f'<div class="{CARD}"><div class="flex flex-wrap items-center justify-between gap-2"><div class="flex items-center gap-3">{integration_logo(x)}<h3 class="text-lg font-medium text-stone-900 dark:text-white">{e(x["name"])}</h3></div><span class="{BADGE}">{e(x["badge"])}</span></div>'
+            f'<p class="mt-1 font-mono text-xs text-stone-600 dark:text-stone-400">{e(x["kind"])}</p><p class="mt-3 text-sm {P}">{e(x["short"])}</p>{pts}{needs}</div>'
         )
     return f'<div class="grid gap-4 sm:grid-cols-2">{"".join(out)}</div>'
 
@@ -2008,7 +2417,7 @@ def integrations_page():
             ]
         ),
     )
-    body += '<p class="pb-10 text-xs text-slate-400 dark:text-slate-500">Screaming Frog, Ahrefs, Semrush and Sitebulb are trademarks of their respective owners. SEO Agent is an independent product and is not affiliated with or endorsed by them.</p>'
+    body += '<p class="pb-10 text-xs text-stone-600 dark:text-stone-400">Screaming Frog, Ahrefs, Semrush and Sitebulb are trademarks of their respective owners. SEO Agent is an independent product and is not affiliated with or endorsed by them.</p>'
     body += cta()
     return page(
         "/integrations/",
@@ -2114,12 +2523,12 @@ def compare_agents_page():
     )
     body += f"""
       <div class="grid gap-6 pb-16 md:grid-cols-2">
-        <div class="{CARD}"><h2 class="mb-4 font-semibold text-slate-900 dark:text-white">Another agent is probably right if</h2>{ul([
+        <div class="{CARD}"><h2 class="mb-4 font-semibold text-stone-900 dark:text-white">Another agent is probably right if</h2>{ul([
             "You want the widest range of commands and are happy to tidy the output yourself",
             "You want to read and change the code",
             "You only audit your own sites",
         ])}</div>
-        <div class="{CARD}"><h2 class="mb-4 font-semibold text-slate-900 dark:text-white">SEO Agent is probably right if</h2>{ul([
+        <div class="{CARD}"><h2 class="mb-4 font-semibold text-stone-900 dark:text-white">SEO Agent is probably right if</h2>{ul([
             "You deliver audits to clients or a boss and need a report that reads well straight away",
             "You want reports to carry your own logo, colours and tone of voice without any manual design work",
             "You want the URLs and values found behind every finding",
@@ -2130,7 +2539,7 @@ def compare_agents_page():
     body += section(
         "Using more than one is fine",
         f'<p class="max-w-2xl {P}">Lite is free, so run it next to whatever you use now and compare the output on the same site.</p>'
-        f'<p class="mt-4 max-w-2xl text-sm text-slate-500 dark:text-slate-400">We have not named other agents here. Features change quickly, so check each agent\'s own page for what it includes today.</p>',
+        f'<p class="mt-4 max-w-2xl text-sm text-stone-600 dark:text-stone-400">We have not named other agents here. Features change quickly, so check each agent\'s own page for what it includes today.</p>',
     )
     body += cta()
     return page(
@@ -2162,7 +2571,7 @@ def compare_tools_page():
         + f'<p class="mt-6 max-w-2xl {P}">SEO Agent works with Screaming Frog, Ahrefs, Semrush and Sitebulb data, so the report sits on top of what you already pay for. The comparison is not like for like, which is the point: if you would otherwise write the report by hand, that is the step it removes.</p>'
         + f'<p class="mt-4 text-sm"><a href="/integrations/" class="{LINK}">See how the integrations work</a></p>',
     )
-    body += '<p class="pb-10 text-xs text-slate-400 dark:text-slate-500">Screaming Frog, Ahrefs, Semrush and Sitebulb are trademarks of their respective owners. SEO Agent is an independent product and is not affiliated with or endorsed by them.</p>'
+    body += '<p class="pb-10 text-xs text-stone-600 dark:text-stone-400">Screaming Frog, Ahrefs, Semrush and Sitebulb are trademarks of their respective owners. SEO Agent is an independent product and is not affiliated with or endorsed by them.</p>'
     body += cta()
     return page(
         "/compare/your-existing-seo-tools/",
@@ -2186,7 +2595,7 @@ def reddit_page():
         "You found this page from Reddit, so here is the short version.",
     )
     body += f'<div class="flex max-w-2xl flex-col gap-5 pb-10 {P}">' + "".join(
-        f'<p><strong class="text-slate-900 dark:text-white">{t}</strong> {d}</p>'
+        f'<p><strong class="text-stone-900 dark:text-white">{t}</strong> {d}</p>'
         for t, d in [
             ("What it is.", "SEO Agent adds eight SEO commands to Claude Code. They crawl a site, check the technical and on-page basics, and write up what they find with a health score and a prioritised plan."),
             ("What is free.", f"Lite is MIT licensed and runs Snapshot audits of up to 10 pages, plus single-page analysis with {c('/seo analyse')}. Download it, try it on a site you know well and see whether the findings are right."),
@@ -2253,7 +2662,7 @@ def seo_audit_tool_page():
         "How it works",
         '<ol class="grid gap-4 sm:grid-cols-2">'
         + "".join(
-            f'<li class="{CARD} flex items-center gap-4"><span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-slate-900 text-xs font-semibold text-white dark:bg-white dark:text-slate-900">{n}</span><span class="text-slate-900 dark:text-white">{t}</span></li>'
+            f'<li class="{CARD} flex items-center gap-4"><span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-stone-900 text-xs font-semibold text-white dark:bg-white dark:text-stone-900">{n}</span><span class="text-stone-900 dark:text-white">{t}</span></li>'
             for n, t in enumerate(
                 [
                     "Install SEO Agent in Claude Code",
@@ -2290,7 +2699,7 @@ def not_found_page():
     )
     body += f"""
       <div class="grid gap-4 pb-20 sm:grid-cols-2">{"".join(
-          f'<a href="{href}" class="{CARD} block transition hover:border-slate-400 dark:hover:border-slate-600"><h2 class="font-semibold text-slate-900 dark:text-white">{t}</h2><p class="mt-1 text-sm {P}">{d}</p></a>'
+          f'<a href="{href}" class="{CARD} block transition hover:border-stone-400 dark:hover:border-stone-600"><h2 class="font-semibold text-stone-900 dark:text-white">{t}</h2><p class="mt-1 text-sm {P}">{d}</p></a>'
           for href, t, d in [
               ("/", "Home", "What SEO Agent does and a sample audit."),
               ("/commands/", "Commands", "All eight commands in detail."),
@@ -2358,9 +2767,9 @@ def scoring_page():
     body += section(
         "The research behind the GEO score",
         f"""<div class="grid gap-4 sm:grid-cols-3">
-          <div class="{CARD}"><h3 class="font-semibold text-slate-900 dark:text-white">Answer the question early</h3><p class="mt-2 text-sm {P}"><a href="https://signal.zyppy.com/ai-citation-ranking-factors/" target="_blank" rel="noopener noreferrer" class="{LINK}">Zyppy's AI Citation Ranking Factors analysis</a> rated query-answer match 9.2 out of 10 and having the answer near the top of the page 8.8 out of 10, two of its strongest factors.</p></div>
-          <div class="{CARD}"><h3 class="font-semibold text-slate-900 dark:text-white">Back up your claims</h3><p class="mt-2 text-sm {P}">The <a href="https://arxiv.org/abs/2311.09735" target="_blank" rel="noopener noreferrer" class="{LINK}">GEO paper</a> from Princeton and partners, published at KDD 2024, found adding statistics improved visibility in AI answers by up to around 40% in its experiments. Citing sources and adding quotations also helped.</p></div>
-          <div class="{CARD}"><h3 class="font-semibold text-slate-900 dark:text-white">Keep it current</h3><p class="mt-2 text-sm {P}"><a href="https://ahrefs.com/blog/do-ai-assistants-prefer-to-cite-fresh-content/" target="_blank" rel="noopener noreferrer" class="{LINK}">Ahrefs analysed around 17 million URLs</a> cited by AI assistants and found they were 25.7% fresher on average than pages in standard Google results.</p></div>
+          <div class="{CARD}"><h3 class="font-semibold text-stone-900 dark:text-white">Answer the question early</h3><p class="mt-2 text-sm {P}"><a href="https://signal.zyppy.com/ai-citation-ranking-factors/" target="_blank" rel="noopener noreferrer" class="{LINK}">Zyppy's AI Citation Ranking Factors analysis</a> rated query-answer match 9.2 out of 10 and having the answer near the top of the page 8.8 out of 10, two of its strongest factors.</p></div>
+          <div class="{CARD}"><h3 class="font-semibold text-stone-900 dark:text-white">Back up your claims</h3><p class="mt-2 text-sm {P}">The <a href="https://arxiv.org/abs/2311.09735" target="_blank" rel="noopener noreferrer" class="{LINK}">GEO paper</a> from Princeton and partners, published at KDD 2024, found adding statistics improved visibility in AI answers by up to around 40% in its experiments. Citing sources and adding quotations also helped.</p></div>
+          <div class="{CARD}"><h3 class="font-semibold text-stone-900 dark:text-white">Keep it current</h3><p class="mt-2 text-sm {P}"><a href="https://ahrefs.com/blog/do-ai-assistants-prefer-to-cite-fresh-content/" target="_blank" rel="noopener noreferrer" class="{LINK}">Ahrefs analysed around 17 million URLs</a> cited by AI assistants and found they were 25.7% fresher on average than pages in standard Google results.</p></div>
         </div>
         <p class="mt-5 max-w-3xl text-sm {P}">The four groups follow a GEO scoring framework built on these three studies. We update the scoring as new research is published.</p>""",
     )

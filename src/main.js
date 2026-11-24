@@ -1,3 +1,9 @@
+// Geist and Geist Mono, self-hosted. Imported here rather than in style.css
+// so Vite resolves the font files and ships them with the build.
+import "@fontsource-variable/geist";
+import "@fontsource-variable/geist-mono";
+import "@fontsource-variable/newsreader";
+
 // Privacy-friendly event tracking (Umami). Safe no-op if the script is blocked.
 const track = (name, data) => {
   try {
@@ -17,20 +23,90 @@ document.addEventListener("click", (event) => {
     track("audit-request-click", { page: location.pathname });
   else if (href === "/pricing/" && /get pro/i.test(link.textContent))
     track("get-pro-click", { page: location.pathname });
-  else if (link.closest("[data-offer-banner]"))
-    track("offer-banner-click", { page: location.pathname });
 });
 
-// Close the Commands dropdown on outside click or Escape.
-const menus = document.querySelectorAll("details.nav-menu");
+// Colour theme: follows the system unless the visitor picks Light or Dark.
+// The head script applies the stored choice before paint; this keeps it in
+// step with the menu and with system changes.
+const systemDark = window.matchMedia("(prefers-color-scheme: dark)");
+const storedTheme = () => {
+  try {
+    return localStorage.getItem("theme") || "system";
+  } catch {
+    return "system";
+  }
+};
+const applyTheme = () => {
+  const choice = storedTheme();
+  const dark = choice === "dark" || (choice === "system" && systemDark.matches);
+  document.documentElement.classList.toggle("dark", dark);
+  document.querySelectorAll("[data-theme-set]").forEach((button) => {
+    button.setAttribute(
+      "aria-pressed",
+      String(button.dataset.themeSet === choice),
+    );
+  });
+};
+document.querySelectorAll("[data-theme-set]").forEach((button) => {
+  button.addEventListener("click", () => {
+    try {
+      if (button.dataset.themeSet === "system")
+        localStorage.removeItem("theme");
+      else localStorage.setItem("theme", button.dataset.themeSet);
+    } catch {
+      /* private mode: the choice lasts for this page only */
+    }
+    applyTheme();
+    track("theme-change", { theme: button.dataset.themeSet });
+    button.closest("details")?.removeAttribute("open");
+  });
+});
+systemDark.addEventListener("change", applyTheme);
+applyTheme();
+
+// Close the Commands and theme dropdowns on outside click or Escape.
+const menus = document.querySelectorAll("details.nav-menu, details.theme-menu");
 document.addEventListener("click", (event) => {
   menus.forEach((menu) => {
     if (!menu.contains(event.target)) menu.removeAttribute("open");
   });
 });
+// Escape closes an open dropdown and hands focus back to its trigger. Returns
+// true if it closed one, so the phone menu below stays open on that press.
+const closeMenus = () => {
+  let closed = false;
+  menus.forEach((menu) => {
+    if (!menu.open) return;
+    if (menu.contains(document.activeElement))
+      menu.querySelector("summary")?.focus();
+    menu.removeAttribute("open");
+    closed = true;
+  });
+  return closed;
+};
+
+// Phone menu: the header links sit in a panel opened by the Menu button.
+const navToggle = document.getElementById("nav-toggle");
+if (navToggle) {
+  const siteHeader = navToggle.closest("header");
+  const navOpen = () => navToggle.getAttribute("aria-expanded") === "true";
+  const setNav = (open) => {
+    siteHeader.classList.toggle("nav-open", open);
+    // Lets the CSS hide the WhatsApp button while the panel is open.
+    document.documentElement.classList.toggle("menu-open", open);
+    navToggle.setAttribute("aria-expanded", String(open));
+  };
+  navToggle.addEventListener("click", () => setNav(!navOpen()));
+  document.addEventListener("click", (event) => {
+    if (navOpen() && !siteHeader.contains(event.target)) setNav(false);
+  });
+}
 document.addEventListener("keydown", (event) => {
-  if (event.key === "Escape")
-    menus.forEach((menu) => menu.removeAttribute("open"));
+  if (event.key !== "Escape" || closeMenus()) return;
+  if (navToggle?.getAttribute("aria-expanded") === "true") {
+    navToggle.click();
+    navToggle.focus();
+  }
 });
 
 async function copyText(text) {
@@ -66,157 +142,13 @@ document.querySelectorAll("pre > code").forEach((code) => {
   code.parentElement.appendChild(button);
 });
 
-// Buttons that copy a fixed snippet, such as a discount code.
-document.querySelectorAll("[data-copy]").forEach((button) => {
-  const label = button.querySelector("[data-copy-label]");
-  button.addEventListener("click", async () => {
-    await copyText(button.dataset.copy);
-    track("copy-discount-code", { code: button.dataset.copy });
-    if (!label) return;
-    label.textContent = "Copied";
-    setTimeout(() => (label.textContent = "Copy"), 1600);
-  });
-});
-
-// Limited-time offer: live countdowns, the end date in words, the site-wide
-// banner (hidden in the HTML, shown only while the offer runs), and a switch
-// to the "offer ended" copy once the deadline has passed.
-// To extend the offer, change OFFER_ENDS; every page follows it.
-const OFFER_ENDS = "2026-11-05T23:59:59Z";
-// Prices as Polar charges them. US visitors get dollars (Polar picks the
-// checkout currency from the buyer's location); links can force a currency
-// with ?currency=usd or ?currency=gbp.
-const OFFER_PRICES = {
-  gbp: {
-    sale: "£12.50",
-    full: "£50",
-    save: "£37.50",
-    tax: "VAT included",
-    taxSentence: "the price includes VAT",
-  },
-  usd: {
-    sale: "$12.50",
-    full: "$49.99",
-    save: "$37.49",
-    tax: "plus any sales tax",
-    taxSentence: "sales tax is added where it applies",
-  },
-};
-const US_TIME_ZONE =
-  /^(America\/(New_York|Detroit|Kentucky|Indiana|Chicago|Menominee|North_Dakota|Denver|Boise|Phoenix|Los_Angeles|Anchorage|Juneau|Sitka|Metlakatla|Yakutat|Nome|Adak)|Pacific\/Honolulu|US\/)/;
-const banners = document.querySelectorAll("[data-offer-banner]");
-if (banners.length || document.querySelector("[data-offer-live]")) {
-  const ends = new Date(OFFER_ENDS).getTime();
-  const date = new Date(ends).toLocaleDateString("en-GB", {
-    weekday: "long",
-    day: "numeric",
-    month: "long",
-    timeZone: "Europe/London",
-  });
-  document
-    .querySelectorAll("[data-offer-date]")
-    .forEach((el) => (el.textContent = date));
-
-  const asked = new URLSearchParams(location.search)
-    .get("currency")
-    ?.toLowerCase();
-  const inUS = US_TIME_ZONE.test(
-    Intl.DateTimeFormat().resolvedOptions().timeZone || "",
-  );
-  const currency = asked in OFFER_PRICES ? asked : inUS ? "usd" : "gbp";
-  if (currency === "usd") {
-    document
-      .querySelectorAll("[data-price]")
-      .forEach((el) => (el.textContent = OFFER_PRICES.usd[el.dataset.price]));
-  }
-  if (inUS) {
-    // The deadline in the visitor's own time, e.g. "6:59pm EST".
-    const time = new Date(ends)
-      .toLocaleTimeString("en-US", {
-        hour: "numeric",
-        minute: "2-digit",
-        timeZoneName: "short",
-      })
-      .replace(/\s?([AP])M/, (_, x) => `${x.toLowerCase()}m`);
-    document
-      .querySelectorAll("[data-offer-time]")
-      .forEach((el) => (el.textContent = time));
-  }
-
-  const timers = document.querySelectorAll("[data-countdown]");
-  const pad = (n) => String(n).padStart(2, "0");
-  let interval = null;
-
-  const tick = () => {
-    const left = ends - Date.now();
-    if (left <= 0) {
-      clearInterval(interval);
-      document
-        .querySelectorAll("[data-offer-live]")
-        .forEach((el) => (el.hidden = true));
-      document
-        .querySelectorAll("[data-offer-over]")
-        .forEach((el) => (el.hidden = false));
-      banners.forEach((el) => (el.hidden = true));
-      return false;
-    }
-    const s = Math.floor(left / 1000);
-    const parts = {
-      days: Math.floor(s / 86400),
-      hours: Math.floor(s / 3600) % 24,
-      mins: Math.floor(s / 60) % 60,
-      secs: s % 60,
-    };
-    timers.forEach((timer) => {
-      if (timer.dataset.countdown === "short") {
-        timer.textContent = `${parts.days}d ${pad(parts.hours)}h ${pad(parts.mins)}m ${pad(parts.secs)}s left`;
-      } else {
-        timer
-          .querySelectorAll("[data-unit]")
-          .forEach((el) => (el.textContent = pad(parts[el.dataset.unit])));
-      }
-    });
-    return true;
-  };
-
-  if (tick()) {
-    banners.forEach((el) => (el.hidden = false));
-    interval = setInterval(tick, 1000);
-  }
-}
-
-// Soft glow that follows the cursor across the whole page.
-const glow = document.getElementById("cursor-glow");
-if (glow) {
-  let pending = false;
-  let x = window.innerWidth / 2;
-  let y = window.innerHeight / 3;
-
-  const paint = () => {
-    glow.style.background = `radial-gradient(260px circle at ${x}px ${y}px, rgba(129,140,248,0.55), rgba(99,102,241,0.22) 45%, transparent 70%)`;
-    pending = false;
-  };
-
-  window.addEventListener("pointermove", (event) => {
-    x = event.clientX;
-    y = event.clientY;
-    if (!pending) {
-      pending = true;
-      requestAnimationFrame(paint);
-    }
-  });
-
-  paint();
-}
-
 // Nokia-style Snake, playing itself in the hero background.
 const canvas = document.getElementById("snake-canvas");
 if (canvas) {
   const ctx = canvas.getContext("2d");
   const CELL = 16;
   const MAX_LENGTH = 40;
-  const isDark = () =>
-    window.matchMedia("(prefers-color-scheme: dark)").matches;
+  const isDark = () => document.documentElement.classList.contains("dark");
 
   let cols = 0;
   let rows = 0;
@@ -239,7 +171,7 @@ if (canvas) {
   }
 
   function resize() {
-    const rect = canvas.parentElement.getBoundingClientRect();
+    const rect = canvas.getBoundingClientRect();
     canvas.width = Math.max(1, Math.floor(rect.width));
     canvas.height = Math.max(1, Math.floor(rect.height));
     cols = Math.max(1, Math.floor(canvas.width / CELL));
@@ -289,9 +221,7 @@ if (canvas) {
     const dark = isDark();
     ctx.clearRect(0, 0, canvas.width, canvas.height);
 
-    ctx.strokeStyle = dark
-      ? "rgba(148,163,184,0.07)"
-      : "rgba(100,116,139,0.08)";
+    ctx.strokeStyle = dark ? "rgba(168,162,158,0.06)" : "rgba(68,64,60,0.06)";
     ctx.lineWidth = 1;
     for (let x = 0; x <= cols; x++) {
       ctx.beginPath();
@@ -306,14 +236,15 @@ if (canvas) {
       ctx.stroke();
     }
 
-    ctx.fillStyle = dark ? "rgba(52,211,153,0.6)" : "rgba(5,150,105,0.5)";
+    // Ember food from the logo; a stone snake that stays behind the text.
+    ctx.fillStyle = dark ? "rgba(255,106,61,0.7)" : "rgba(192,61,20,0.55)";
     ctx.fillRect(food.x * CELL + 3, food.y * CELL + 3, CELL - 6, CELL - 6);
 
     snake.forEach((segment, index) => {
-      const alpha = 0.55 - (index / snake.length) * 0.35;
+      const alpha = 0.3 - (index / snake.length) * 0.2;
       ctx.fillStyle = dark
-        ? `rgba(52,211,153,${alpha})`
-        : `rgba(15,23,42,${alpha})`;
+        ? `rgba(214,211,209,${alpha})`
+        : `rgba(28,25,23,${alpha})`;
       ctx.fillRect(
         segment.x * CELL + 1,
         segment.y * CELL + 1,
@@ -338,13 +269,23 @@ if (canvas) {
     intervalId = null;
   }
 
+  // With reduced motion the board is drawn once and stays still.
+  const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   resize();
-  start();
-  window.addEventListener("resize", resize);
-  document.addEventListener("visibilitychange", () => {
-    if (document.hidden) stop();
-    else start();
-  });
+  if (still) {
+    draw();
+    window.addEventListener("resize", () => {
+      resize();
+      draw();
+    });
+  } else {
+    start();
+    window.addEventListener("resize", resize);
+    document.addEventListener("visibilitychange", () => {
+      if (document.hidden) stop();
+      else start();
+    });
+  }
 }
 
 // ---- Motion and polish ------------------------------------------------
@@ -354,7 +295,9 @@ const reduceMotion = window.matchMedia(
 if (reduceMotion) document.documentElement.classList.add("no-motion");
 
 // Reveal sections and animate the report card as they scroll into view.
-const revealTargets = document.querySelectorAll(".reveal, .report-card");
+const revealTargets = document.querySelectorAll(
+  ".reveal, .report-card, .bv, .receipt-wrap",
+);
 if ("IntersectionObserver" in window && !reduceMotion) {
   const io = new IntersectionObserver(
     (entries) => {
@@ -390,8 +333,7 @@ function countUp(card) {
 }
 
 // Terminal demo: an illustrative /seo audit run, played when it comes into view.
-const terminal = document.getElementById("terminal-demo");
-if (terminal) {
+function terminalRun(terminal) {
   const SPIN = ["⠋", "⠙", "⠹", "⠸", "⠼", "⠴", "⠦", "⠧", "⠇", "⠏"];
   const agents = [
     ["seo-technical", "9 findings"],
@@ -511,27 +453,82 @@ if (terminal) {
     running = false;
   }
 
-  if (reduceMotion || !("IntersectionObserver" in window)) {
-    finalState();
-  } else {
-    finalState();
+  return { play, reset, finalState };
+}
+
+// The stand-alone demo (phones, tablets and no pinned layout): plays once
+// when it comes into view.
+const terminalDemo = document.getElementById("terminal-demo");
+if (terminalDemo) {
+  const run = terminalRun(terminalDemo);
+  run.finalState();
+  if (!reduceMotion && "IntersectionObserver" in window) {
     const tio = new IntersectionObserver(
       (entries) => {
         if (entries.some((e) => e.isIntersecting)) {
           tio.disconnect();
-          play();
+          run.play();
         }
       },
       { threshold: 0.35 },
     );
-    tio.observe(terminal);
+    tio.observe(terminalDemo);
   }
+  terminalDemo
+    .closest(".terminal")
+    ?.querySelector(".terminal-replay")
+    ?.addEventListener("click", () => {
+      run.reset();
+      if (reduceMotion) run.finalState();
+      else run.play();
+    });
+}
 
-  document.querySelector(".terminal-replay")?.addEventListener("click", () => {
-    reset();
-    if (reduceMotion) finalState();
-    else play();
-  });
+// How it works on desktop: the terminal stays pinned while the steps scroll
+// past, and shows the screen for whichever step crosses the middle of the
+// window.
+const pin = document.querySelector(".pin");
+if (pin && "IntersectionObserver" in window) {
+  const panes = [...pin.querySelectorAll(".pin-pane")];
+  const steps = [...pin.querySelectorAll(".pin-steps > li")];
+  const count = pin.querySelector(".pin-count");
+  const bar = pin.querySelector(".pin-bar");
+  const runPane = pin.querySelector(".terminal-run");
+  const run = runPane && terminalRun(runPane);
+  run?.finalState();
+  let active = -1;
+  const show = (index, replay = false) => {
+    if (index === active && !replay) return;
+    active = index;
+    panes.forEach((pane, i) => {
+      // Dropping the class first restarts the line-by-line animation.
+      if (replay && i === index) {
+        pane.classList.remove("is-active");
+        void pane.offsetWidth;
+      }
+      pane.classList.toggle("is-active", i === index);
+    });
+    steps.forEach((step, i) => step.classList.toggle("is-active", i === index));
+    count.textContent = `${index + 1} / ${steps.length}`;
+    bar.style.width = `${((index + 1) / steps.length) * 100}%`;
+    if (!run) return;
+    run.reset();
+    if (panes[index] === runPane && !reduceMotion) run.play();
+    else run.finalState();
+  };
+  const pio = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) show(steps.indexOf(entry.target));
+      });
+    },
+    { rootMargin: "-50% 0px -50% 0px" },
+  );
+  steps.forEach((step) => pio.observe(step));
+  show(0);
+  pin
+    .querySelector(".terminal-replay")
+    .addEventListener("click", () => show(active, true));
 }
 
 // PDF preview: scales an A4 page to fit, cycles pages while in view, and
@@ -632,6 +629,25 @@ if (pdfFrame) {
   } else {
     show(0);
   }
+}
+
+// On phones the floating WhatsApp button hides while a primary button is on
+// screen, so it never sits on top of one (the CSS only acts below 768px).
+const waChat = document.getElementById("wa-chat");
+const ctas = document.querySelectorAll("[data-cta]");
+if (!ctas.length || !("IntersectionObserver" in window)) {
+  waChat?.classList.remove("is-tucked");
+} else if (waChat) {
+  const visible = new Set();
+  const cio = new IntersectionObserver((entries) => {
+    entries.forEach((entry) =>
+      entry.isIntersecting
+        ? visible.add(entry.target)
+        : visible.delete(entry.target),
+    );
+    waChat.classList.toggle("is-tucked", visible.size > 0);
+  });
+  ctas.forEach((cta) => cio.observe(cta));
 }
 
 // WhatsApp buttons (the floating one and any element with data-wa). The number
@@ -784,4 +800,98 @@ document.querySelectorAll(".wl-gallery").forEach((gallery) => {
   });
   window.addEventListener("resize", sync);
   sync();
+});
+
+// ---- Homepage character: pointer light, bento tiles and the compare slider.
+const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)");
+
+// Dot grid: the lit patch follows the pointer across the section.
+document.querySelectorAll(".dot-field").forEach((field) => {
+  field.addEventListener("pointermove", (event) => {
+    if (!finePointer.matches) return;
+    const box = field.getBoundingClientRect();
+    field.style.setProperty("--dx", `${event.clientX}px`);
+    field.style.setProperty("--dy", `${event.clientY - box.top + 48}px`);
+  });
+});
+
+// Bento tiles: an ember light under the pointer, and the tile's little
+// visual plays again each time the pointer arrives.
+document.querySelectorAll(".bento-tile").forEach((tile) => {
+  tile.addEventListener("pointermove", (event) => {
+    const box = tile.getBoundingClientRect();
+    tile.style.setProperty("--mx", `${event.clientX - box.left}px`);
+    tile.style.setProperty("--my", `${event.clientY - box.top}px`);
+  });
+  tile.addEventListener("pointerenter", () => {
+    const visual = tile.querySelector(".bv");
+    if (!finePointer.matches || reduceMotion || !visual) return;
+    if (!visual.classList.contains("in")) return;
+    if (visual.classList.contains("report-card")) return countUp(visual);
+    visual.classList.remove("in");
+    void visual.offsetWidth; // restart the CSS animations
+    visual.classList.add("in");
+  });
+});
+
+// Compare slider: the range input is the control (so keyboard and touch work
+// natively); the handle eases towards its value instead of snapping.
+document.querySelectorAll(".compare").forEach((compare) => {
+  const range = compare.querySelector(".compare-range");
+  let pos = Number(range.value);
+  let target = pos;
+  let frame = 0;
+  let touched = false;
+  const paint = () => {
+    compare.style.setProperty("--pos", `${pos}%`);
+    compare.classList.toggle("at-start", pos < 22);
+    compare.classList.toggle("at-end", pos > 78);
+  };
+  const tick = () => {
+    pos += (target - pos) * 0.22;
+    if (Math.abs(target - pos) < 0.05) pos = target;
+    paint();
+    frame = pos === target ? 0 : requestAnimationFrame(tick);
+  };
+  const moveTo = (value) => {
+    target = value;
+    if (reduceMotion) {
+      pos = target;
+      paint();
+    } else if (!frame) frame = requestAnimationFrame(tick);
+  };
+  range.addEventListener("input", () => {
+    touched = true;
+    moveTo(Number(range.value));
+  });
+  paint();
+  // A one-off sweep when it first comes into view, to show that it moves.
+  if (reduceMotion || !("IntersectionObserver" in window)) return;
+  const cio = new IntersectionObserver(
+    (entries) => {
+      if (!entries.some((entry) => entry.isIntersecting)) return;
+      cio.disconnect();
+      const home = Number(range.value);
+      [
+        [350, 74],
+        [1150, home],
+      ].forEach(([delay, value]) =>
+        setTimeout(() => !touched && moveTo(value), delay),
+      );
+    },
+    { threshold: 0.6 },
+  );
+  cio.observe(compare);
+});
+
+// Integrations hub: pointing at a tool in the list or the diagram lights up
+// its wire.
+document.querySelectorAll("[data-hub]").forEach((el) => {
+  const group = el
+    .closest("section")
+    ?.querySelectorAll(`[data-hub="${el.dataset.hub}"]`);
+  if (!group) return;
+  const set = (on) => group.forEach((g) => g.classList.toggle("is-active", on));
+  el.addEventListener("pointerenter", () => set(true));
+  el.addEventListener("pointerleave", () => set(false));
 });

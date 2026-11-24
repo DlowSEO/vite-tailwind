@@ -1,8 +1,56 @@
 @import "tailwindcss";
 
 @theme {
-  --font-inter: Inter, Avenir, Helvetica, Arial, sans-serif;
+  --font-sans: "Geist Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Geist Mono Variable", ui-monospace, "SF Mono", Menlo, monospace;
+  /* Serif for large headlines only, never labels or buttons. */
+  --font-display: "Newsreader Variable", Georgia, "Times New Roman", serif;
+
+  /* Ember, the chevron in the logo. 500 is the brand colour; use 700 for
+     text on light backgrounds and dark text on a 500 fill. */
+  --color-ember-50: #fff5f1;
+  --color-ember-100: #ffe7de;
+  --color-ember-200: #ffcab6;
+  --color-ember-300: #ffa585;
+  --color-ember-400: #ff875f;
+  --color-ember-500: #ff6a3d;
+  --color-ember-600: #ec4f1f;
+  --color-ember-700: #c03d14;
+  --color-ember-800: #973214;
+  --color-ember-900: #7a2c14;
+  --color-ember-950: #421307;
+
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
 }
+
+/* Page surfaces. They switch with the theme, so bg-paper, bg-sand and
+   bg-clay need no dark: variants. Paper is the page, sand and white are
+   full-width bands, clay is the inset panel behind the PDF. */
+@theme inline {
+  --color-paper: var(--surface-paper);
+  --color-sand: var(--surface-sand);
+  --color-clay: var(--surface-clay);
+}
+
+:root {
+  --surface-paper: #f7f5f0;
+  --surface-sand: #efe8dc;
+  --surface-white: #ffffff;
+  --surface-clay: #f2e1d3;
+}
+
+.dark {
+  --surface-paper: #171513;
+  --surface-sand: #1e1b18;
+  --surface-white: #1b1917;
+  --surface-clay: #2a1f18;
+  color-scheme: dark;
+}
+
+/* dark: applies when <html> has the .dark class (set before paint from the
+   visitor's choice or their system setting; see the theme script in the head
+   and main.js), and always inside a dark band. */
+@custom-variant dark (&:where(.dark, .dark *, .band-dark, .band-dark *));
 
 /*
   The default border color has changed to `currentColor` in Tailwind CSS v4,
@@ -18,17 +66,24 @@
   ::before,
   ::backdrop,
   ::file-selector-button {
-    border-color: var(--color-gray-200, currentColor);
+    border-color: var(--color-stone-200, currentColor);
   }
 }
 
 :root {
-  color-scheme: light dark;
+  color-scheme: light;
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   -webkit-text-size-adjust: 100%;
+}
+
+/* In-page links, such as "Show me an example", glide to their section. */
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
 }
 
 @layer base {
@@ -67,7 +122,7 @@
   border-radius: 0.5rem;
   background: rgb(255 255 255 / 0.06);
   padding: 0.3rem 0.7rem;
-  font-family: var(--font-inter);
+  font-family: var(--font-sans);
   font-size: 0.75rem;
   font-weight: 500;
   line-height: 1.25rem;
@@ -80,13 +135,130 @@
   background: rgb(255 255 255 / 0.14);
 }
 
+/* Section labels start with the ember prompt chevron from the logo. */
+.prompt::before {
+  content: ">";
+  content: ">" / "";
+  margin-right: 0.6em;
+  color: var(--color-ember-700);
+}
+
+.dark .prompt::before,
+.band-dark .prompt::before {
+  color: var(--color-ember-500);
+}
+
+/* Full-width bands that break the homepage into chapters. The content stays
+   in the page column; the background reaches the edges of the window. */
+.band {
+  position: relative;
+  isolation: isolate;
+  padding-top: 6rem;
+}
+
+.band + section {
+  padding-top: 6rem;
+}
+
+.band::before,
+.band-dark::after {
+  content: "";
+  position: absolute;
+  inset: 0 calc(50% - 50vw);
+  z-index: -1;
+  pointer-events: none;
+}
+
+.band-white::before {
+  border-block: 1px solid var(--color-stone-200);
+  background: var(--surface-white);
+}
+
+.dark .band-white::before {
+  border-color: rgb(255 255 255 / 0.06);
+}
+
+.band-sand::before {
+  background-color: var(--surface-sand);
+}
+
+/* Dark bands: the stone of the logo, with the hero's 16px grid as texture,
+   faded out towards the top and bottom edges. */
+.band-dark {
+  color: var(--color-stone-200);
+  color-scheme: dark;
+}
+
+.band-dark::before {
+  background: var(--color-stone-900);
+}
+
+.dark .band-dark::before {
+  background: #0f0e0d;
+}
+
+.band-dark::after {
+  background-image:
+    linear-gradient(to right, rgb(168 162 158 / 0.07) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(168 162 158 / 0.07) 1px, transparent 1px);
+  background-position: center top;
+  background-size: 16px 16px;
+  mask-image: linear-gradient(
+    to bottom,
+    transparent,
+    #000 20%,
+    #000 80%,
+    transparent
+  );
+}
+
 /* Commands dropdown in the header */
 .nav-menu summary::-webkit-details-marker {
   display: none;
 }
 
-.nav-menu[open] summary svg {
+.nav-menu[open] summary .chevron {
   transform: rotate(180deg);
+}
+
+/* Phone header: the links collapse behind the menu button once JS is running. */
+.nav-toggle {
+  display: none;
+}
+
+.nav-toggle[aria-expanded="false"] .nav-toggle-close,
+.nav-toggle[aria-expanded="true"] .nav-toggle-open {
+  display: none;
+}
+
+@media (width < 48rem) {
+  .js .nav-toggle {
+    display: inline-flex;
+  }
+
+  .js .site-nav {
+    display: none;
+  }
+
+  .js .nav-open .site-nav {
+    display: flex;
+  }
+
+  /* The WhatsApp button steps aside while a primary button is on screen or
+     the menu is open. */
+  #wa-chat.is-tucked,
+  .menu-open #wa-chat {
+    visibility: hidden;
+    opacity: 0;
+    pointer-events: none;
+  }
+}
+
+#wa-chat {
+  transition:
+    opacity 0.2s,
+    visibility 0.2s,
+    background-color 0.15s;
 }
 
 /* ---- Motion and polish ------------------------------------------------ */
@@ -108,50 +280,15 @@ header {
 /* Sections rise in as they scroll into view (only when JS is running). */
 .js .reveal {
   opacity: 0;
-  transform: translateY(18px);
+  transform: translateY(8px);
   transition:
-    opacity 0.6s ease,
-    transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
+    opacity 0.45s var(--ease-out),
+    transform 0.45s var(--ease-out);
 }
 
 .js .reveal.in {
   opacity: 1;
   transform: none;
-}
-
-/* Rotating light around the Pro pricing card. */
-@property --angle {
-  syntax: "<angle>";
-  initial-value: 0deg;
-  inherits: false;
-}
-
-.glow-border::before {
-  content: "";
-  position: absolute;
-  inset: -2px;
-  border-radius: inherit;
-  padding: 2px;
-  background: conic-gradient(
-    from var(--angle),
-    transparent 0 62%,
-    var(--glow-a, rgb(59 130 246 / 0.9)) 78%,
-    var(--glow-b, rgb(165 180 252)) 86%,
-    transparent 100%
-  );
-  -webkit-mask:
-    linear-gradient(#000 0 0) content-box,
-    linear-gradient(#000 0 0);
-  -webkit-mask-composite: xor;
-  mask-composite: exclude;
-  animation: glow-spin 6s linear infinite;
-  pointer-events: none;
-}
-
-@keyframes glow-spin {
-  to {
-    --angle: 360deg;
-  }
 }
 
 /* Terminal demo. */
@@ -166,15 +303,15 @@ header {
 }
 
 .terminal-body .t-dim {
-  color: rgb(100 116 139);
+  color: var(--color-stone-400);
 }
 
 .terminal-body .t-ok {
-  color: rgb(52 211 153);
+  color: #4cc38a;
 }
 
 .terminal-body .t-accent {
-  color: rgb(147 197 253);
+  color: var(--color-ember-300);
 }
 
 .terminal-body .t-score {
@@ -188,7 +325,7 @@ header {
   height: 1.1em;
   margin-left: 1px;
   vertical-align: -0.2em;
-  background: rgb(147 197 253);
+  background: var(--color-ember-500);
   animation: caret 1s steps(1) infinite;
 }
 
@@ -227,7 +364,6 @@ header {
     transition: none;
   }
 
-  .glow-border::before,
   .terminal-body .t-caret {
     animation: none;
   }
@@ -240,15 +376,15 @@ header {
 
 /* ---- Report card tones ---------------------------------------------------- */
 .tone-bad {
-  background: linear-gradient(90deg, #f43f5e, #fb7185);
+  background: #e5484d;
 }
 
 .tone-warn {
-  background: linear-gradient(90deg, #f59e0b, #fbbf24);
+  background: #f59e0b;
 }
 
 .tone-good {
-  background: linear-gradient(90deg, #10b981, #34d399);
+  background: #3fa877;
 }
 
 /* Hidden site name: blurred placeholder text, never the real domain. */
@@ -262,20 +398,6 @@ header {
   position: relative;
   padding: 18px 22px 26px;
   perspective: 1600px;
-}
-
-.pdf-stage::before {
-  content: "";
-  position: absolute;
-  inset: 8% 4%;
-  border-radius: 40px;
-  background: radial-gradient(
-    60% 60% at 50% 45%,
-    rgb(79 70 229 / 0.35),
-    transparent 70%
-  );
-  filter: blur(30px);
-  pointer-events: none;
 }
 
 .pdf-sheet,
@@ -315,8 +437,8 @@ header {
   overflow: hidden;
   background: #fff;
   box-shadow:
-    0 30px 80px -24px rgb(2 6 23 / 0.55),
-    0 0 0 1px rgb(15 23 42 / 0.06);
+    0 24px 48px -24px rgb(0 0 0 / 0.35),
+    0 0 0 1px rgb(0 0 0 / 0.06);
 }
 
 .pdf-scaler {
@@ -335,7 +457,7 @@ header {
   padding: 34px 40px 50px;
   background: #fff;
   color: #0f172a;
-  font-family: var(--font-inter);
+  font-family: var(--font-sans);
   font-size: 12px;
   line-height: 1.5;
   opacity: 0;
@@ -386,7 +508,7 @@ header {
   width: 10px;
   height: 10px;
   border-radius: 3px;
-  background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+  background: #1d4ed8;
 }
 
 .pdf-h {
@@ -428,31 +550,7 @@ header {
   padding: 58px 44px;
   overflow: hidden;
   color: #fff;
-  background: linear-gradient(135deg, #0b1b4d, #1d4ed8 45%, #6d28d9);
-}
-
-.pdf-mesh {
-  position: absolute;
-  inset: -40%;
-  background:
-    radial-gradient(
-      35% 35% at 30% 30%,
-      rgb(56 189 248 / 0.55),
-      transparent 70%
-    ),
-    radial-gradient(
-      30% 30% at 70% 60%,
-      rgb(236 72 153 / 0.45),
-      transparent 70%
-    ),
-    radial-gradient(40% 40% at 50% 90%, rgb(129 140 248 / 0.5), transparent 70%);
-  animation: pdf-mesh 14s ease-in-out infinite alternate;
-}
-
-@keyframes pdf-mesh {
-  to {
-    transform: rotate(35deg) scale(1.15);
-  }
+  background: #14213d;
 }
 
 .pdf-cover-band > p {
@@ -564,9 +662,9 @@ header {
 .pdf-cover-verdict {
   margin-top: 22px;
   padding: 14px 16px;
-  border-left: 3px solid #6366f1;
+  border-left: 3px solid #1d4ed8;
   border-radius: 8px;
-  background: linear-gradient(90deg, #eef2ff, #fff);
+  background: #eff4ff;
   color: #334155;
   font-size: 12.5px;
 }
@@ -599,7 +697,7 @@ header {
 
 .pdf-cat b {
   text-align: right;
-  font-family: ui-monospace, monospace;
+  font-family: var(--font-mono);
 }
 
 .pdf-track {
@@ -779,7 +877,7 @@ header {
   border-radius: 8px;
   background: #0f172a;
   color: #7dd3fc;
-  font-family: ui-monospace, monospace;
+  font-family: var(--font-mono);
   font-size: 9.5px;
   overflow-wrap: anywhere;
 }
@@ -840,26 +938,26 @@ header {
 }
 
 .phase-rose {
-  background: linear-gradient(90deg, #e11d48, #fb7185);
+  background: #e11d48;
 }
 
 .phase-amber {
-  background: linear-gradient(90deg, #d97706, #fbbf24);
+  background: #d97706;
 }
 
 .phase-blue {
-  background: linear-gradient(90deg, #2563eb, #818cf8);
+  background: #2563eb;
 }
 
 .phase-emerald {
-  background: linear-gradient(90deg, #059669, #34d399);
+  background: #059669;
 }
 
 .pdf-callout {
   margin-top: 16px;
   padding: 14px 16px;
   border-radius: 12px;
-  background: linear-gradient(135deg, #ecfdf5, #eff6ff);
+  background: #ecfdf5;
   color: #065f46;
   font-size: 12px;
 }
@@ -873,33 +971,38 @@ header {
   overflow: hidden;
   padding: 0.8rem 1rem;
   border: 1px solid transparent;
-  border-radius: 0.9rem;
+  border-radius: 12px;
   text-align: left;
   cursor: pointer;
   transition:
-    background 0.2s,
-    border-color 0.2s;
+    background-color 0.15s var(--ease-out),
+    border-color 0.15s var(--ease-out);
 }
 
 .pdf-tab:hover {
-  background: rgb(148 163 184 / 0.08);
+  background: rgb(120 113 108 / 0.08);
 }
 
 .pdf-tab.is-active {
-  border-color: rgb(59 130 246 / 0.35);
-  background: rgb(59 130 246 / 0.08);
+  border-color: rgb(120 113 108 / 0.2);
+  background: rgb(120 113 108 / 0.08);
 }
 
 .pdf-tab-n {
   grid-row: span 2;
-  color: rgb(59 130 246);
-  font-family: ui-monospace, monospace;
+  color: var(--color-ember-800);
+  font-family: var(--font-mono);
   font-size: 0.75rem;
   line-height: 1.6rem;
 }
 
 .pdf-tab-t {
-  font-weight: 600;
+  font-weight: 500;
+}
+
+.dark .pdf-tab-n,
+.band-dark .pdf-tab-n {
+  color: var(--color-ember-500);
 }
 
 .pdf-tab-d {
@@ -913,7 +1016,7 @@ header {
   left: 0;
   width: 0;
   height: 2px;
-  background: linear-gradient(90deg, #3b82f6, #8b5cf6);
+  background: var(--color-ember-500);
 }
 
 .pdf-tab.is-active.is-timing .pdf-tab-bar {
@@ -934,10 +1037,6 @@ header {
   .pdf-donut,
   .pdf-finding {
     transition: none !important;
-  }
-
-  .pdf-mesh {
-    animation: none;
   }
 }
 
@@ -1004,7 +1103,7 @@ header {
 .pdf-strip div {
   padding: 12px;
   border-radius: 12px;
-  background: linear-gradient(135deg, #0b1b4d, #1d4ed8 60%, #6d28d9);
+  background: #14213d;
   color: rgb(255 255 255 / 0.75);
   font-size: 10px;
 }
@@ -1034,7 +1133,7 @@ header {
 .pdf-more code {
   margin-left: auto;
   color: #64748b;
-  font-family: ui-monospace, monospace;
+  font-family: var(--font-mono);
   font-size: 9.5px;
 }
 
@@ -1069,7 +1168,7 @@ header {
 }
 
 .wl-track:focus-visible {
-  outline: 2px solid #3b82f6;
+  outline: 2px solid var(--color-ember-500);
   outline-offset: -2px;
   border-radius: 12px;
 }
@@ -1576,141 +1675,610 @@ header {
   background: #f5f3ff;
 }
 
-/* ---- Halloween offer (/reddit/) ---------------------------------------- */
+/* ---- Texture and character ------------------------------------------- */
 
-/* Night sky behind the whole page: violet and pumpkin glows plus faint stars. */
-.hw-sky {
-  background:
-    radial-gradient(
-      60rem 32rem at 85% -8%,
-      rgb(124 58 237 / 0.3),
-      transparent 70%
-    ),
-    radial-gradient(
-      50rem 28rem at 0% 105%,
-      rgb(234 88 12 / 0.16),
-      transparent 70%
-    );
+/* Paper grain: a tiny tiled noise image, dark specks on light surfaces and
+   light specks on dark ones. */
+:root {
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.33  0 0 0 0 0.26  0 0 0 0 0.18  0 0 0 0.11 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url%28%23n%29'/%3E%3C/svg%3E");
 }
 
-.hw-sky::before {
+.dark {
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1  0 0 0 0 0.96  0 0 0 0 0.9  0 0 0 0.07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url%28%23n%29'/%3E%3C/svg%3E");
+}
+
+.band-sand::before {
+  background-image: var(--grain);
+}
+
+/* Dot grid behind a section, lit around the pointer (main.js moves --dx and
+   --dy; they are registered so the light eases instead of jumping). */
+@property --dx {
+  syntax: "<length-percentage>";
+  inherits: true;
+  initial-value: 50%;
+}
+
+@property --dy {
+  syntax: "<length-percentage>";
+  inherits: true;
+  initial-value: 35%;
+}
+
+.dot-field {
+  position: relative;
+  isolation: isolate;
+  transition:
+    --dx 0.5s var(--ease-out),
+    --dy 0.5s var(--ease-out);
+}
+
+.dot-field::before {
+  content: "";
+  position: absolute;
+  inset: -3rem calc(50% - 50vw) 0;
+  z-index: -1;
+  background-image: radial-gradient(
+    circle,
+    rgb(120 113 108 / 0.5) 1px,
+    transparent 1.5px
+  );
+  background-position: center top;
+  background-size: 22px 22px;
+  mask-image: radial-gradient(
+    32rem circle at var(--dx) var(--dy),
+    #000,
+    transparent 75%
+  );
+  pointer-events: none;
+}
+
+/* Bento command tiles. */
+.bento {
+  scrollbar-width: none;
+}
+
+.bento::-webkit-scrollbar {
+  display: none;
+}
+
+.bento-tile {
+  position: relative;
+  isolation: isolate;
+}
+
+/* A soft ember light that follows the pointer across a tile. */
+.bento-tile::before {
   content: "";
   position: absolute;
   inset: 0;
-  background-image:
-    radial-gradient(circle at 24px 32px, #fff 0 1px, transparent 1.5px),
-    radial-gradient(
-      circle at 130px 90px,
-      rgb(255 255 255 / 0.7) 0 1px,
-      transparent 1.5px
-    ),
-    radial-gradient(
-      circle at 210px 160px,
-      rgb(253 230 138 / 0.8) 0 1.2px,
-      transparent 1.8px
-    ),
-    radial-gradient(circle at 300px 40px, #fff 0 0.8px, transparent 1.3px),
-    radial-gradient(
-      circle at 350px 220px,
-      rgb(255 255 255 / 0.6) 0 1px,
-      transparent 1.5px
-    );
-  background-size: 380px 260px;
-  opacity: 0.45;
-  mask-image: linear-gradient(to bottom, #000, transparent 75%);
+  z-index: -1;
+  border-radius: inherit;
+  background: radial-gradient(
+    15rem circle at var(--mx, 50%) var(--my, 50%),
+    rgb(255 106 61 / 0.16),
+    transparent 70%
+  );
+  opacity: 0;
+  transition: opacity 0.3s;
+  pointer-events: none;
 }
 
-.hw-moon {
-  background:
-    radial-gradient(
-      circle at 62% 36%,
-      rgb(120 53 15 / 0.12) 0 9%,
-      transparent 10%
-    ),
-    radial-gradient(
-      circle at 38% 64%,
-      rgb(120 53 15 / 0.1) 0 7%,
-      transparent 8%
-    ),
-    radial-gradient(
-      circle at 70% 70%,
-      rgb(120 53 15 / 0.08) 0 5%,
-      transparent 6%
-    ),
-    radial-gradient(circle at 35% 30%, #fffbe8, #fde68a 55%, #f4c25b);
+.bento-tile:hover::before {
+  opacity: 1;
+}
+
+/* Pieces of a tile's visual. Each plays once when the visual scrolls into
+   view; --d is its delay in milliseconds. */
+.bva-grow {
+  --bva: bva-grow;
+  transform-origin: left;
+}
+
+.bva-rise {
+  --bva: bva-rise;
+  transform-origin: bottom;
+}
+
+.bva-pop {
+  --bva: bva-pop;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.bva-fade {
+  --bva: bva-fade;
+}
+
+.bva-draw {
+  --bva: bva-draw;
+  stroke-dasharray: 1;
+}
+
+@keyframes bva-grow {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+@keyframes bva-rise {
+  from {
+    transform: scaleY(0);
+  }
+}
+
+@keyframes bva-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.2);
+  }
+}
+
+@keyframes bva-fade {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+
+@keyframes bva-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
+
+/* Before and after slider. --pos is where the handle sits. */
+.compare-pro {
+  clip-path: inset(0 0 0 var(--pos));
+}
+
+.compare-range {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: ew-resize;
+  touch-action: pan-y;
+}
+
+.compare-handle {
+  position: absolute;
+  inset-block: 0;
+  left: var(--pos);
+  width: 2px;
+  margin-left: -1px;
+  background: var(--color-ember-500);
+  pointer-events: none;
+}
+
+.compare-handle span {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: grid;
+  width: 2.75rem;
+  height: 2.75rem;
+  place-items: center;
+  border-radius: 999px;
+  background: #fff;
   box-shadow:
-    0 0 60px 12px rgb(253 230 138 / 0.25),
-    0 0 180px 60px rgb(251 146 60 / 0.12);
-  opacity: 0.9;
+    0 6px 16px rgb(0 0 0 / 0.2),
+    0 0 0 1px rgb(0 0 0 / 0.08);
+  color: var(--color-stone-900);
+  translate: -50% -50%;
+  transition: scale 0.18s var(--ease-out);
 }
 
-/* Bats drift on the outer element and flap on the inner SVG. */
-.hw-bat-path {
-  animation: hw-drift 14s ease-in-out infinite;
+.compare-range:active + .compare-handle span {
+  scale: 1.12;
 }
 
-.hw-bat {
-  transform-origin: 50% 60%;
-  animation: hw-flap 0.26s ease-in-out infinite alternate;
+.compare-range:focus-visible + .compare-handle span {
+  outline: 2px solid var(--color-ember-500);
+  outline-offset: 3px;
 }
 
-@keyframes hw-flap {
+/* The label of whichever side is nearly covered fades out. */
+.compare-stage > div > span:first-child {
+  transition: opacity 0.2s;
+}
+
+.compare.at-start .compare-stage > div:first-child > span:first-child,
+.compare.at-end .compare-pro > span:first-child {
+  opacity: 0;
+}
+
+/* Pricing receipt: white paper hanging from a printer slot, in both themes. */
+.receipt-wrap {
+  padding-top: 0.3rem;
+  filter: drop-shadow(0 16px 22px rgb(28 25 23 / 0.18));
+}
+
+.receipt-slot {
+  position: absolute;
+  inset: 0 -0.75rem auto;
+  z-index: 1;
+  height: 0.7rem;
+  border-radius: 999px;
+  background: linear-gradient(#44403c, #1c1917);
+  box-shadow: inset 0 -2px 0 rgb(0 0 0 / 0.5);
+}
+
+/* Clips only the top edge, so the paper appears to come out of the slot. */
+.receipt-clip {
+  clip-path: inset(0.3rem -4rem -4rem);
+}
+
+.receipt-swing {
+  rotate: -1.2deg;
+  transform-origin: top center;
+  transition: rotate 0.7s cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+
+.receipt-wrap:hover .receipt-swing {
+  rotate: 0.8deg;
+}
+
+.receipt {
+  --z: 7px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.3  0 0 0 0 0.27  0 0 0 0 0.22  0 0 0 0.06 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url%28%23n%29'/%3E%3C/svg%3E");
+  mask: conic-gradient(
+      from -45deg at bottom,
+      #0000,
+      #000 1deg 89deg,
+      #0000 90deg
+    )
+    50% / calc(2 * var(--z)) 100%;
+}
+
+.receipt-barcode {
+  height: 2.25rem;
+  background: repeating-linear-gradient(
+    90deg,
+    #1c1917 0 2px,
+    transparent 2px 5px,
+    #1c1917 5px 6px,
+    transparent 6px 9px,
+    #1c1917 9px 12px,
+    transparent 12px 14px
+  );
+}
+
+/* Rubber stamp, in the style of the 12+ seal. */
+.stamp {
+  position: absolute;
+  top: 0.6rem;
+  right: 0.6rem;
+  display: flex;
+  width: 4.75rem;
+  height: 4.75rem;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid currentColor;
+  border-radius: 999px;
+  color: var(--color-ember-700);
+  font-family: var(--font-mono);
+  line-height: 1.3;
+  mix-blend-mode: multiply;
+  rotate: -14deg;
+}
+
+.stamp::before {
+  content: "";
+  position: absolute;
+  inset: 5px;
+  border: 1px dashed currentColor;
+  border-radius: inherit;
+  opacity: 0.7;
+}
+
+@keyframes receipt-print {
+  from {
+    transform: translateY(-101%);
+  }
+}
+
+@keyframes stamp-in {
+  from {
+    opacity: 0;
+    scale: 2.4;
+  }
+
+  60% {
+    opacity: 1;
+    scale: 0.94;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Tiles rise in one after another once the section is in view. */
+  .js .reveal .bento > li {
+    opacity: 0;
+    transform: translateY(16px) scale(0.98);
+    transition:
+      opacity 0.5s var(--ease-out),
+      transform 0.5s var(--ease-out);
+    transition-delay: calc(var(--i) * 60ms);
+  }
+
+  .js .reveal.in .bento > li {
+    opacity: 1;
+    transform: none;
+  }
+
+  .js .bv:not(.in) .bva {
+    opacity: 0;
+  }
+
+  .bv.in .bva {
+    animation: var(--bva) 0.7s var(--ease-out) both;
+    animation-delay: calc(var(--d, 0) * 1ms);
+  }
+
+  /* The receipt prints in steps, then the stamp lands. */
+  .js .receipt-wrap:not(.in) .receipt-swing {
+    transform: translateY(-101%);
+  }
+
+  .receipt-wrap.in .receipt-swing {
+    animation: receipt-print 1.7s steps(17, end) 0.15s both;
+  }
+
+  .js .receipt-wrap:not(.in) .stamp {
+    opacity: 0;
+  }
+
+  .receipt-wrap.in .stamp {
+    animation: stamp-in 0.45s cubic-bezier(0.2, 0.9, 0.3, 1) 2s both;
+  }
+}
+
+/* Findings ticker: a dark strip the full width of the window. */
+.ticker {
+  display: grid;
+  gap: 0.4rem;
+  margin-inline: calc(50% - 50vw);
+  padding-block: 0.7rem;
+  overflow: hidden;
+  border-block: 1px solid rgb(255 255 255 / 0.08);
+  color: var(--color-stone-200);
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  line-height: 1.5rem;
+  --ticker-bg: var(--color-stone-900);
+  position: relative;
+  background: var(--ticker-bg);
+}
+
+.dark .ticker {
+  --ticker-bg: #0f0e0d;
+}
+
+/* The text fades into the strip at both ends. */
+.ticker::before,
+.ticker::after {
+  content: "";
+  position: absolute;
+  inset-block: 0;
+  z-index: 1;
+  width: 12%;
+  pointer-events: none;
+}
+
+.ticker::before {
+  left: 0;
+  background: linear-gradient(to right, var(--ticker-bg), transparent);
+}
+
+.ticker::after {
+  right: 0;
+  background: linear-gradient(to left, var(--ticker-bg), transparent);
+}
+
+.ticker-row,
+.ticker-row > div {
+  display: flex;
+  width: max-content;
+}
+
+.ticker-row > div {
+  gap: 2.75rem;
+  padding-right: 2.75rem;
+}
+
+.ticker-row span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  white-space: nowrap;
+}
+
+@keyframes ticker {
   to {
-    transform: scaleY(0.45);
+    transform: translateX(-50%);
   }
 }
 
-@keyframes hw-drift {
-  0%,
-  100% {
-    transform: translate(0, 0) rotate(-4deg);
-  }
-  25% {
-    transform: translate(26px, -14px) rotate(3deg);
-  }
-  50% {
-    transform: translate(46px, 6px) rotate(-2deg);
-  }
-  75% {
-    transform: translate(16px, 16px) rotate(4deg);
-  }
+/* Integrations hub. */
+.hub-line {
+  stroke: rgb(120 113 108 / 0.55);
+  stroke-width: 1.5;
+  stroke-dasharray: 4 6;
+  transition:
+    stroke 0.2s,
+    stroke-width 0.2s;
 }
 
-/* Jack-o'-lantern: gentle bob, candlelight flicker in the carved face. */
-.hw-float {
-  animation: hw-float 6s ease-in-out infinite;
+.hub-line.is-active {
+  stroke: var(--color-ember-500);
+  stroke-width: 2.5;
 }
 
-@keyframes hw-float {
-  50% {
-    transform: translateY(-10px);
+.hub-ring {
+  stroke: rgb(120 113 108 / 0.35);
+  stroke-dasharray: 2 7;
+  transform-origin: 200px 200px;
+}
+
+.hub-ring-2 {
+  stroke-dasharray: 1 9;
+}
+
+.hub-pulse {
+  fill: var(--color-ember-500);
+  opacity: 0;
+}
+
+.hub-core {
+  border-radius: 1rem;
+  box-shadow:
+    0 0 0 8px rgb(255 106 61 / 0.12),
+    0 12px 28px rgb(28 25 23 / 0.25);
+}
+
+.hub-node.is-active > span:first-child {
+  transform: scale(1.1);
+}
+
+.hub-row.is-active {
+  background: rgb(120 113 108 / 0.1);
+}
+
+@keyframes hub-pulse {
+  0% {
+    opacity: 0;
+    transform: translate(0, 0);
   }
-}
 
-.hw-face {
-  animation: hw-flicker 3.4s infinite;
-}
-
-@keyframes hw-flicker {
-  0%,
-  40%,
-  44%,
-  100% {
+  15%,
+  80% {
     opacity: 1;
   }
-  42% {
-    opacity: 0.7;
-  }
-  70% {
-    opacity: 0.88;
+
+  100% {
+    opacity: 0;
+    transform: translate(var(--tx), var(--ty));
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .hw-bat-path,
-  .hw-bat,
-  .hw-float,
-  .hw-face {
-    animation: none;
+@keyframes hub-flow {
+  to {
+    stroke-dashoffset: -10;
+  }
+}
+
+@keyframes hub-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes hub-beat {
+  50% {
+    box-shadow:
+      0 0 0 14px rgb(255 106 61 / 0.05),
+      0 12px 28px rgb(28 25 23 / 0.25);
+  }
+}
+
+/* Pinned terminal for How it works. Desktop with JS only; otherwise the
+   terminal demo and the four step cards (.pin-fallback) are shown. */
+.pin {
+  display: none;
+}
+
+.pin-pane {
+  visibility: hidden;
+  opacity: 0;
+  transform: translateY(10px);
+  transition:
+    opacity 0.35s var(--ease-out),
+    transform 0.35s var(--ease-out),
+    visibility 0.35s;
+}
+
+.pin-pane.is-active {
+  visibility: visible;
+  opacity: 1;
+  transform: none;
+}
+
+.pin-bar {
+  transition: width 0.5s var(--ease-out);
+}
+
+.pin-steps > li::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: -5px;
+  width: 9px;
+  height: 9px;
+  border-radius: 999px;
+  background: var(--color-stone-400);
+  transition:
+    background-color 0.3s,
+    box-shadow 0.3s,
+    scale 0.3s;
+}
+
+.pin-steps > li.is-active::before {
+  background: var(--color-ember-500);
+  box-shadow: 0 0 0 6px rgb(255 106 61 / 0.2);
+  scale: 1.3;
+}
+
+@media (min-width: 64rem) {
+  .js .pin {
+    display: grid;
+  }
+
+  .js .pin-fallback {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .ticker-row {
+    animation: ticker 70s linear infinite;
+  }
+
+  .ticker-row:nth-child(2) {
+    animation-duration: 90s;
+    animation-direction: reverse;
+  }
+
+  .ticker:hover .ticker-row {
+    animation-play-state: paused;
+  }
+
+  .hub-line {
+    animation: hub-flow 1.4s linear infinite;
+  }
+
+  .hub-ring {
+    animation: hub-spin 80s linear infinite;
+  }
+
+  .hub-ring-2 {
+    animation-duration: 120s;
+    animation-direction: reverse;
+  }
+
+  .hub-pulse {
+    animation: hub-pulse 2.6s linear infinite;
+    animation-delay: calc(var(--d) * 1ms);
+  }
+
+  .hub-core {
+    animation: hub-beat 2.6s ease-in-out infinite;
+  }
+
+  .pin-pane.is-active .t-in {
+    animation: bva-fade 0.45s var(--ease-out) both;
+    animation-delay: calc(var(--d, 0) * 1ms);
   }
 }
