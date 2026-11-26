@@ -895,3 +895,34 @@ document.querySelectorAll("[data-hub]").forEach((el) => {
   el.addEventListener("pointerenter", () => set(true));
   el.addEventListener("pointerleave", () => set(false));
 });
+
+// Sale prices (the SALE settings in tools/generate_pages.py). US visitors, by
+// time zone or ?currency=usd, see dollars, as Polar charges them in dollars,
+// and the end time in their own zone (e.g. "6:59pm EST"). ?currency=gbp forces
+// pounds. Hiding the sale after it ends is done by a script in the <head>.
+const US_TIME_ZONE =
+  /^(America\/(New_York|Detroit|Kentucky|Indiana|Chicago|Menominee|North_Dakota|Denver|Boise|Phoenix|Los_Angeles|Anchorage|Juneau|Sitka|Metlakatla|Yakutat|Nome|Adak)|Pacific\/Honolulu|US\/)/;
+if (document.querySelector("[data-usd], [data-sale-time]")) {
+  const asked = new URLSearchParams(location.search)
+    .get("currency")
+    ?.toLowerCase();
+  const inUS = US_TIME_ZONE.test(
+    Intl.DateTimeFormat().resolvedOptions().timeZone || "",
+  );
+  if (asked === "usd" || (inUS && asked !== "gbp")) {
+    document
+      .querySelectorAll("[data-usd]")
+      .forEach((el) => (el.textContent = el.dataset.usd));
+  }
+  if (inUS) {
+    document.querySelectorAll("[data-sale-time]").forEach((el) => {
+      el.textContent = new Date(el.dataset.saleTime)
+        .toLocaleTimeString("en-US", {
+          hour: "numeric",
+          minute: "2-digit",
+          timeZoneName: "short",
+        })
+        .replace(/\s?([AP])M/, (_, x) => `${x.toLowerCase()}m`);
+    });
+  }
+}

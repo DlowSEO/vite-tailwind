@@ -9,7 +9,115 @@ import sys
 SRC = sys.argv[1]
 SITE = "https://claudeseo.co.uk"
 BRAND = "SEO Agent"
-PRICE = "£50"
+PRICE = "£50"  # normal Pro price; page titles, meta descriptions and Open Graph tags always use this
+
+# ---------------------------------------------------------------- Black Friday sale
+# Every sale setting lives here. Set "enabled" to False and rebuild to remove every trace of the sale.
+# While it runs, each sale element is written next to its normal-price twin, and a small script in
+# the <head> swaps them once ends_at has passed in the visitor's browser, so the site goes back to
+# normal prices on time even before the rebuild.
+SALE = {
+    "enabled": True,
+    "name": "Black Friday",
+    "ends_at": "2026-11-30T23:59:59Z",  # 11:59pm UK time (GMT), Monday 30 November 2026
+    "ends_time": "11:59pm",  # shown in the visitor's own zone to US visitors (main.js)
+    "ends_date": "Monday 30 November",
+    "ends_year": "2026",
+    "valid_until": "2026-11-30",  # schema.org priceValidUntil
+    "normal_price": PRICE,
+    "sale_price": "£9.99",
+    "sale_amount": "9.99",  # schema.org price, in GBP
+    # US visitors (a US time zone, or ?currency=usd) see dollars, as Polar charges them in dollars.
+    "normal_price_usd": "$49.99",
+    "sale_price_usd": "$9.99",
+}
+
+
+def money(gbp, usd):
+    """A sale price that main.js shows in dollars to US visitors."""
+    return f'<span data-usd="{usd}">{gbp}</span>'
+
+
+def sale_price():
+    return money(SALE["sale_price"], SALE["sale_price_usd"])
+
+
+def was_price(gbp=None):
+    return money(gbp or SALE["normal_price"], SALE["normal_price_usd"])
+
+
+def sale_vat():
+    return '<span data-usd="plus any sales tax">VAT included</span>'
+
+
+def sale_time():
+    return f'<span data-sale-time="{SALE["ends_at"]}">{SALE["ends_time"]}</span>'
+
+
+def twin(sale_html, normal_html, tag="span", cls=""):
+    """Sale copy, followed by its normal-price version for after the end time.
+    With the sale off, only the normal version is written."""
+    if not SALE["enabled"]:
+        return normal_html
+    c = f' class="{cls}"' if cls else ""
+    out = f"<{tag} data-sale{c}>{sale_html}</{tag}>"
+    if normal_html:
+        out += f"<{tag} data-sale-off{c}>{normal_html}</{tag}>"
+    return out
+
+
+def pro_price():
+    """The current Pro price, inside a sentence."""
+    return twin(sale_price(), PRICE)
+
+
+def struck_price(was_cls="", now_cls="", was=None):
+    """'Was £50, now £9.99' as <s>£50</s> £9.99, with the words for screen readers."""
+    wc = f' class="{was_cls}"' if was_cls else ""
+    now = f'<span class="{now_cls}">{sale_price()}</span>' if now_cls else sale_price()
+    return f'<s{wc}><span class="sr-only">Was </span>{was_price(was)}</s><span class="sr-only">, now</span> {now}'
+
+
+def get_pro_label(normal):
+    return twin(f"Get Pro for {sale_price()}", normal)
+
+
+SALE_LINE = (
+    f'{SALE["name"]} price. One-time payment, {sale_vat()}. Ends {sale_time()} on {SALE["ends_date"]} {SALE["ends_year"]}.'
+)
+
+SALE_FAQ = [
+    (
+        f'Is the {SALE["name"]} version the full SEO Agent Pro?',
+        f"Yes. It is exactly the same Pro licence we sell for {was_price()}, with the same commands, updates, activations and refund policy. Only the price is different.",
+        True,
+    ),
+    (
+        f'When does the {SALE["name"]} offer end?',
+        f'At {SALE["ends_time"]} UK time on {SALE["ends_date"]} {SALE["ends_year"]}. After that, Pro goes back to {was_price()}.',
+        True,
+    ),
+] if SALE["enabled"] else []
+
+
+def sale_head():
+    """CSS and script that swap sale copy for normal prices once the sale ends."""
+    if not SALE["enabled"]:
+        return ""
+    return (
+        "<style>html:not(.sale-over) [data-sale-off],html.sale-over [data-sale]{display:none!important}</style>\n    "
+        f'<script>(function(){{var h=document.documentElement,t=Date.parse("{SALE["ends_at"]}")-Date.now();'
+        'if(t<=0)h.classList.add("sale-over");else if(t<864e5)setTimeout(function(){h.classList.add("sale-over")},t)})()</script>\n    '
+    )
+
+
+def sale_banner():
+    if not SALE["enabled"]:
+        return ""
+    return f"""<div data-sale class="border-b border-white/10 bg-[#1C1917] text-white">
+      <p class="mx-auto max-w-5xl px-6 py-2 text-center text-[13px] leading-5 sm:text-sm">{SALE["name"]}: SEO Agent Pro for <b class="font-semibold text-[#FF6A3D]">{sale_price()}</b>, normally {was_price()}. Ends {sale_time()} on {SALE["ends_date"]}. <a href="/pricing/" class="ml-1 font-medium whitespace-nowrap text-white underline decoration-[#FF6A3D] decoration-2 underline-offset-4 transition-colors hover:text-[#FF6A3D] {FOCUS}">Get Pro for {sale_price()}</a></p>
+    </div>
+    """
 CHECKOUT_URL = "https://buy.polar.sh/polar_cl_qcL72PBFuDVPWsmHSPnYMhOlt9ReVeisiUBfL277yFD"
 SUPPORT_EMAIL = "dan@claudeseo.co.uk"
 LITE_REPO = "https://github.com/DlowSEO/seo-agent-lite"
@@ -270,7 +378,7 @@ def page(path, title, desc, active, crumbs, body, noindex=False, extra_ld=None, 
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="{e(title)}" />
     <meta name="twitter:description" content="{e(desc)}" />{og_image_tags()}
-    <script>document.documentElement.classList.add("js");try{{var t=localStorage.getItem("theme");if(t==="dark"||(t!=="light"&&matchMedia("(prefers-color-scheme: dark)").matches))document.documentElement.classList.add("dark")}}catch(e){{}}</script>
+    {sale_head()}<script>document.documentElement.classList.add("js");try{{var t=localStorage.getItem("theme");if(t==="dark"||(t!=="light"&&matchMedia("(prefers-color-scheme: dark)").matches))document.documentElement.classList.add("dark")}}catch(e){{}}</script>
     <link rel="stylesheet" href="/style.css" />
     <script type="speculationrules">{{"prerender":[{{"where":{{"and":[{{"href_matches":"/*"}},{{"not":{{"href_matches":"/thanks/*"}}}}]}},"eagerness":"moderate"}}]}}</script>
     <meta name="google-site-verification" content="P4cbHF4VZsLHwY0dEidj9pTNeCHEstbpvItpHZT1vc0" />
@@ -280,7 +388,7 @@ def page(path, title, desc, active, crumbs, body, noindex=False, extra_ld=None, 
   </head>
   <body class="min-h-screen bg-paper font-sans text-base font-normal text-stone-800 dark:text-stone-200">
     <a href="#main" class="sr-only rounded-lg bg-white px-4 py-2 text-sm font-medium text-stone-900 shadow-lg focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[60] {FOCUS}">Skip to main content</a>
-    <div class="mx-auto flex max-w-5xl flex-col px-6">
+    {sale_banner()}<div class="mx-auto flex max-w-5xl flex-col px-6">
       {header(path)}
       <main id="main" tabindex="-1" class="focus:outline-none">
       {crumb_html}
@@ -300,7 +408,7 @@ def page(path, title, desc, active, crumbs, body, noindex=False, extra_ld=None, 
     return None if noindex else path
 
 
-def hero(eyebrow, h1, lead, tag=""):
+def hero(eyebrow, h1, lead, tag="", h1_html=None):
     chips = (
         f'<div class="flex flex-wrap items-center gap-3"><p class="prompt font-mono text-sm text-stone-600 dark:text-stone-400">{e(eyebrow)}</p>{tag}</div>'
         if eyebrow
@@ -309,7 +417,7 @@ def hero(eyebrow, h1, lead, tag=""):
     return f"""
       <section class="flex flex-col gap-5 py-14 sm:py-20">
         {chips}
-        <h1 class="max-w-3xl font-display text-4xl leading-[1.08] font-normal tracking-[-0.015em] text-balance text-stone-950 sm:text-[3.25rem] dark:text-white">{e(h1)}</h1>
+        <h1 class="max-w-3xl font-display text-4xl leading-[1.08] font-normal tracking-[-0.015em] text-balance text-stone-950 sm:text-[3.25rem] dark:text-white">{h1_html or e(h1)}</h1>
         <p class="max-w-2xl text-lg {P}">{lead}</p>
       </section>"""
 
@@ -369,9 +477,12 @@ def steps(items):
 
 
 def faq_list(items):
+    """Items are (question, answer) or (question, answer, True) for a sale-only entry."""
     out = []
-    for q, a in items:
-        out.append(f"""<details class="group rounded-xl border border-stone-200 p-5 dark:border-stone-800">
+    for item in items:
+        q, a = item[0], item[1]
+        sale_attr = " data-sale" if len(item) > 2 and item[2] else ""
+        out.append(f"""<details{sale_attr} class="group rounded-xl border border-stone-200 p-5 dark:border-stone-800">
           <summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-medium text-stone-900 dark:text-white">{e(q)}<span class="text-stone-600 transition group-open:rotate-45 dark:text-stone-400">+</span></summary>
           <div class="mt-3 text-sm leading-relaxed {P}">{a}</div>
         </details>""")
@@ -1098,6 +1209,8 @@ SOFTWARE_LD = {
         {"@type": "Offer", "name": "SEO Agent Pro", "price": "50", "priceCurrency": "GBP"},
     ],
 }
+if SALE["enabled"]:
+    SOFTWARE_LD["offers"][1].update(price=SALE["sale_amount"], priceValidUntil=SALE["valid_until"])
 
 PROOF_FIGURES = [
     ("100+", "Downloads"),
@@ -1110,10 +1223,10 @@ PROOF_FIGURES = [
 def proof_strip(centered=True, note=True):
     align = "mx-auto text-center" if centered else ""
     figures = "".join(
-        f'<div class="px-4 first:pl-0"><p class="font-display text-4xl font-normal text-stone-900 tabular-nums dark:text-white">{e(n)}</p><p class="mt-1 text-sm text-stone-600 dark:text-stone-400">{e(label)}</p></div>'
+        f'<div class="px-4 first:pl-0"><p class="font-display text-4xl font-normal text-stone-900 tabular-nums dark:text-white">{pro_price() if n == PRICE else e(n)}</p><p class="mt-1 text-sm text-stone-600 dark:text-stone-400">{e(label)}</p></div>'
         for n, label in PROOF_FIGURES
     )
-    line = f'<p class="text-sm {P}">Free to try. Pro is {PRICE} once, VAT included, with no subscription.</p>' if note else ""
+    line = f'<p class="text-sm {P}">Free to try. Pro is {twin(f"{sale_price()} once, {sale_vat()}", f"{PRICE} once, VAT included")}, with no subscription.</p>' if note else ""
     return f"""<div class="{align} flex w-full max-w-3xl flex-col gap-4">
           {line}
           <div class="grid grid-cols-2 gap-y-6 divide-stone-200 sm:grid-cols-4 sm:divide-x dark:divide-stone-800">{figures}</div>
@@ -1129,19 +1242,28 @@ def tick_list(items, accent=False):
     return f'<ul class="flex flex-col gap-2.5 text-sm {P}">{lis}</ul>'
 
 
-def pricing_cards(buy_href="/pricing/#buy", show_price=False, receipt=False):
-    """receipt=True swaps the Pro card for the till receipt (homepage)."""
+def pricing_cards(buy_href="/pricing/#buy", show_price=False, receipt=False, sale_cta=False):
+    """receipt=True swaps the Pro card for the till receipt (homepage). sale_cta=True gives the Pro button
+    the sale label, as on the ad landing pages."""
     pro_price = (
         f'<span class="text-4xl font-medium tracking-[-0.02em] text-stone-900 tabular-nums dark:text-white">{PRICE}</span><span class="text-sm {P}">one-time, VAT included</span>'
         if show_price
         else f'<span class="text-4xl font-medium tracking-[-0.02em] text-stone-900 tabular-nums dark:text-white">{PRICE}</span><span class="text-sm {P}">one-time, no subscription</span>'
     )
+    big = "text-4xl font-medium tracking-[-0.02em] text-stone-900 tabular-nums dark:text-white"
+    pro_price_html = twin(
+        f'<p class="mt-5 flex flex-wrap items-baseline gap-x-3">{struck_price("text-2xl text-stone-600 tabular-nums dark:text-stone-400", big)}</p>'
+        f'<p class="mt-2 text-sm {P}">{SALE_LINE}</p>',
+        f'<p class="mt-5 flex items-baseline gap-2">{pro_price}</p>',
+        tag="div",
+    )
+    pro_label = "Buy SEO Agent Pro" if show_price else get_pro_label("See Pro pricing") if sale_cta else "See Pro pricing"
     pro = receipt_card(buy_href) if receipt else f"""<div class="flex flex-col rounded-2xl border border-ember-500/60 bg-white p-7 shadow-[0_8px_24px_rgba(0,0,0,0.06)] dark:bg-stone-900 dark:shadow-none">
         <div class="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1"><h3 class="text-lg font-medium text-stone-900 dark:text-white">SEO Agent Pro</h3><span class="font-mono text-xs text-ember-700 dark:text-ember-500">Best for client work</span></div>
         <p class="mt-1 text-sm {P}">Client-ready audits for any size of site.</p>
-        <p class="mt-5 flex items-baseline gap-2">{pro_price}</p>
+        {pro_price_html}
         <div class="mt-6 flex-1">{tick_list(PRO_FEATURES, accent=True)}</div>
-        <a href="{buy_href}" {BTN.replace('px-5', 'px-5 text-center mt-8')}>{'Buy SEO Agent Pro' if show_price else 'See Pro pricing'}</a>
+        <a href="{buy_href}" {BTN.replace('px-5', 'px-5 text-center mt-8')}>{pro_label}</a>
       </div>"""
     return f"""<div class="grid gap-6 md:grid-cols-2 {"md:items-start md:gap-10" if receipt else ""}">
       <div class="flex flex-col rounded-2xl border border-stone-200 p-7 dark:border-stone-800">
@@ -1170,8 +1292,9 @@ def pricing_page():
         "One-time payment · No subscription",
         f"Simple pricing: free Lite, or Pro for {PRICE}",
         "Pay once and keep it. Pro includes every command, full audits, client-ready PDF reports and all 3.x updates.",
+        h1_html=f"Simple pricing: free Lite, or Pro for {pro_price()}",
     )
-    body += f'<section id="buy" class="scroll-mt-10 pb-16"><p class="mb-8 {P}">Downloaded 100+ times. Pro is a one-time {PRICE}, VAT included.</p>{pricing_cards(CHECKOUT_URL, show_price=True)}</section>'
+    body += f'<section id="buy" class="scroll-mt-10 pb-16"><p class="mb-8 {P}">Downloaded 100+ times. Pro is a one-time {twin(f"{sale_price()}, {sale_vat()}", f"{PRICE}, VAT included")}.</p>{pricing_cards(CHECKOUT_URL, show_price=True)}</section>'
     body += section(
         "Compare Lite and Pro",
         table(
@@ -1186,7 +1309,7 @@ def pricing_page():
                 ["Support", "Bug reports by email", "Direct access to the author"],
                 ["Client work", "Allowed under the MIT licence, limited to Snapshot audits", "Yes, with full audits and PDF reports"],
                 ["Computers", "Any", "Up to 3"],
-                ["Price", "Free", f"{PRICE} one-time"],
+                ["Price", "Free", twin(f"{struck_price()} one-time", f"{PRICE} one-time")],
             ],
             head=["", "Lite", "Pro"],
             mono_first=False,
@@ -1207,8 +1330,9 @@ def pricing_page():
         "Pricing questions",
         faq_list(
             [
-                ("Is this a subscription?", f"No. You pay {PRICE} once and keep using the version you bought. All 3.x updates are included."),
-                ("Do you charge VAT?", f"The {PRICE} price includes any VAT. Our reseller, Polar, is the merchant of record: it handles payment, sales tax and your receipt. Prices may be shown in your local currency at checkout."),
+                *SALE_FAQ,
+                ("Is this a subscription?", f"No. You pay {pro_price()} once and keep using the version you bought. All 3.x updates are included."),
+                ("Do you charge VAT?", f"The {twin(SALE['sale_price'], PRICE)} price includes any VAT. Our reseller, Polar, is the merchant of record: it handles payment, sales tax and your receipt. Prices may be shown in your local currency at checkout."),
                 ("Can I use it for client work?", "Yes. Pro is licensed to you for your own work, including audits and reports you deliver to clients. The reports you produce are yours."),
                 ("How many computers can I use?", "Up to 3 computers that you use yourself. If you replace one, get in touch and the old activation can be cleared."),
                 ("Can I get a refund?", f'Refunds are at our discretion. Pro is a digital product you can use as soon as you buy it, so please try SEO Agent Lite for free first. If Pro does not work as described and we cannot fix it, email {SUPPORT_EMAIL}. See the <a href="/refunds/" class="{LINK}">refund policy</a>.'),
@@ -1548,6 +1672,7 @@ FAQS = [
         ("Do reports show the SEO Agent name?", "No. Pro reports carry no SEO Agent credit line."),
     ]),
     ("Buying and licence", [
+        *SALE_FAQ,
         ("Is it a subscription?", f"No. Pro is a one-time payment. You keep the version you bought, and all 3.x updates are included."),
         ("Can I use it for client work?", "Yes. Your Pro licence covers audits and reports you produce for clients, and the reports are yours."),
         ("How many computers can I use it on?", "Up to 3 computers that you use yourself."),
@@ -1889,14 +2014,14 @@ def receipt_card(buy_href="/pricing/#buy"):
           <p class="flex items-center gap-2 font-semibold tracking-[0.12em] text-stone-950">{MARK_SVG.format(cls="h-6 w-6 rounded-md")}SEO AGENT</p>
           <p class="mt-1 text-xs text-stone-600">claudeseo.co.uk</p>
           {rule}
-          <h3 class="flex justify-between gap-4 font-semibold text-stone-950"><span>1 x SEO Agent Pro</span><span class="tabular-nums">{PRICE}.00</span></h3>
+          <h3 class="flex justify-between gap-4 font-semibold text-stone-950"><span>1 x SEO Agent Pro</span><span class="tabular-nums">{twin(struck_price("mr-1 font-normal text-stone-600", was=f"{PRICE}.00"), f"{PRICE}.00")}</span></h3>
           <ul class="mt-1 flex flex-col text-xs leading-5 text-stone-600">{items}</ul>
           {rule}
           {row("Subscription", "£0.00")}
           {row("3.x updates", "included")}
           {row("VAT", "included")}
           {rule}
-          {row("TOTAL", f"{PRICE}.00", "text-xl font-semibold text-stone-950")}
+          {row("TOTAL", twin(sale_price(), f"{PRICE}.00"), "text-xl font-semibold text-stone-950")}
           <p class="text-xs text-stone-600">Paid once. No renewal.</p>
           <a href="{buy_href}" {BTN.replace('px-5', 'px-5 text-center mt-6 font-sans')}>See Pro pricing</a>
           <div class="receipt-barcode mt-6" aria-hidden="true"></div>
@@ -1908,11 +2033,11 @@ def receipt_card(buy_href="/pricing/#buy"):
 
 # ---------------------------------------------------------------- home
 def home_page():
-    def intro(label, title, lead="", center=False):
+    def intro(label, title, lead="", center=False, title_html=None):
         """Mono prompt label, serif headline and an optional lead, as each homepage section opens."""
         box = "mx-auto items-center text-center" if center else ""
         lead_html = f'<p class="mt-5 max-w-2xl text-lg {P}">{lead}</p>' if lead else ""
-        return f'<div class="mb-12 flex flex-col {box}"><p class="{EYEBROW}">{e(label)}</p><h2 class="mt-4 max-w-3xl {H_SECTION}">{e(title)}</h2>{lead_html}</div>'
+        return f'<div class="mb-12 flex flex-col {box}"><p class="{EYEBROW}">{e(label)}</p><h2 class="mt-4 max-w-3xl {H_SECTION}">{title_html or e(title)}</h2>{lead_html}</div>'
 
     # Large faint serif numerals on panels, as on a printed spec sheet.
     numeral = lambda n, size="text-6xl": f'<span class="font-display {size} leading-none text-ember-200 tabular-nums dark:text-ember-900" aria-hidden="true">{n:02d}</span>'
@@ -1923,9 +2048,9 @@ def home_page():
         <p class="{EYEBROW}">SEO audits in Claude Code</p>\n        <h1 class="mt-6 max-w-4xl font-display text-5xl leading-[1.02] font-normal tracking-[-0.02em] text-balance text-stone-950 sm:text-7xl lg:text-[5.5rem] dark:text-white">Your SEO team, in the terminal</h1>
         <p class="mt-6 max-w-xl text-lg leading-8 text-stone-600 dark:text-stone-400">Eight Claude Code commands that audit a website from your own computer, covering technical SEO, content and AI search, and write it all up as a scored report ready for a client</p>
         <div class="mt-8 flex flex-wrap items-center justify-center gap-3">
-          <a href="/pricing/" {BTN}>Get Pro</a>
+          <a href="/pricing/" {BTN}>{get_pro_label("Get Pro")}</a>
           <a href="/download/" {BTN2}>Try Lite free</a>
-        </div>
+        </div>{twin(f"{SALE['name']} price: <b class=\"font-semibold\">{sale_price()}</b> for SEO Agent Pro, normally {was_price()}.", "", tag="p", cls="sale-glow mt-6 rounded-2xl bg-ember-300 px-5 py-2.5 text-sm font-medium text-stone-950 sm:rounded-full")}
         <figure class="mt-16 w-full">
           <picture>
             <source media="(min-width: 768px)" srcset="/assets/brand/seo-agent-hero.svg">
@@ -2280,7 +2405,7 @@ def home_page():
 
     body += f'''
       <section class="reveal scroll-mt-10 pb-24" id="pricing">
-        {intro("Pricing", f"Free to try. {PRICE} once for Pro", lead="VAT included, with no subscription. Try Lite on a small site first and upgrade when you need full audits and client reports.", center=True)}
+        {intro("Pricing", f"Free to try. {PRICE} once for Pro", title_html=f"Free to try. {pro_price()} once for Pro", lead="VAT included, with no subscription. Try Lite on a small site first and upgrade when you need full audits and client reports.", center=True)}
         {pricing_cards(receipt=True)}
       </section>'''
 
@@ -2484,7 +2609,7 @@ def white_label_page():
                 "No SEO Agent credit line on your reports",
                 "Separate brand profiles for separate clients or brands, one folder each",
                 "Licensed for client work, on up to three of your computers",
-                f"{PRICE} once, VAT included, with no seat fees",
+                f"{twin(f'{sale_price()} once, {sale_vat()}', f'{PRICE} once, VAT included')}, with no seat fees",
             ]
         ),
     )
@@ -2493,7 +2618,7 @@ def white_label_page():
         "White-label questions",
         faq_list(
             [
-                ("Is white-labelling included in Pro?", f"Yes. It is part of the {PRICE} one-time price. Lite writes a plain Markdown summary and does not include it."),
+                ("Is white-labelling included in Pro?", f"Yes. It is part of the {pro_price()} one-time price. Lite writes a plain Markdown summary and does not include it."),
                 ("Do Pro reports show the SEO Agent name?", "No. Pro reports carry no SEO Agent credit line. Once you set your brand, the reports carry only your branding."),
                 ("Where is my brand information stored?", "On your own computer. SEO Agent does not upload your logo or settings."),
                 ("Do I need design skills?", "No. You need your logo file and your brand colours as hex codes. Everything else has a sensible default."),
@@ -2533,7 +2658,7 @@ def compare_agents_page():
             "You want reports to carry your own logo, colours and tone of voice without any manual design work",
             "You want the URLs and values found behind every finding",
             "You would rather learn eight commands than a long menu",
-            f"You are happy to pay {PRICE} once",
+            f"You are happy to pay {pro_price()} once",
         ])}</div>
       </div>"""
     body += section(
@@ -2599,12 +2724,12 @@ def reddit_page():
         for t, d in [
             ("What it is.", "SEO Agent adds eight SEO commands to Claude Code. They crawl a site, check the technical and on-page basics, and write up what they find with a health score and a prioritised plan."),
             ("What is free.", f"Lite is MIT licensed and runs Snapshot audits of up to 10 pages, plus single-page analysis with {c('/seo analyse')}. Download it, try it on a site you know well and see whether the findings are right."),
-            ("What Pro adds.", f"All eight commands, audits of up to 500 pages, complete findings with evidence, PDF reports in your own branding and all 3.x updates. It costs {PRICE} once, VAT included, and installs on up to three of your computers."),
+            ("What Pro adds.", f"All eight commands, audits of up to 500 pages, complete findings with evidence, PDF reports in your own branding and all 3.x updates. It costs {twin(f"{sale_price()} once, {sale_vat()}", f"{PRICE} once, VAT included")}, and installs on up to three of your computers."),
             ("What it does not do.", "It does not replace the keyword and link databases in the big SEO platforms, though it can connect to them. The health score is a way to prioritise work, not a Google metric. It reads the public site and writes files on your computer, and it never changes your website."),
             ("What you need.", "Claude Code with your own Anthropic account, Python 3.10 or later and Git for Lite."),
         ]
     ) + "</div>"
-    body += buttons(("Download Lite", "/download/"), ("See Pro pricing", "/pricing/"))
+    body += buttons(("Download Lite", "/download/"), (get_pro_label("See Pro pricing"), "/pricing/"))
     body += f'<p class="pb-20 {P}">Feedback is welcome. Email <a href="mailto:{SUPPORT_EMAIL}" class="{LINK}">{SUPPORT_EMAIL}</a> with anything Lite gets wrong.</p>'
     return page(
         "/reddit/",
@@ -2631,7 +2756,7 @@ def agencies_page():
                 "Add your logo, colours and tone of voice once, and every report follows them",
                 "Send a PDF with an action plan in four phases",
                 "Use it on client work under your Pro licence, on up to three of your computers",
-                f"Pay {PRICE} once, VAT included, with no seat fees or renewals",
+                f"Pay {twin(f'{sale_price()} once, {sale_vat()}', f'{PRICE} once, VAT included')}, with no seat fees or renewals",
             ]
         ),
     )
@@ -2639,7 +2764,7 @@ def agencies_page():
         "For teams that already use Screaming Frog, Ahrefs, Semrush or Sitebulb",
         f'<p class="max-w-2xl {P}">SEO Agent works with their data, so the audit report sits on top of the tools you already pay for.</p>',
     )
-    body += buttons(("Get Pro", "/pricing/"), ("Try Lite free", "/download/"))
+    body += buttons((get_pro_label("Get Pro"), "/pricing/"), ("Try Lite free", "/download/"))
     body += f'<p class="pb-20 {P}">Would rather not run it yourself? <a href="/audit-request/" class="{LINK}">Request an audit</a> and we will run it for you.</p>'
     return page(
         "/agencies/",
@@ -2656,7 +2781,7 @@ def seo_audit_tool_page():
     body = hero(
         None,
         "Technical SEO audit software that runs in Claude Code",
-        f"SEO Agent crawls a site, checks technical, content and AI search issues, and returns a health score with a prioritised action plan. Lite is free. Pro adds full audits of up to 500 pages and white-label PDF reports for a one-time {PRICE}.",
+        f"SEO Agent crawls a site, checks technical, content and AI search issues, and returns a health score with a prioritised action plan. Lite is free. Pro adds full audits of up to 500 pages and white-label PDF reports for a one-time {pro_price()}.",
     )
     body += section(
         "How it works",
@@ -2676,7 +2801,7 @@ def seo_audit_tool_page():
         + "</ol>",
     )
     body += section("Sample audit", f'<div class="max-w-xl">{sample_audit_card()}</div>')
-    body += section("Plans", pricing_cards())
+    body += section("Plans", pricing_cards(sale_cta=True))
     body += f'<section class="pb-20">{proof_strip(centered=False)}</section>'
     return page(
         "/seo-audit-tool/",
