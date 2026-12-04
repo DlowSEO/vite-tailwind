@@ -11,19 +11,25 @@ SITE = "https://claudeseo.co.uk"
 BRAND = "SEO Agent"
 PRICE = "£50"  # normal Pro price; page titles, meta descriptions and Open Graph tags always use this
 
-# ---------------------------------------------------------------- Black Friday sale
-# Every sale setting lives here. Set "enabled" to False and rebuild to remove every trace of the sale.
-# While it runs, each sale element is written next to its normal-price twin, and a small script in
-# the <head> swaps them once ends_at has passed in the visitor's browser, so the site goes back to
-# normal prices on time even before the rebuild.
+# ---------------------------------------------------------------- reduced Pro price
+# Every setting for a reduced Pro price lives here. Set "enabled" to False and rebuild to go back to
+# PRICE everywhere, with no trace of the reduction.
+#
+# Two modes:
+# - Dated event (e.g. Black Friday 2026): set name, ends_at and the ends_* fields. Adds the banner
+#   on every page and the event FAQs, and each sale element is written next to its normal-price
+#   twin; a script in the <head> swaps them once ends_at has passed, so the site reverts on time
+#   even before the rebuild.
+# - Open-ended (since 2026-12-04): name and ends_at are None. The reduced price shows against the
+#   struck-through normal price, with no banner, no end date and no expiry script.
 SALE = {
     "enabled": True,
-    "name": "Black Friday",
-    "ends_at": "2026-11-30T23:59:59Z",  # 11:59pm UK time (GMT), Monday 30 November 2026
-    "ends_time": "11:59pm",  # shown in the visitor's own zone to US visitors (main.js)
-    "ends_date": "Monday 30 November",
-    "ends_year": "2026",
-    "valid_until": "2026-11-30",  # schema.org priceValidUntil
+    "name": None,  # e.g. "Black Friday"
+    "ends_at": None,  # e.g. "2026-11-30T23:59:59Z" (11:59pm UK time)
+    "ends_time": None,  # e.g. "11:59pm"; shown in the visitor's own zone to US visitors (main.js)
+    "ends_date": None,  # e.g. "Monday 30 November"
+    "ends_year": None,  # e.g. "2026"
+    "valid_until": None,  # schema.org priceValidUntil, e.g. "2026-11-30"
     "normal_price": PRICE,
     "sale_price": "£9.99",
     "sale_amount": "9.99",  # schema.org price, in GBP
@@ -56,10 +62,13 @@ def sale_time():
 
 def twin(sale_html, normal_html, tag="span", cls=""):
     """Sale copy, followed by its normal-price version for after the end time.
-    With the sale off, only the normal version is written."""
+    With the sale off, only the normal version is written; with no end time, only the sale version."""
     if not SALE["enabled"]:
         return normal_html
     c = f' class="{cls}"' if cls else ""
+    if not SALE["ends_at"]:
+        # Always wrapped: inside a flex button, bare text and a price span lose the space between them.
+        return f"<{tag}{c}>{sale_html}</{tag}>"
     out = f"<{tag} data-sale{c}>{sale_html}</{tag}>"
     if normal_html:
         out += f"<{tag} data-sale-off{c}>{normal_html}</{tag}>"
@@ -84,6 +93,8 @@ def get_pro_label(normal):
 
 SALE_LINE = (
     f'{SALE["name"]} price. One-time payment, {sale_vat()}. Ends {sale_time()} on {SALE["ends_date"]} {SALE["ends_year"]}.'
+    if SALE["name"] and SALE["ends_at"]
+    else f"One-time payment, {sale_vat()}, with no subscription."
 )
 
 SALE_FAQ = [
@@ -97,12 +108,12 @@ SALE_FAQ = [
         f'At {SALE["ends_time"]} UK time on {SALE["ends_date"]} {SALE["ends_year"]}. After that, Pro goes back to {was_price()}.',
         True,
     ),
-] if SALE["enabled"] else []
+] if SALE["enabled"] and SALE["name"] else []
 
 
 def sale_head():
     """CSS and script that swap sale copy for normal prices once the sale ends."""
-    if not SALE["enabled"]:
+    if not SALE["enabled"] or not SALE["ends_at"]:
         return ""
     return (
         "<style>html:not(.sale-over) [data-sale-off],html.sale-over [data-sale]{display:none!important}</style>\n    "
@@ -112,7 +123,7 @@ def sale_head():
 
 
 def sale_banner():
-    if not SALE["enabled"]:
+    if not SALE["enabled"] or not SALE["name"]:
         return ""
     return f"""<div data-sale class="border-b border-white/10 bg-[#1C1917] text-white">
       <p class="mx-auto max-w-5xl px-6 py-2 text-center text-[13px] leading-5 sm:text-sm">{SALE["name"]}: SEO Agent Pro for <b class="font-semibold text-[#FF6A3D]">{sale_price()}</b>, normally {was_price()}. Ends {sale_time()} on {SALE["ends_date"]}. <a href="/pricing/" class="ml-1 font-medium whitespace-nowrap text-white underline decoration-[#FF6A3D] decoration-2 underline-offset-4 transition-colors hover:text-[#FF6A3D] {FOCUS}">Get Pro for {sale_price()}</a></p>
@@ -1210,7 +1221,9 @@ SOFTWARE_LD = {
     ],
 }
 if SALE["enabled"]:
-    SOFTWARE_LD["offers"][1].update(price=SALE["sale_amount"], priceValidUntil=SALE["valid_until"])
+    SOFTWARE_LD["offers"][1]["price"] = SALE["sale_amount"]
+    if SALE["valid_until"]:
+        SOFTWARE_LD["offers"][1]["priceValidUntil"] = SALE["valid_until"]
 
 PROOF_FIGURES = [
     ("100+", "Downloads"),
@@ -2050,7 +2063,7 @@ def home_page():
         <div class="mt-8 flex flex-wrap items-center justify-center gap-3">
           <a href="/pricing/" {BTN}>{get_pro_label("Get Pro")}</a>
           <a href="/download/" {BTN2}>Try Lite free</a>
-        </div>{twin(f"{SALE['name']} price: <b class=\"font-semibold\">{sale_price()}</b> for SEO Agent Pro, normally {was_price()}.", "", tag="p", cls="sale-glow mt-6 rounded-2xl bg-ember-300 px-5 py-2.5 text-sm font-medium text-stone-950 sm:rounded-full")}
+        </div>{twin(f"{SALE['name']} price: <b class=\"font-semibold\">{sale_price()}</b> for SEO Agent Pro, normally {was_price()}." if SALE["name"] else f"SEO Agent Pro is <b class=\"font-semibold\">{sale_price()}</b>, one-time, with no subscription.", "", tag="p", cls="sale-glow mt-6 rounded-2xl bg-ember-300 px-5 py-2.5 text-sm font-medium text-stone-950 sm:rounded-full")}
         <figure class="mt-16 w-full">
           <picture>
             <source media="(min-width: 768px)" srcset="/assets/brand/seo-agent-hero.svg">

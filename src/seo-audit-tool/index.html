@@ -49,23 +49,6 @@
       name="twitter:image"
       content="https://claudeseo.co.uk/assets/og/seo-agent-og.png"
     />
-    <style>
-      html:not(.sale-over) [data-sale-off],
-      html.sale-over [data-sale] {
-        display: none !important;
-      }
-    </style>
-    <script>
-      (function () {
-        var h = document.documentElement,
-          t = Date.parse("2026-11-30T23:59:59Z") - Date.now();
-        if (t <= 0) h.classList.add("sale-over");
-        else if (t < 864e5)
-          setTimeout(function () {
-            h.classList.add("sale-over");
-          }, t);
-      })();
-    </script>
     <script>
       document.documentElement.classList.add("js");
       try {
@@ -112,23 +95,6 @@
       class="sr-only rounded-lg bg-white px-4 py-2 text-sm font-medium text-stone-900 shadow-lg focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[60] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ember-500"
       >Skip to main content</a
     >
-    <div data-sale class="border-b border-white/10 bg-[#1C1917] text-white">
-      <p
-        class="mx-auto max-w-5xl px-6 py-2 text-center text-[13px] leading-5 sm:text-sm"
-      >
-        Black Friday: SEO Agent Pro for
-        <b class="font-semibold text-[#FF6A3D]"
-          ><span data-usd="$9.99">£9.99</span></b
-        >, normally <span data-usd="$49.99">£50</span>. Ends
-        <span data-sale-time="2026-11-30T23:59:59Z">11:59pm</span> on Monday 30
-        November.
-        <a
-          href="/pricing/"
-          class="ml-1 font-medium whitespace-nowrap text-white underline decoration-[#FF6A3D] decoration-2 underline-offset-4 transition-colors hover:text-[#FF6A3D] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ember-500"
-          >Get Pro for <span data-usd="$9.99">£9.99</span></a
-        >
-      </p>
-    </div>
     <div class="mx-auto flex max-w-5xl flex-col px-6">
       <header
         class="site-header relative z-20 flex flex-wrap items-center justify-between gap-x-2 py-2.5 md:gap-4 md:py-5"
@@ -484,8 +450,8 @@
             issues, and returns a health score with a prioritised action plan.
             Lite is free. Pro adds full audits of up to 500 pages and
             white-label PDF reports for a one-time
-            <span data-sale><span data-usd="$9.99">£9.99</span></span
-            ><span data-sale-off>£50</span>.
+            <span><span data-usd="$9.99">£9.99</span></span
+            >.
           </p>
         </section>
         <section class="reveal scroll-mt-10 pb-16">
@@ -860,7 +826,7 @@
               <p class="mt-1 text-sm text-stone-600 dark:text-stone-400">
                 Client-ready audits for any size of site.
               </p>
-              <div data-sale>
+              <div>
                 <p class="mt-5 flex flex-wrap items-baseline gap-x-3">
                   <s
                     class="text-2xl text-stone-600 tabular-nums dark:text-stone-400"
@@ -873,20 +839,9 @@
                   >
                 </p>
                 <p class="mt-2 text-sm text-stone-600 dark:text-stone-400">
-                  Black Friday price. One-time payment,
-                  <span data-usd="plus any sales tax">VAT included</span>. Ends
-                  <span data-sale-time="2026-11-30T23:59:59Z">11:59pm</span> on
-                  Monday 30 November 2026.
-                </p>
-              </div>
-              <div data-sale-off>
-                <p class="mt-5 flex items-baseline gap-2">
-                  <span
-                    class="text-4xl font-medium tracking-[-0.02em] text-stone-900 tabular-nums dark:text-white"
-                    >£50</span
-                  ><span class="text-sm text-stone-600 dark:text-stone-400"
-                    >one-time, no subscription</span
-                  >
+                  One-time payment,
+                  <span data-usd="plus any sales tax">VAT included</span>, with
+                  no subscription.
                 </p>
               </div>
               <div class="mt-6 flex-1">
@@ -1041,9 +996,7 @@
                 href="/pricing/#buy"
                 class="mt-8 inline-flex h-11 items-center justify-center rounded-lg bg-ember-500 px-5 text-center text-sm font-medium text-stone-950 transition-[background-color,transform] duration-150 hover:bg-ember-400 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ember-500 active:scale-[0.98]"
                 data-cta
-                ><span data-sale
-                  >Get Pro for <span data-usd="$9.99">£9.99</span></span
-                ><span data-sale-off>See Pro pricing</span></a
+                ><span>Get Pro for <span data-usd="$9.99">£9.99</span></span></a
               >
             </div>
           </div>
@@ -1052,11 +1005,10 @@
           <div class="flex w-full max-w-3xl flex-col gap-4">
             <p class="text-sm text-stone-600 dark:text-stone-400">
               Free to try. Pro is
-              <span data-sale
+              <span
                 ><span data-usd="$9.99">£9.99</span> once,
                 <span data-usd="plus any sales tax">VAT included</span></span
-              ><span data-sale-off>£50 once, VAT included</span>, with no
-              subscription.
+              >, with no subscription.
             </p>
             <div
               class="grid grid-cols-2 gap-y-6 divide-stone-200 sm:grid-cols-4 sm:divide-x dark:divide-stone-800"
@@ -1095,8 +1047,7 @@
                 <p
                   class="font-display text-4xl font-normal text-stone-900 tabular-nums dark:text-white"
                 >
-                  <span data-sale><span data-usd="$9.99">£9.99</span></span
-                  ><span data-sale-off>£50</span>
+                  <span><span data-usd="$9.99">£9.99</span></span>
                 </p>
                 <p class="mt-1 text-sm text-stone-600 dark:text-stone-400">
                   Once, no subscription
