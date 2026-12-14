@@ -10,7 +10,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta
       name="description"
-      content="How to install SEO Agent Pro on macOS, Linux or Windows: requirements, plugin and manual install, activating your licence key and fixes for common problems."
+      content="How to install SEO Agent Pro on macOS, Linux or Windows: requirements, the plugin install, activating your licence key and fixes for common problems."
     />
     <link rel="canonical" href="https://claudeseo.co.uk/install/" />
     <meta property="og:type" content="website" />
@@ -22,7 +22,7 @@
     />
     <meta
       property="og:description"
-      content="How to install SEO Agent Pro on macOS, Linux or Windows: requirements, plugin and manual install, activating your licence key and fixes for common problems."
+      content="How to install SEO Agent Pro on macOS, Linux or Windows: requirements, the plugin install, activating your licence key and fixes for common problems."
     />
     <meta property="og:url" content="https://claudeseo.co.uk/install/" />
     <meta name="twitter:card" content="summary_large_image" />
@@ -32,7 +32,7 @@
     />
     <meta
       name="twitter:description"
-      content="How to install SEO Agent Pro on macOS, Linux or Windows: requirements, plugin and manual install, activating your licence key and fixes for common problems."
+      content="How to install SEO Agent Pro on macOS, Linux or Windows: requirements, the plugin install, activating your licence key and fixes for common problems."
     />
     <meta
       property="og:image"
@@ -342,6 +342,11 @@
               >Install</a
             >
             <a
+              href="/blog/"
+              class="flex min-h-11 items-center text-sm text-stone-600 transition-colors hover:text-stone-900 md:min-h-0 md:py-2 dark:text-stone-400 dark:hover:text-white"
+              >Blog</a
+            >
+            <a
               href="/faq/"
               class="flex min-h-11 items-center text-sm text-stone-600 transition-colors hover:text-stone-900 md:min-h-0 md:py-2 dark:text-stone-400 dark:hover:text-white"
               >FAQ</a
@@ -489,8 +494,8 @@
             Install SEO Agent Pro
           </h1>
           <p class="max-w-2xl text-lg text-stone-600 dark:text-stone-400">
-            Bought Pro? These steps take a few minutes. Looking for the free
-            version?
+            Subscribed to Pro? These steps take a few minutes. Looking for the
+            free version?
             <a
               href="/download/"
               class="font-medium text-stone-900 underline decoration-stone-300 underline-offset-4 transition-colors hover:decoration-stone-900 dark:text-white dark:decoration-stone-600 dark:hover:decoration-white"
@@ -508,15 +513,11 @@
             class="rounded-2xl border border-ember-500/20 bg-ember-500/5 p-6"
           >
             <p class="text-stone-600 dark:text-stone-400">
-              Your purchase email from Polar, our reseller, contains your
-              receipt, your
-              <strong class="text-stone-900 dark:text-white"
-                >licence key</strong
-              >
-              and a link to download
-              <strong class="text-stone-900 dark:text-white"
-                >seo-agent-pro.zip</strong
-              >. Download and unzip it, and keep the key handy.
+              Your subscription email from Polar, our reseller, contains your
+              receipt and your
+              <strong class="text-stone-900 dark:text-white">licence key</strong
+              >. Keep the key handy. There is nothing to download: Claude Code
+              installs Pro for you.
             </p>
             <p class="mt-3 text-sm text-stone-600 dark:text-stone-400">
               Cannot find the email? Check your spam folder, or contact
@@ -594,6 +595,23 @@
                     python3 --version
                   </td>
                 </tr>
+                <tr class="border-b border-stone-200 dark:border-stone-800">
+                  <td
+                    class="px-3 py-3 text-stone-600 sm:px-5 dark:text-stone-400"
+                  >
+                    Git
+                  </td>
+                  <td
+                    class="px-3 py-3 text-stone-600 sm:px-5 dark:text-stone-400"
+                  >
+                    Used to download and update the files
+                  </td>
+                  <td
+                    class="px-3 py-3 text-stone-600 sm:px-5 dark:text-stone-400"
+                  >
+                    git --version
+                  </td>
+                </tr>
                 <tr>
                   <td
                     class="px-3 py-3 text-stone-600 sm:px-5 dark:text-stone-400"
@@ -608,7 +626,7 @@
                   <td
                     class="px-3 py-3 text-stone-600 sm:px-5 dark:text-stone-400"
                   >
-                    In your purchase email
+                    In your subscription email
                   </td>
                 </tr>
               </tbody>
@@ -710,56 +728,7 @@ brew install --cask claude-code</code></pre>
             </p>
           </div>
         </section>
-        <section id="options" class="reveal scroll-mt-10 pb-16">
-          <h2
-            class="prompt mb-6 font-mono text-sm text-stone-600 dark:text-stone-400"
-          >
-            Choose how to install
-          </h2>
-          <div class="grid gap-4 sm:grid-cols-3">
-            <a
-              href="#unix"
-              class="block rounded-xl border border-stone-200 bg-white p-5 transition hover:border-stone-400 dark:border-stone-800 dark:bg-stone-900 dark:hover:border-stone-600"
-              ><span
-                class="font-mono text-xs text-ember-700 dark:text-ember-500"
-                >Option 1</span
-              ><span
-                class="mt-1 block font-semibold text-stone-900 dark:text-white"
-                >Install on macOS and Linux</span
-              ><span
-                class="mt-1 block text-xs text-stone-600 dark:text-stone-400"
-                >Recommended for most people</span
-              ></a
-            ><a
-              href="#windows"
-              class="block rounded-xl border border-stone-200 bg-white p-5 transition hover:border-stone-400 dark:border-stone-800 dark:bg-stone-900 dark:hover:border-stone-600"
-              ><span
-                class="font-mono text-xs text-ember-700 dark:text-ember-500"
-                >Option 2</span
-              ><span
-                class="mt-1 block font-semibold text-stone-900 dark:text-white"
-                >Install on Windows</span
-              ><span
-                class="mt-1 block text-xs text-stone-600 dark:text-stone-400"
-                >Windows PowerShell</span
-              ></a
-            ><a
-              href="#plugin"
-              class="block rounded-xl border border-stone-200 bg-white p-5 transition hover:border-stone-400 dark:border-stone-800 dark:bg-stone-900 dark:hover:border-stone-600"
-              ><span
-                class="font-mono text-xs text-ember-700 dark:text-ember-500"
-                >Option 3</span
-              ><span
-                class="mt-1 block font-semibold text-stone-900 dark:text-white"
-                >Plugin install from the folder</span
-              ><span
-                class="mt-1 block text-xs text-stone-600 dark:text-stone-400"
-                >Inside Claude Code, macOS, Linux, Windows</span
-              ></a
-            >
-          </div>
-        </section>
-        <section id="unix" class="scroll-mt-10 pb-12">
+        <section id="plugin" class="scroll-mt-10 pb-12">
           <div
             class="overflow-hidden rounded-2xl border border-stone-200 dark:border-stone-800"
           >
@@ -775,157 +744,13 @@ brew install --cask claude-code</code></pre>
                 <span class="text-stone-600 dark:text-stone-400"
                   >~/option-1</span
                 >
-                Install on macOS and Linux
+                Plugin install
               </h2>
               <div class="flex flex-wrap gap-2 sm:ml-auto">
                 <span
                   class="rounded-full border border-emerald-500/30 bg-emerald-500/10 px-2.5 py-0.5 text-xs font-medium text-emerald-800 dark:text-emerald-300"
                   >Recommended</span
                 ><span
-                  class="inline-flex items-center gap-1.5 rounded-full border border-stone-200 px-2.5 py-0.5 text-xs font-medium text-stone-600 dark:border-stone-700 dark:text-stone-300"
-                  ><svg
-                    class="h-3 w-3"
-                    viewBox="0 0 16 16"
-                    fill="currentColor"
-                    aria-hidden="true"
-                  >
-                    <path
-                      d="M11.2 8.5c0-1.5 1.2-2.2 1.3-2.3-.7-1-1.8-1.2-2.2-1.2-.9-.1-1.8.6-2.3.6-.5 0-1.2-.5-2-.5-1 0-2 .6-2.5 1.6-1.1 1.9-.3 4.6.8 6.1.5.7 1.1 1.6 1.9 1.5.8 0 1.1-.5 2-.5s1.2.5 2 .5c.8 0 1.4-.8 1.9-1.5.6-.9.8-1.7.8-1.7s-1.7-.6-1.7-2.6ZM9.7 4c.4-.5.7-1.2.6-1.9-.6 0-1.4.4-1.8.9-.4.4-.7 1.1-.6 1.8.7.1 1.4-.3 1.8-.8Z"
-                    /></svg
-                  >macOS</span
-                ><span
-                  class="inline-flex items-center gap-1.5 rounded-full border border-stone-200 px-2.5 py-0.5 text-xs font-medium text-stone-600 dark:border-stone-700 dark:text-stone-300"
-                  ><svg
-                    class="h-3 w-3"
-                    viewBox="0 0 16 16"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="1.5"
-                    aria-hidden="true"
-                  >
-                    <rect x="2" y="3" width="12" height="10" rx="2" />
-                    <path d="m5 7 2 1.5L5 10M8.5 10.5H11" /></svg
-                  >Linux</span
-                >
-              </div>
-            </div>
-            <div class="p-5 sm:p-6">
-              <p class="mb-4 text-stone-600 dark:text-stone-400">
-                Download
-                <code
-                  class="rounded bg-stone-100 px-1.5 py-0.5 font-mono text-[0.85em] text-stone-900 dark:bg-stone-800 dark:text-stone-100"
-                  >seo-agent-pro.zip</code
-                >
-                from your purchase email and unzip it (a Mac does this for you
-                in Downloads). Then run these in your normal terminal (Terminal
-                on a Mac):
-              </p>
-              <pre
-                class="overflow-x-auto rounded-xl bg-stone-900 p-5 text-sm text-stone-100 dark:bg-black"
-              ><code>cd ~/Downloads/seo-agent-pro
-bash install.sh</code></pre>
-              <p class="mt-3 text-sm text-stone-600 dark:text-stone-400">
-                The installer copies SEO Agent into Claude Code's folders using
-                <code
-                  class="rounded bg-stone-100 px-1.5 py-0.5 font-mono text-[0.85em] text-stone-900 dark:bg-stone-800 dark:text-stone-100"
-                  >bash</code
-                >, which is built into macOS and Linux, so you can delete the
-                download afterwards. It does not need Homebrew. At the end it
-                asks for the licence key from your purchase email; you can also
-                enter it later with
-                <code
-                  class="rounded bg-stone-100 px-1.5 py-0.5 font-mono text-[0.85em] text-stone-900 dark:bg-stone-800 dark:text-stone-100"
-                  >/seo setup</code
-                >.
-              </p>
-            </div>
-          </div>
-        </section>
-        <section id="windows" class="scroll-mt-10 pb-12">
-          <div
-            class="overflow-hidden rounded-2xl border border-stone-200 dark:border-stone-800"
-          >
-            <div
-              class="flex flex-wrap items-center gap-3 border-b border-stone-200 bg-stone-100 px-5 py-3 dark:border-stone-800 dark:bg-stone-900"
-            >
-              <span class="flex gap-1.5" aria-hidden="true"
-                ><span class="h-3 w-3 rounded-full bg-rose-400/80"></span
-                ><span class="h-3 w-3 rounded-full bg-amber-400/80"></span
-                ><span class="h-3 w-3 rounded-full bg-emerald-400/80"></span
-              ></span>
-              <h2 class="font-mono text-sm text-stone-900 dark:text-white">
-                <span class="text-stone-600 dark:text-stone-400"
-                  >~/option-2</span
-                >
-                Install on Windows
-              </h2>
-              <div class="flex flex-wrap gap-2 sm:ml-auto">
-                <span
-                  class="inline-flex items-center gap-1.5 rounded-full border border-stone-200 px-2.5 py-0.5 text-xs font-medium text-stone-600 dark:border-stone-700 dark:text-stone-300"
-                  ><svg
-                    class="h-3 w-3"
-                    viewBox="0 0 16 16"
-                    fill="currentColor"
-                    aria-hidden="true"
-                  >
-                    <path
-                      d="M1 3.2 6.7 2.4v5.3H1V3.2Zm6.4-.9L15 1.2v6.5H7.4V2.3ZM1 8.3h5.7v5.3L1 12.8V8.3Zm6.4 0H15v6.5l-7.6-1.1V8.3Z"
-                    /></svg
-                  >Windows PowerShell</span
-                >
-              </div>
-            </div>
-            <div class="p-5 sm:p-6">
-              <p class="mb-4 text-stone-600 dark:text-stone-400">
-                Download
-                <code
-                  class="rounded bg-stone-100 px-1.5 py-0.5 font-mono text-[0.85em] text-stone-900 dark:bg-stone-800 dark:text-stone-100"
-                  >seo-agent-pro.zip</code
-                >
-                from your purchase email, right-click it and choose Extract All.
-                Then run these in PowerShell:
-              </p>
-              <pre
-                class="overflow-x-auto rounded-xl bg-stone-900 p-5 text-sm text-stone-100 dark:bg-black"
-              ><code>cd $HOME\Downloads\seo-agent-pro
-powershell -ExecutionPolicy Bypass -File install.ps1</code></pre>
-              <p class="mt-3 text-sm text-stone-600 dark:text-stone-400">
-                Have a look through
-                <code
-                  class="rounded bg-stone-100 px-1.5 py-0.5 font-mono text-[0.85em] text-stone-900 dark:bg-stone-800 dark:text-stone-100"
-                  >install.ps1</code
-                >
-                before running it if you like. At the end it asks for the
-                licence key from your purchase email; you can also enter it
-                later with
-                <code
-                  class="rounded bg-stone-100 px-1.5 py-0.5 font-mono text-[0.85em] text-stone-900 dark:bg-stone-800 dark:text-stone-100"
-                  >/seo setup</code
-                >.
-              </p>
-            </div>
-          </div>
-        </section>
-        <section id="plugin" class="scroll-mt-10 pb-12">
-          <div
-            class="overflow-hidden rounded-2xl border border-stone-200 dark:border-stone-800"
-          >
-            <div
-              class="flex flex-wrap items-center gap-3 border-b border-stone-200 bg-stone-100 px-5 py-3 dark:border-stone-800 dark:bg-stone-900"
-            >
-              <span class="flex gap-1.5" aria-hidden="true"
-                ><span class="h-3 w-3 rounded-full bg-rose-400/80"></span
-                ><span class="h-3 w-3 rounded-full bg-amber-400/80"></span
-                ><span class="h-3 w-3 rounded-full bg-emerald-400/80"></span
-              ></span>
-              <h2 class="font-mono text-sm text-stone-900 dark:text-white">
-                <span class="text-stone-600 dark:text-stone-400"
-                  >~/option-3</span
-                >
-                Plugin install from the folder
-              </h2>
-              <div class="flex flex-wrap gap-2 sm:ml-auto">
-                <span
                   class="inline-flex items-center gap-1.5 rounded-full border border-stone-200 px-2.5 py-0.5 text-xs font-medium text-stone-600 dark:border-stone-700 dark:text-stone-300"
                   ><svg
                     class="h-3 w-3"
@@ -979,27 +804,29 @@ powershell -ExecutionPolicy Bypass -File install.ps1</code></pre>
             </div>
             <div class="p-5 sm:p-6">
               <p class="mb-4 text-stone-600 dark:text-stone-400">
-                Prefer Claude Code's plugin manager? Move the unzipped
-                <code
-                  class="rounded bg-stone-100 px-1.5 py-0.5 font-mono text-[0.85em] text-stone-900 dark:bg-stone-800 dark:text-stone-100"
-                  >seo-agent-pro</code
-                >
-                folder somewhere permanent, such as your home folder, then type
-                these into Claude Code, using the folder's full path:
+                Type these into Claude Code itself, not your normal terminal:
               </p>
               <pre
                 class="overflow-x-auto rounded-xl bg-stone-900 p-5 text-sm text-stone-100 dark:bg-black"
-              ><code>/plugin marketplace add /Users/yourname/seo-agent-pro
-/plugin install seo-agent-pro@dlowseo-seo-agent-pro
-/seo setup</code></pre>
+              ><code>/plugin marketplace add DlowSEO/claudeseo
+/plugin install seo-agent-pro@claudeseo</code></pre>
               <p class="mt-3 text-sm text-stone-600 dark:text-stone-400">
-                Claude Code reads the plugin from that folder, so keep it where
-                it is.
+                Restart Claude Code, then run
                 <code
                   class="rounded bg-stone-100 px-1.5 py-0.5 font-mono text-[0.85em] text-stone-900 dark:bg-stone-800 dark:text-stone-100"
                   >/seo setup</code
+                >. It creates the Python environment and browser, and asks for
+                the licence key from your subscription email. Finally, open
+                <code
+                  class="rounded bg-stone-100 px-1.5 py-0.5 font-mono text-[0.85em] text-stone-900 dark:bg-stone-800 dark:text-stone-100"
+                  >/plugin</code
+                >, choose Marketplaces, select
+                <code
+                  class="rounded bg-stone-100 px-1.5 py-0.5 font-mono text-[0.85em] text-stone-900 dark:bg-stone-800 dark:text-stone-100"
+                  >claudeseo</code
                 >
-                creates the Python environment and asks for your licence key.
+                and turn on auto-update, so the occasional plugin update arrives
+                by itself.
               </p>
             </div>
           </div>
@@ -1099,83 +926,15 @@ powershell -ExecutionPolicy Bypass -File install.ps1</code></pre>
           <h2
             class="prompt mb-6 font-mono text-sm text-stone-600 dark:text-stone-400"
           >
-            Where files are installed
+            How updates work
           </h2>
-          <div
-            class="overflow-x-auto rounded-xl border border-stone-200 dark:border-stone-800"
-          >
-            <table class="w-full border-collapse text-left text-sm">
-              <thead
-                class="hidden border-b border-stone-200 bg-stone-50 sm:table-header-group dark:border-stone-800 dark:bg-stone-900"
-              >
-                <tr>
-                  <th
-                    class="px-3 py-3 font-semibold text-stone-900 sm:px-5 dark:text-white"
-                  >
-                    Path
-                  </th>
-                  <th
-                    class="px-3 py-3 font-semibold text-stone-900 sm:px-5 dark:text-white"
-                  >
-                    Contents
-                  </th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr class="border-b border-stone-200 dark:border-stone-800">
-                  <td
-                    class="block px-5 pt-3 pb-0.5 font-mono break-words text-stone-900 sm:table-cell sm:py-3 sm:whitespace-nowrap dark:text-white"
-                  >
-                    ~/.claude/skills/seo/
-                  </td>
-                  <td
-                    class="block px-5 pt-0.5 pb-3 text-stone-600 sm:table-cell sm:py-3 dark:text-stone-400"
-                  >
-                    Main skill
-                  </td>
-                </tr>
-                <tr class="border-b border-stone-200 dark:border-stone-800">
-                  <td
-                    class="block px-5 pt-3 pb-0.5 font-mono break-words text-stone-900 sm:table-cell sm:py-3 sm:whitespace-nowrap dark:text-white"
-                  >
-                    ~/.claude/skills/seo-*/
-                  </td>
-                  <td
-                    class="block px-5 pt-0.5 pb-3 text-stone-600 sm:table-cell sm:py-3 dark:text-stone-400"
-                  >
-                    Command skills
-                  </td>
-                </tr>
-                <tr class="border-b border-stone-200 dark:border-stone-800">
-                  <td
-                    class="block px-5 pt-3 pb-0.5 font-mono break-words text-stone-900 sm:table-cell sm:py-3 sm:whitespace-nowrap dark:text-white"
-                  >
-                    ~/.claude/agents/seo-*.md
-                  </td>
-                  <td
-                    class="block px-5 pt-0.5 pb-3 text-stone-600 sm:table-cell sm:py-3 dark:text-stone-400"
-                  >
-                    Specialist agents
-                  </td>
-                </tr>
-                <tr>
-                  <td
-                    class="block px-5 pt-3 pb-0.5 font-mono break-words text-stone-900 sm:table-cell sm:py-3 sm:whitespace-nowrap dark:text-white"
-                  >
-                    ~/.claude/skills/seo/.venv/
-                  </td>
-                  <td
-                    class="block px-5 pt-0.5 pb-3 text-stone-600 sm:table-cell sm:py-3 dark:text-stone-400"
-                  >
-                    Isolated Python environment
-                  </td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-          <p class="mt-3 text-sm text-stone-600 dark:text-stone-400">
-            Paths apply to manual installs. The installer never installs
-            packages globally or into your user Python.
+          <p class="text-stone-600 dark:text-stone-400">
+            While your subscription is active, most improvements reach you the
+            next time you run a command, with nothing to install. Pro fetches
+            its latest instructions from our server, so it needs an internet
+            connection, and it keeps working offline for up to 7 days. The
+            occasional plugin update arrives through Claude Code once
+            auto-update is on.
           </p>
         </section>
         <section class="reveal scroll-mt-10 pb-16">
@@ -1199,8 +958,8 @@ powershell -ExecutionPolicy Bypass -File install.ps1</code></pre>
               <div
                 class="mt-3 text-sm leading-relaxed text-stone-600 dark:text-stone-400"
               >
-                Copy the key again from your purchase email, with no spaces at
-                either end. Each key works on up to 3 computers; if you have
+                Copy the key again from your subscription email, with no spaces
+                at either end. Each key works on up to 3 computers; if you have
                 replaced a computer, email dan@claudeseo.co.uk and the old
                 activation can be cleared.
               </div>
@@ -1211,7 +970,7 @@ powershell -ExecutionPolicy Bypass -File install.ps1</code></pre>
               <summary
                 class="flex cursor-pointer list-none items-center justify-between gap-4 font-medium text-stone-900 dark:text-white"
               >
-                I cannot find the download link<span
+                Pro says my subscription is not active<span
                   class="text-stone-600 transition group-open:rotate-45 dark:text-stone-400"
                   >+</span
                 >
@@ -1219,9 +978,15 @@ powershell -ExecutionPolicy Bypass -File install.ps1</code></pre>
               <div
                 class="mt-3 text-sm leading-relaxed text-stone-600 dark:text-stone-400"
               >
-                It is in your purchase email from Polar, and on your Polar
-                purchase page, which the email links to. Email
-                dan@claudeseo.co.uk if you cannot find either.
+                Check your subscription in the Polar customer portal, which your
+                receipt email links to. If it has ended, renew it on the
+                <a
+                  href="/pricing/"
+                  class="font-medium text-stone-900 underline decoration-stone-300 underline-offset-4 transition-colors hover:decoration-stone-900 dark:text-white dark:decoration-stone-600 dark:hover:decoration-white"
+                  >pricing page</a
+                >
+                and Pro works again within the hour. Email dan@claudeseo.co.uk
+                if it still does not.
               </div>
             </details>
             <details
@@ -1238,17 +1003,13 @@ powershell -ExecutionPolicy Bypass -File install.ps1</code></pre>
               <div
                 class="mt-3 text-sm leading-relaxed text-stone-600 dark:text-stone-400"
               >
-                For plugin installs, check
+                Check that
                 <code
                   class="rounded bg-stone-100 px-1.5 py-0.5 font-mono text-[0.85em] text-stone-900 dark:bg-stone-800 dark:text-stone-100"
                   >/plugin list</code
                 >
-                and reinstall if needed. For manual installs, confirm
-                <code
-                  class="rounded bg-stone-100 px-1.5 py-0.5 font-mono text-[0.85em] text-stone-900 dark:bg-stone-800 dark:text-stone-100"
-                  >~/.claude/skills/seo/SKILL.md</code
-                >
-                exists, restart Claude Code and re-run the installer.
+                shows seo-agent-pro, then restart Claude Code. If it is missing,
+                run the two install commands again.
               </div>
             </details>
             <details
@@ -1289,8 +1050,8 @@ powershell -ExecutionPolicy Bypass -File install.ps1</code></pre>
                 class="mt-3 text-sm leading-relaxed text-stone-600 dark:text-stone-400"
               >
                 Install Python from python.org with "Add to PATH" ticked, then
-                run install.ps1 again. The installer tries py -3, python3 and
-                python in turn.
+                run /seo setup again. SEO Agent tries py -3, python3 and python
+                in turn.
               </div>
             </details>
             <details
@@ -1322,23 +1083,17 @@ powershell -ExecutionPolicy Bypass -File install.ps1</code></pre>
           <h2
             class="prompt mb-6 font-mono text-sm text-stone-600 dark:text-stone-400"
           >
-            Update or uninstall
+            Cancel or uninstall
           </h2>
           <p class="mb-4 text-stone-600 dark:text-stone-400">
-            Updates are included for all 3.x versions. To update, download the
-            latest zip from your Polar purchase page and run the installer
-            again; your licence stays active. To remove a plugin install:
+            To stop paying, cancel your subscription in the Polar customer
+            portal, linked from your receipt email. Pro keeps working until the
+            end of the period you have paid for. To remove Pro from Claude Code:
           </p>
           <pre
             class="overflow-x-auto rounded-xl bg-stone-900 p-5 text-sm text-stone-100 dark:bg-black"
-          ><code>/plugin uninstall seo-agent-pro@dlowseo-seo-agent-pro
-/plugin marketplace remove DlowSEO/seo-agent-pro</code></pre>
-          <p class="mt-4 mb-4 text-stone-600 dark:text-stone-400">
-            Manual installs: run the uninstaller from the unzipped folder.
-          </p>
-          <pre
-            class="overflow-x-auto rounded-xl bg-stone-900 p-5 text-sm text-stone-100 dark:bg-black"
-          ><code>bash seo-agent-pro/uninstall.sh</code></pre>
+          ><code>/plugin uninstall seo-agent-pro@claudeseo
+/plugin marketplace remove claudeseo</code></pre>
         </section>
         <section class="reveal scroll-mt-10 pb-16">
           <h2
@@ -1573,6 +1328,13 @@ powershell -ExecutionPolicy Bypass -File install.ps1</code></pre>
                   href="/compare/your-existing-seo-tools/"
                   class="inline-block py-3 text-stone-600 hover:text-stone-900 lg:py-0 dark:text-stone-400 dark:hover:text-white"
                   >Compare with your SEO tools</a
+                >
+              </li>
+              <li>
+                <a
+                  href="/blog/"
+                  class="inline-block py-3 text-stone-600 hover:text-stone-900 lg:py-0 dark:text-stone-400 dark:hover:text-white"
+                  >Blog</a
                 >
               </li>
               <li>

@@ -2290,3 +2290,235 @@ header {
     0 0 0 4px rgb(255 106 61 / 0.18),
     0 10px 40px -4px rgb(255 140 50 / 0.55);
 }
+
+/* ---------------------------------------------------------------- blog posts
+   Posts are written as markdown, so their HTML carries no utility classes and
+   is styled here instead. Body copy sits a shade darker than the P utility used
+   elsewhere, because a long article is read rather than scanned. */
+.post-body {
+  color: #44403c;
+  font-size: 1.0625rem;
+  line-height: 1.75;
+}
+
+.dark .post-body {
+  color: #d6d3d1;
+}
+
+.post-body > * + * {
+  margin-top: 1.25em;
+}
+
+.post-body h2 {
+  margin-top: 2.5em;
+  margin-bottom: 0.1em;
+  font-family: var(--font-display);
+  font-size: 1.875rem;
+  font-weight: 400;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+  color: #1c1917;
+}
+
+.post-body h3 {
+  margin-top: 2em;
+  margin-bottom: 0.1em;
+  font-size: 1.125rem;
+  font-weight: 600;
+  line-height: 1.4;
+  color: #1c1917;
+}
+
+.dark .post-body :is(h2, h3, h4, strong, th) {
+  color: #ffffff;
+}
+
+.post-body h4 {
+  margin-top: 1.75em;
+  margin-bottom: 0.1em;
+  font-size: 1rem;
+  font-weight: 600;
+  color: #1c1917;
+}
+
+.post-body strong {
+  font-weight: 600;
+  color: #1c1917;
+}
+
+.post-body a {
+  font-weight: 500;
+  color: #1c1917;
+  text-decoration: underline;
+  text-decoration-color: #d6d3d1;
+  text-underline-offset: 4px;
+  transition: text-decoration-color 0.15s;
+}
+
+.post-body a:hover {
+  text-decoration-color: #1c1917;
+}
+
+.dark .post-body a {
+  color: #ffffff;
+  text-decoration-color: #57534e;
+}
+
+.dark .post-body a:hover {
+  text-decoration-color: #ffffff;
+}
+
+.post-body :is(ul, ol) {
+  padding-left: 1.5rem;
+}
+
+.post-body li + li {
+  margin-top: 0.5rem;
+}
+
+.post-body ul {
+  list-style: disc;
+}
+
+.post-body ol {
+  list-style: decimal;
+}
+
+.post-body li::marker {
+  color: #a8a29e;
+}
+
+.post-body li > ul,
+.post-body li > ol {
+  margin-top: 0.5rem;
+}
+
+.post-body blockquote {
+  border-left: 3px solid var(--color-ember-500);
+  padding-left: 1.25rem;
+  font-style: normal;
+  color: #57534e;
+}
+
+.dark .post-body blockquote {
+  color: #a8a29e;
+}
+
+.post-body code {
+  border-radius: 0.25rem;
+  background: #f0ece4;
+  padding: 0.125rem 0.375rem;
+  font-family: var(--font-mono);
+  font-size: 0.85em;
+  color: #1c1917;
+}
+
+.dark .post-body code {
+  background: #292524;
+  color: #f5f5f4;
+}
+
+.post-body pre {
+  overflow-x: auto;
+  border-radius: 0.75rem;
+  background: #1c1917;
+  padding: 1.25rem;
+  font-size: 0.875rem;
+  line-height: 1.6;
+  color: #f5f5f4;
+}
+
+.dark .post-body pre {
+  background: #000000;
+}
+
+.post-body pre code {
+  background: none;
+  padding: 0;
+  font-size: inherit;
+  color: inherit;
+}
+
+.post-body table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9375rem;
+  text-align: left;
+}
+
+.post-body :is(th, td) {
+  border-bottom: 1px solid #e7e5e4;
+  padding: 0.75rem 0.5rem;
+  vertical-align: top;
+}
+
+.dark .post-body :is(th, td) {
+  border-bottom-color: #292524;
+}
+
+.post-body th {
+  font-weight: 600;
+  color: #1c1917;
+}
+
+.post-body hr {
+  border: 0;
+  border-top: 1px solid #e7e5e4;
+  margin-top: 2.5em;
+  margin-bottom: 2.5em;
+}
+
+.dark .post-body hr {
+  border-top-color: #292524;
+}
+
+.post-body img {
+  border-radius: 0.75rem;
+  border: 1px solid #e7e5e4;
+}
+
+.dark .post-body img {
+  border-color: #292524;
+}
+
+/* Reading progress. The bar is driven by the page's own scroll position, so it
+   needs no script where scroll-driven animations are supported; main.js moves it
+   in browsers that lack them. It carries no text and is hidden from assistive
+   technology, since the page content already conveys the position. */
+.read-progress {
+  position: fixed;
+  inset-inline: 0;
+  top: 0;
+  z-index: 40;
+  height: 3px;
+  background: var(--color-ember-500);
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: scroll()) {
+    @keyframes read-progress-grow {
+      from {
+        transform: scaleX(0);
+      }
+
+      to {
+        transform: scaleX(1);
+      }
+    }
+
+    .read-progress {
+      animation: read-progress-grow auto linear;
+      animation-timeline: scroll(root block);
+    }
+  }
+}
+
+/* A markdown table scrolls inside its own box, so a wide one never widens the
+   page on a phone. */
+.post-table {
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+}

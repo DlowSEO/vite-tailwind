@@ -926,3 +926,31 @@ if (document.querySelector("[data-usd], [data-sale-time]")) {
     });
   }
 }
+
+// ---- Reading progress on blog posts -----------------------------------
+// Browsers with scroll-driven animations fill the bar from CSS alone. This is
+// only the fallback for the ones that do not, and it stays off when the visitor
+// has asked for reduced motion, matching the CSS.
+const readProgress = document.querySelector(".read-progress");
+if (
+  readProgress &&
+  !reduceMotion &&
+  !CSS.supports("animation-timeline", "scroll()")
+) {
+  let ticking = false;
+  const paint = () => {
+    ticking = false;
+    const scrollable =
+      document.documentElement.scrollHeight - window.innerHeight;
+    const ratio = scrollable > 0 ? window.scrollY / scrollable : 0;
+    readProgress.style.transform = `scaleX(${Math.min(1, Math.max(0, ratio))})`;
+  };
+  const onScroll = () => {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(paint);
+  };
+  addEventListener("scroll", onScroll, { passive: true });
+  addEventListener("resize", onScroll, { passive: true });
+  paint();
+}

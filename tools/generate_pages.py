@@ -9,7 +9,10 @@ import sys
 SRC = sys.argv[1]
 SITE = "https://claudeseo.co.uk"
 BRAND = "SEO Agent"
-PRICE = "£50"  # normal Pro price; page titles, meta descriptions and Open Graph tags always use this
+PRICE = "£9.99 a month"  # Pro subscription, in plain text for titles and meta descriptions
+# Pro is a subscription (since 2026-12): monthly or yearly through Polar. US visitors see dollars (main.js).
+PRO_MONTHLY, PRO_MONTHLY_USD = "£9.99", "$9.99"
+PRO_YEARLY, PRO_YEARLY_USD = "£99", "$99"
 
 # ---------------------------------------------------------------- reduced Pro price
 # Every setting for a reduced Pro price lives here. Set "enabled" to False and rebuild to go back to
@@ -23,7 +26,7 @@ PRICE = "£50"  # normal Pro price; page titles, meta descriptions and Open Grap
 # - Open-ended (since 2026-12-04): name and ends_at are None. The reduced price shows against the
 #   struck-through normal price, with no banner, no end date and no expiry script.
 SALE = {
-    "enabled": True,
+    "enabled": False,  # off since Pro became a subscription; the helpers stay for future offers
     "name": None,  # e.g. "Black Friday"
     "ends_at": None,  # e.g. "2026-11-30T23:59:59Z" (11:59pm UK time)
     "ends_time": None,  # e.g. "11:59pm"; shown in the visitor's own zone to US visitors (main.js)
@@ -42,6 +45,24 @@ SALE = {
 def money(gbp, usd):
     """A sale price that main.js shows in dollars to US visitors."""
     return f'<span data-usd="{usd}">{gbp}</span>'
+
+
+def monthly():
+    return money(PRO_MONTHLY, PRO_MONTHLY_USD)
+
+
+def yearly():
+    return money(PRO_YEARLY, PRO_YEARLY_USD)
+
+
+def sub_price():
+    """'£9.99 a month', inside a sentence."""
+    return f"{monthly()} a month"
+
+
+def sub_both():
+    """'£9.99 a month or £99 a year', inside a sentence."""
+    return f"{monthly()} a month or {yearly()} a year"
 
 
 def sale_price():
@@ -77,7 +98,7 @@ def twin(sale_html, normal_html, tag="span", cls=""):
 
 def pro_price():
     """The current Pro price, inside a sentence."""
-    return twin(sale_price(), PRICE)
+    return sub_price()
 
 
 def struck_price(was_cls="", now_cls="", was=None):
@@ -129,11 +150,13 @@ def sale_banner():
       <p class="mx-auto max-w-5xl px-6 py-2 text-center text-[13px] leading-5 sm:text-sm">{SALE["name"]}: SEO Agent Pro for <b class="font-semibold text-[#FF6A3D]">{sale_price()}</b>, normally {was_price()}. Ends {sale_time()} on {SALE["ends_date"]}. <a href="/pricing/" class="ml-1 font-medium whitespace-nowrap text-white underline decoration-[#FF6A3D] decoration-2 underline-offset-4 transition-colors hover:text-[#FF6A3D] {FOCUS}">Get Pro for {sale_price()}</a></p>
     </div>
     """
-CHECKOUT_URL = "https://buy.polar.sh/polar_cl_qcL72PBFuDVPWsmHSPnYMhOlt9ReVeisiUBfL277yFD"
+CHECKOUT_URL = "https://buy.polar.sh/polar_cl_JdiBzSZj6iIbVfehNXGiUf8QOsebPI4udKCJE1NYKsr"  # Pro Monthly checkout link from Polar
+CHECKOUT_YEARLY_URL = "https://buy.polar.sh/polar_cl_JGLsWUWBiTQW9DSJ6rW4Twk1qVcmCOA0BAZYI2NvOCA"  # Pro Yearly checkout link from Polar
 SUPPORT_EMAIL = "dan@claudeseo.co.uk"
 LITE_REPO = "https://github.com/DlowSEO/seo-agent-lite"
 LITE_SLUG = "DlowSEO/seo-agent-lite"
-PRO_SLUG = "DlowSEO/seo-agent-pro"
+PRO_SLUG = "DlowSEO/claudeseo"  # public plugin marketplace for the subscription
+PRO_PLUGIN_ID = "seo-agent-pro@claudeseo"
 REPO = LITE_REPO
 UPDATED = "2026-10-05"
 
@@ -248,6 +271,7 @@ def header(active):
             {link("/white-label/", "White-label")}
             {link("/pricing/", "Pricing")}
             {link("/install/", "Install")}
+            {link("/blog/", "Blog")}
             {link("/faq/", "FAQ")}
             {link("/audit-request/", "Request an audit")}
           </nav>
@@ -288,6 +312,7 @@ def footer():
               <li><a href="/white-label/" class="{fl}">White-label reports</a></li>
               <li><a href="/compare/other-claude-seo-agents/" class="{fl}">Compare Claude SEO agents</a></li>
               <li><a href="/compare/your-existing-seo-tools/" class="{fl}">Compare with your SEO tools</a></li>
+              <li><a href="/blog/" class="{fl}">Blog</a></li>
               <li><a href="/faq/" class="{fl}">FAQ</a></li>
               <li><a href="/audit-request/" class="{fl}">Request an audit</a></li>
               <li><a href="{LITE_REPO}" target="_blank" rel="noopener noreferrer" class="{fl}">Lite on GitHub</a></li>
@@ -359,7 +384,7 @@ def og_image_tags():
     <meta name="twitter:image" content="{url}" />"""
 
 
-def page(path, title, desc, active, crumbs, body, noindex=False, extra_ld=None, canonical=True):
+def page(path, title, desc, active, crumbs, body, noindex=False, extra_ld=None, canonical=True, og_type="website", head_extra=""):
     """noindex=True writes "noindex"; a string (such as "noindex, follow") is used as the robots value."""
     ld, crumb_html = breadcrumbs(crumbs) if crumbs else ("", "")
     if extra_ld:
@@ -380,7 +405,7 @@ def page(path, title, desc, active, crumbs, body, noindex=False, extra_ld=None, 
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content="{e(desc)}" />
     {robots}{f'<link rel="canonical" href="{SITE}{path}" />' if canonical else ""}
-    <meta property="og:type" content="website" />
+    <meta property="og:type" content="{og_type}" />
     <meta property="og:site_name" content="SEO Agent" />
     <meta property="og:locale" content="en_GB" />
     <meta property="og:title" content="{e(title)}" />
@@ -389,7 +414,7 @@ def page(path, title, desc, active, crumbs, body, noindex=False, extra_ld=None, 
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="{e(title)}" />
     <meta name="twitter:description" content="{e(desc)}" />{og_image_tags()}
-    {sale_head()}<script>document.documentElement.classList.add("js");try{{var t=localStorage.getItem("theme");if(t==="dark"||(t!=="light"&&matchMedia("(prefers-color-scheme: dark)").matches))document.documentElement.classList.add("dark")}}catch(e){{}}</script>
+    {head_extra}{sale_head()}<script>document.documentElement.classList.add("js");try{{var t=localStorage.getItem("theme");if(t==="dark"||(t!=="light"&&matchMedia("(prefers-color-scheme: dark)").matches))document.documentElement.classList.add("dark")}}catch(e){{}}</script>
     <link rel="stylesheet" href="/style.css" />
     <script type="speculationrules">{{"prerender":[{{"where":{{"and":[{{"href_matches":"/*"}},{{"not":{{"href_matches":"/thanks/*"}}}}]}},"eagerness":"moderate"}}]}}</script>
     <meta name="google-site-verification" content="P4cbHF4VZsLHwY0dEidj9pTNeCHEstbpvItpHZT1vc0" />
@@ -509,8 +534,8 @@ def cta(audit_line=True, bare=False):
     )
     return f"""
       <section class="{"pb-24 text-center" if bare else "mb-20 rounded-2xl border border-stone-200 bg-white p-8 text-center dark:border-stone-800 dark:bg-stone-900"}">
-        <h2 class="font-display {"text-4xl leading-[1.1] sm:text-5xl" if bare else "text-3xl"} font-normal tracking-[-0.01em] text-balance text-stone-900 dark:text-white">Client-ready audits for a one-time payment</h2>
-        <p class="mx-auto mt-3 max-w-xl {P}">SEO Agent Pro unlocks all eight commands, full audits and branded PDF reports for a single payment, with no subscription.</p>
+        <h2 class="font-display {"text-4xl leading-[1.1] sm:text-5xl" if bare else "text-3xl"} font-normal tracking-[-0.01em] text-balance text-stone-900 dark:text-white">Client-ready audits, kept up to date for you</h2>
+        <p class="mx-auto mt-3 max-w-xl {P}">SEO Agent Pro unlocks all eight commands, full audits and branded PDF reports for {sub_price()}, and every improvement reaches you automatically. Cancel any time.</p>
         <div class="mt-6 flex flex-wrap justify-center gap-3">
           <a href="/pricing/" {BTN}>Get SEO Agent Pro</a>
           <a href="/download/" {BTN2}>Try Lite free</a>
@@ -873,7 +898,7 @@ BY_SLUG = {x["slug"]: x for x in COMMANDS}
 def command_page(cmd):
     body = hero(cmd["cmd"], cmd["h1"], cmd["lead"], tier_tag(cmd))
     body += section("Usage", code(cmd["usage"]))
-    note = cmd.get("lite") or f"This command is part of SEO Agent Pro, a one-time purchase. <a href=\"/pricing/\" class=\"{LINK}\">Compare Lite and Pro</a>."
+    note = cmd.get("lite") or f"This command is part of SEO Agent Pro, from {PRO_MONTHLY} a month. <a href=\"/pricing/\" class=\"{LINK}\">Compare Lite and Pro</a>."
     if cmd.get("lite"):
         note += f' <a href="/pricing/" class="{LINK}">Compare Lite and Pro</a>.'
     body += f'<div class="-mt-8 mb-16 rounded-xl border border-ember-500/20 bg-ember-500/5 px-5 py-4 text-sm {P}">{note}</div>'
@@ -1024,28 +1049,13 @@ def render_option(o):
 def install_options_for(product):
     """Install options for 'pro' (zip download) or 'lite' (public GitHub)."""
     if product == "pro":
-        key_line = " At the end it asks for the licence key from your purchase email; you can also enter it later with " + c("/seo setup") + "."
         return [
             {
-                "id": "unix", "n": 1, "title": "Install on macOS and Linux", "rec": True,
-                "plats": [("macOS", ICON_APPLE), ("Linux", ICON_LINUX)],
-                "body": lambda: f'<p class="mb-4 {P}">Download {c("seo-agent-pro.zip")} from your purchase email and unzip it (a Mac does this for you in Downloads). Then run these in your normal terminal (Terminal on a Mac):</p>'
-                + code("cd ~/Downloads/seo-agent-pro\nbash install.sh")
-                + f'<p class="mt-3 text-sm {P}">The installer copies SEO Agent into Claude Code\'s folders using {c("bash")}, which is built into macOS and Linux, so you can delete the download afterwards. It does not need Homebrew.{key_line}</p>',
-            },
-            {
-                "id": "windows", "n": 2, "title": "Install on Windows", "rec": False,
-                "plats": [("Windows PowerShell", ICON_WIN)],
-                "body": lambda: f'<p class="mb-4 {P}">Download {c("seo-agent-pro.zip")} from your purchase email, right-click it and choose Extract All. Then run these in PowerShell:</p>'
-                + code("cd $HOME\\Downloads\\seo-agent-pro\npowershell -ExecutionPolicy Bypass -File install.ps1")
-                + f'<p class="mt-3 text-sm {P}">Have a look through {c("install.ps1")} before running it if you like.{key_line}</p>',
-            },
-            {
-                "id": "plugin", "n": 3, "title": "Plugin install from the folder", "rec": False,
+                "id": "plugin", "n": 1, "title": "Plugin install", "rec": True,
                 "plats": [("Inside Claude Code", ICON_CLAUDE), ("macOS", ICON_APPLE), ("Linux", ICON_LINUX), ("Windows", ICON_WIN)],
-                "body": lambda: f'<p class="mb-4 {P}">Prefer Claude Code\'s plugin manager? Move the unzipped {c("seo-agent-pro")} folder somewhere permanent, such as your home folder, then type these into Claude Code, using the folder\'s full path:</p>'
-                + code(f"/plugin marketplace add /Users/yourname/seo-agent-pro\n/plugin install seo-agent-pro@{PRO_SLUG.lower().replace('/', '-')}\n/seo setup")
-                + f'<p class="mt-3 text-sm {P}">Claude Code reads the plugin from that folder, so keep it where it is. {c("/seo setup")} creates the Python environment and asks for your licence key.</p>',
+                "body": lambda: f'<p class="mb-4 {P}">Type these into Claude Code itself, not your normal terminal:</p>'
+                + code(f"/plugin marketplace add {PRO_SLUG}\n/plugin install {PRO_PLUGIN_ID}")
+                + f'<p class="mt-3 text-sm {P}">Restart Claude Code, then run {c("/seo setup")}. It creates the Python environment and browser, and asks for the licence key from your subscription email. Finally, open {c("/plugin")}, choose Marketplaces, select {c("claudeseo")} and turn on auto-update, so the occasional plugin update arrives by itself.</p>',
             },
         ]
     slug = LITE_SLUG
@@ -1078,6 +1088,8 @@ def install_options_for(product):
 
 def install_options(product):
     opts = install_options_for(product)
+    if len(opts) == 1:
+        return "".join(render_option(o) for o in opts)
     jump = "".join(
         f'<a href="#{o["id"]}" class="{CARD} block transition hover:border-stone-400 dark:hover:border-stone-600"><span class="font-mono text-xs text-ember-700 dark:text-ember-500">Option {o["n"]}</span><span class="mt-1 block font-semibold text-stone-900 dark:text-white">{e(o["title"])}</span><span class="mt-1 block text-xs {P}">{"Recommended for most people" if o["rec"] else ", ".join(l for l, _ in o["plats"])}</span></a>'
         for o in opts
@@ -1113,14 +1125,14 @@ def install_page():
     body = hero(
         "macOS · Linux · Windows",
         "Install SEO Agent Pro",
-        f'Bought Pro? These steps take a few minutes. Looking for the free version? <a href="/download/" class="{LINK}">Download Lite</a>.',
+        f'Subscribed to Pro? These steps take a few minutes. Looking for the free version? <a href="/download/" class="{LINK}">Download Lite</a>.',
         f'<span class="{CHIP} border-ember-500/30 bg-ember-500/10 text-ember-800 dark:text-ember-300">Pro</span>',
     )
     body += section(
         "Before you start",
-        f'<div class="rounded-2xl border border-ember-500/20 bg-ember-500/5 p-6"><p class="{P}">Your purchase email from Polar, our reseller, contains your receipt, your <strong class="text-stone-900 dark:text-white">licence key</strong> and a link to download <strong class="text-stone-900 dark:text-white">seo-agent-pro.zip</strong>. Download and unzip it, and keep the key handy.</p><p class="mt-3 text-sm {P}">Cannot find the email? Check your spam folder, or contact <a href="mailto:{SUPPORT_EMAIL}" class="{LINK}">{SUPPORT_EMAIL}</a>.</p></div>',
+        f'<div class="rounded-2xl border border-ember-500/20 bg-ember-500/5 p-6"><p class="{P}">Your subscription email from Polar, our reseller, contains your receipt and your <strong class="text-stone-900 dark:text-white">licence key</strong>. Keep the key handy. There is nothing to download: Claude Code installs Pro for you.</p><p class="mt-3 text-sm {P}">Cannot find the email? Check your spam folder, or contact <a href="mailto:{SUPPORT_EMAIL}" class="{LINK}">{SUPPORT_EMAIL}</a>.</p></div>',
     )
-    body += requirements(["Licence key", "Unlocks Pro on up to 3 of your computers", "In your purchase email"], git=False)
+    body += requirements(["Licence key", "Unlocks Pro on up to 3 of your computers", "In your subscription email"])
     body += f'<section id="homebrew" class="scroll-mt-10 pb-16">{homebrew_box()}</section>'
     body += install_options("pro")
     body += section(
@@ -1135,37 +1147,26 @@ def install_page():
         ),
     )
     body += section(
-        "Where files are installed",
-        table(
-            [
-                ["~/.claude/skills/seo/", "Main skill"],
-                ["~/.claude/skills/seo-*/", "Command skills"],
-                ["~/.claude/agents/seo-*.md", "Specialist agents"],
-                ["~/.claude/skills/seo/.venv/", "Isolated Python environment"],
-            ],
-            head=["Path", "Contents"],
-        )
-        + f'<p class="mt-3 text-sm {P}">Paths apply to manual installs. The installer never installs packages globally or into your user Python.</p>',
+        "How updates work",
+        f'<p class="{P}">While your subscription is active, most improvements reach you the next time you run a command, with nothing to install. Pro fetches its latest instructions from our server, so it needs an internet connection, and it keeps working offline for up to 7 days. The occasional plugin update arrives through Claude Code once auto-update is on.</p>',
     )
     body += section(
         "Common fixes",
         faq_list(
             [
-                ("My licence key is not accepted", f"Copy the key again from your purchase email, with no spaces at either end. Each key works on up to 3 computers; if you have replaced a computer, email {SUPPORT_EMAIL} and the old activation can be cleared."),
-                ("I cannot find the download link", f"It is in your purchase email from Polar, and on your Polar purchase page, which the email links to. Email {SUPPORT_EMAIL} if you cannot find either."),
-                ("/seo is not recognised", f"For plugin installs, check {c('/plugin list')} and reinstall if needed. For manual installs, confirm {c('~/.claude/skills/seo/SKILL.md')} exists, restart Claude Code and re-run the installer."),
+                ("My licence key is not accepted", f"Copy the key again from your subscription email, with no spaces at either end. Each key works on up to 3 computers; if you have replaced a computer, email {SUPPORT_EMAIL} and the old activation can be cleared."),
+                ("Pro says my subscription is not active", f"Check your subscription in the Polar customer portal, which your receipt email links to. If it has ended, renew it on the <a href=\"/pricing/\" class=\"{LINK}\">pricing page</a> and Pro works again within the hour. Email {SUPPORT_EMAIL} if it still does not."),
+                ("/seo is not recognised", f"Check that {c('/plugin list')} shows seo-agent-pro, then restart Claude Code. If it is missing, run the two install commands again."),
                 ("ModuleNotFoundError or other Python errors", f"Run {c('/seo setup')} again. Avoid installing individual packages by hand; SEO Agent uses its own isolated environment."),
-                ("Python not found on Windows", "Install Python from python.org with \"Add to PATH\" ticked, then run install.ps1 again. The installer tries py -3, python3 and python in turn."),
+                ("Python not found on Windows", "Install Python from python.org with \"Add to PATH\" ticked, then run /seo setup again. SEO Agent tries py -3, python3 and python in turn."),
                 ("Audits are slow", f"Full audits crawl up to 500 pages with a polite delay between requests, so large sites take a while. Use a Snapshot audit or {c('/seo analyse')} for quicker checks."),
             ]
         ),
     )
     body += section(
-        "Update or uninstall",
-        f'<p class="mb-4 {P}">Updates are included for all 3.x versions. To update, download the latest zip from your Polar purchase page and run the installer again; your licence stays active. To remove a plugin install:</p>'
-        + code(f"/plugin uninstall seo-agent-pro@{PRO_SLUG.lower().replace('/', '-')}\n/plugin marketplace remove {PRO_SLUG}")
-        + f'<p class="mt-4 mb-4 {P}">Manual installs: run the uninstaller from the unzipped folder.</p>'
-        + code("bash seo-agent-pro/uninstall.sh"),
+        "Cancel or uninstall",
+        f'<p class="mb-4 {P}">To stop paying, cancel your subscription in the Polar customer portal, linked from your receipt email. Pro keeps working until the end of the period you have paid for. To remove Pro from Claude Code:</p>'
+        + code(f"/plugin uninstall {PRO_PLUGIN_ID}\n/plugin marketplace remove claudeseo"),
     )
     body += section(
         "Next steps",
@@ -1178,7 +1179,7 @@ def install_page():
     return page(
         "/install/",
         "Install SEO Agent Pro: setup guide for Claude Code",
-        "How to install SEO Agent Pro on macOS, Linux or Windows: requirements, plugin and manual install, activating your licence key and fixes for common problems.",
+        "How to install SEO Agent Pro on macOS, Linux or Windows: requirements, the plugin install, activating your licence key and fixes for common problems.",
         "/install/",
         [("/", "Home"), ("/install/", "Install")],
         body,
@@ -1200,7 +1201,7 @@ PRO_FEATURES = [
     "White-label reports: your logo, colours and tone of voice on every export",
     "Google, backlink, local, AI search and strategy tools",
     "GEO scoring based on published AI search studies",
-    "All 3.x updates included",
+    "Every update, delivered automatically",
     "Use it for client work",
     "Direct access to Dan, the creator",
     "Up to 3 of your computers",
@@ -1217,7 +1218,10 @@ SOFTWARE_LD = {
     "description": "SEO audit commands for Claude Code, with a health score, prioritised action plan and white-label PDF reports.",
     "offers": [
         {"@type": "Offer", "name": "SEO Agent Lite", "price": "0", "priceCurrency": "GBP"},
-        {"@type": "Offer", "name": "SEO Agent Pro", "price": "50", "priceCurrency": "GBP"},
+        {"@type": "Offer", "name": "SEO Agent Pro, monthly", "price": "9.99", "priceCurrency": "GBP",
+         "priceSpecification": {"@type": "UnitPriceSpecification", "price": "9.99", "priceCurrency": "GBP", "billingDuration": "P1M"}},
+        {"@type": "Offer", "name": "SEO Agent Pro, yearly", "price": "99", "priceCurrency": "GBP",
+         "priceSpecification": {"@type": "UnitPriceSpecification", "price": "99", "priceCurrency": "GBP", "billingDuration": "P1Y"}},
     ],
 }
 if SALE["enabled"]:
@@ -1229,17 +1233,17 @@ PROOF_FIGURES = [
     ("100+", "Downloads"),
     ("8", "Commands"),
     ("500", "Pages per Pro audit"),
-    (PRICE, "Once, no subscription"),
+    (PRO_MONTHLY, "A month, cancel any time"),
 ]
 
 
 def proof_strip(centered=True, note=True):
     align = "mx-auto text-center" if centered else ""
     figures = "".join(
-        f'<div class="px-4 first:pl-0"><p class="font-display text-4xl font-normal text-stone-900 tabular-nums dark:text-white">{pro_price() if n == PRICE else e(n)}</p><p class="mt-1 text-sm text-stone-600 dark:text-stone-400">{e(label)}</p></div>'
+        f'<div class="px-4 first:pl-0"><p class="font-display text-4xl font-normal text-stone-900 tabular-nums dark:text-white">{monthly() if n == PRO_MONTHLY else e(n)}</p><p class="mt-1 text-sm text-stone-600 dark:text-stone-400">{e(label)}</p></div>'
         for n, label in PROOF_FIGURES
     )
-    line = f'<p class="text-sm {P}">Free to try. Pro is {twin(f"{sale_price()} once, {sale_vat()}", f"{PRICE} once, VAT included")}, with no subscription.</p>' if note else ""
+    line = f'<p class="text-sm {P}">Free to try. Pro is {sub_both()}, {sale_vat()}. Cancel any time.</p>' if note else ""
     return f"""<div class="{align} flex w-full max-w-3xl flex-col gap-4">
           {line}
           <div class="grid grid-cols-2 gap-y-6 divide-stone-200 sm:grid-cols-4 sm:divide-x dark:divide-stone-800">{figures}</div>
@@ -1259,24 +1263,25 @@ def pricing_cards(buy_href="/pricing/#buy", show_price=False, receipt=False, sal
     """receipt=True swaps the Pro card for the till receipt (homepage). sale_cta=True gives the Pro button
     the sale label, as on the ad landing pages."""
     pro_price = (
-        f'<span class="text-4xl font-medium tracking-[-0.02em] text-stone-900 tabular-nums dark:text-white">{PRICE}</span><span class="text-sm {P}">one-time, VAT included</span>'
+        f'<span class="text-4xl font-medium tracking-[-0.02em] text-stone-900 tabular-nums dark:text-white">{monthly()}</span><span class="text-sm {P}">a month, VAT included</span>'
         if show_price
-        else f'<span class="text-4xl font-medium tracking-[-0.02em] text-stone-900 tabular-nums dark:text-white">{PRICE}</span><span class="text-sm {P}">one-time, no subscription</span>'
+        else f'<span class="text-4xl font-medium tracking-[-0.02em] text-stone-900 tabular-nums dark:text-white">{monthly()}</span><span class="text-sm {P}">a month, cancel any time</span>'
     )
     big = "text-4xl font-medium tracking-[-0.02em] text-stone-900 tabular-nums dark:text-white"
-    pro_price_html = twin(
-        f'<p class="mt-5 flex flex-wrap items-baseline gap-x-3">{struck_price("text-2xl text-stone-600 tabular-nums dark:text-stone-400", big)}</p>'
-        f'<p class="mt-2 text-sm {P}">{SALE_LINE}</p>',
-        f'<p class="mt-5 flex items-baseline gap-2">{pro_price}</p>',
-        tag="div",
+    pro_price_html = (
+        f'<p class="mt-5 flex items-baseline gap-2">{pro_price}</p>'
+        f'<p class="mt-2 text-sm {P}">Or {yearly()} a year, about two months free.</p>'
     )
-    pro_label = "Buy SEO Agent Pro" if show_price else get_pro_label("See Pro pricing") if sale_cta else "See Pro pricing"
+    pro_label = "Subscribe monthly" if show_price else get_pro_label("See Pro pricing") if sale_cta else "See Pro pricing"
+    pro_buttons = f'<a href="{buy_href}" {BTN.replace("px-5", "px-5 text-center mt-8")}>{pro_label}</a>'
+    if show_price:
+        pro_buttons += f'<a href="{CHECKOUT_YEARLY_URL}" {BTN2.replace("px-5", "px-5 text-center mt-3")}>Subscribe yearly, {yearly()}</a>'
     pro = receipt_card(buy_href) if receipt else f"""<div class="flex flex-col rounded-2xl border border-ember-500/60 bg-white p-7 shadow-[0_8px_24px_rgba(0,0,0,0.06)] dark:bg-stone-900 dark:shadow-none">
         <div class="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1"><h3 class="text-lg font-medium text-stone-900 dark:text-white">SEO Agent Pro</h3><span class="font-mono text-xs text-ember-700 dark:text-ember-500">Best for client work</span></div>
         <p class="mt-1 text-sm {P}">Client-ready audits for any size of site.</p>
         {pro_price_html}
         <div class="mt-6 flex-1">{tick_list(PRO_FEATURES, accent=True)}</div>
-        <a href="{buy_href}" {BTN.replace('px-5', 'px-5 text-center mt-8')}>{pro_label}</a>
+        {pro_buttons}
       </div>"""
     return f"""<div class="grid gap-6 md:grid-cols-2 {"md:items-start md:gap-10" if receipt else ""}">
       <div class="flex flex-col rounded-2xl border border-stone-200 p-7 dark:border-stone-800">
@@ -1302,12 +1307,12 @@ FAQ_OWN_BRANDING = (
 
 def pricing_page():
     body = hero(
-        "One-time payment · No subscription",
-        f"Simple pricing: free Lite, or Pro for {PRICE}",
-        "Pay once and keep it. Pro includes every command, full audits, client-ready PDF reports and all 3.x updates.",
-        h1_html=f"Simple pricing: free Lite, or Pro for {pro_price()}",
+        "Monthly or yearly · Cancel any time",
+        f"Simple pricing: free Lite, or Pro for {PRO_MONTHLY} a month",
+        "Pro includes every command, full audits and client-ready PDF reports, and every improvement reaches you automatically. Cancel any time.",
+        h1_html=f"Simple pricing: free Lite, or Pro for {sub_price()}",
     )
-    body += f'<section id="buy" class="scroll-mt-10 pb-16"><p class="mb-8 {P}">Downloaded 100+ times. Pro is a one-time {twin(f"{sale_price()}, {sale_vat()}", f"{PRICE}, VAT included")}.</p>{pricing_cards(CHECKOUT_URL, show_price=True)}</section>'
+    body += f'<section id="buy" class="scroll-mt-10 pb-16"><p class="mb-8 {P}">Downloaded 100+ times. Pro is {sub_both()}, {sale_vat()}.</p>{pricing_cards(CHECKOUT_URL, show_price=True)}</section>'
     body += section(
         "Compare Lite and Pro",
         table(
@@ -1318,11 +1323,11 @@ def pricing_page():
                 ["Reports", "Markdown summary", "Full report, action plan and A4 PDF"],
                 ["White-label", "Not included", "Your logo, colours and tone of voice on every PDF"],
                 ["Specialists", "Core checks", "Technical, content, performance, visual, AI search, local, Google and backlinks"],
-                ["Updates", "Occasional", "All 3.x updates"],
+                ["Updates", "Occasional", "Every update, delivered automatically"],
                 ["Support", "Bug reports by email", "Direct access to the author"],
                 ["Client work", "Allowed under the MIT licence, limited to Snapshot audits", "Yes, with full audits and PDF reports"],
                 ["Computers", "Any", "Up to 3"],
-                ["Price", "Free", twin(f"{struck_price()} one-time", f"{PRICE} one-time")],
+                ["Price", "Free", sub_both()],
             ],
             head=["", "Lite", "Pro"],
             mono_first=False,
@@ -1332,9 +1337,9 @@ def pricing_page():
         "How buying works",
         steps(
             [
-                ("Checkout", "Pay securely on Polar's checkout page. Card details never touch this website."),
-                ("Check your email", "Polar sends your receipt, your licence key and a link to download the files."),
-                ("Install", f'Follow the <a href="/install/" class="{LINK}">Pro install guide</a>. It takes a few minutes.'),
+                ("Subscribe", "Choose monthly or yearly and pay securely on Polar's checkout page. Card details never touch this website."),
+                ("Check your email", "Polar sends your receipt and your licence key."),
+                ("Install", f'Follow the <a href="/install/" class="{LINK}">Pro install guide</a>: two commands in Claude Code, with nothing to download.'),
                 ("Activate", f"Paste your licence key when {c('/seo setup')} asks for it. That is it."),
             ]
         ),
@@ -1344,11 +1349,13 @@ def pricing_page():
         faq_list(
             [
                 *SALE_FAQ,
-                ("Is this a subscription?", f"No. You pay {pro_price()} once and keep using the version you bought. All 3.x updates are included."),
-                ("Do you charge VAT?", f"The {twin(SALE['sale_price'], PRICE)} price includes any VAT. Our reseller, Polar, is the merchant of record: it handles payment, sales tax and your receipt. Prices may be shown in your local currency at checkout."),
+                ("Is this a subscription?", f"Yes. Pro is {sub_both()}. It renews automatically until you cancel, and you can cancel any time in the Polar customer portal, linked from your receipt email. Pro keeps working until the end of the period you have paid for."),
+                ("What happens when SEO Agent improves?", "Most improvements reach you the next time you run a command, with nothing to install. The occasional plugin update arrives through Claude Code once auto-update is on."),
+                ("I bought Pro as a one-off. What happens now?", f"Thank you for being an early customer. Email {SUPPORT_EMAIL} and Dan will move you onto the subscription at no cost."),
+                ("Do you charge VAT?", f"The prices include any VAT. Our reseller, Polar, is the merchant of record: it handles payment, sales tax and your receipt. Prices may be shown in your local currency at checkout."),
                 ("Can I use it for client work?", "Yes. Pro is licensed to you for your own work, including audits and reports you deliver to clients. The reports you produce are yours."),
                 ("How many computers can I use?", "Up to 3 computers that you use yourself. If you replace one, get in touch and the old activation can be cleared."),
-                ("Can I get a refund?", f'Refunds are at our discretion. Pro is a digital product you can use as soon as you buy it, so please try SEO Agent Lite for free first. If Pro does not work as described and we cannot fix it, email {SUPPORT_EMAIL}. See the <a href="/refunds/" class="{LINK}">refund policy</a>.'),
+                ("Can I get a refund?", f'Refunds are at our discretion. Pro starts working as soon as you subscribe, so please try SEO Agent Lite for free first, and you can cancel any time to stop future payments. If Pro does not work as described and we cannot fix it, email {SUPPORT_EMAIL}. See the <a href="/refunds/" class="{LINK}">refund policy</a>.'),
                 ("Do I need anything else?", "Claude Code with your own Anthropic account, which you pay for separately. Optional data sources, such as Google APIs or Moz, have their own terms."),
                 FAQ_WHY_PRO,
                 FAQ_OWN_BRANDING,
@@ -1358,8 +1365,8 @@ def pricing_page():
     ld = SOFTWARE_LD
     return page(
         "/pricing/",
-        f"Pricing: SEO Agent Pro for a one-time {PRICE} | SEO Agent",
-        f"SEO Agent pricing: free Lite with Snapshot audits, or Pro for a one-time {PRICE} with all 8 commands, full audits, client-ready PDF reports and all 3.x updates.",
+        f"Pricing: SEO Agent Pro from {PRO_MONTHLY} a month | SEO Agent",
+        f"SEO Agent pricing: free Lite with Snapshot audits, or Pro for {PRO_MONTHLY} a month or {PRO_YEARLY} a year with all 8 commands, full audits, client-ready PDF reports and every update.",
         "/pricing/",
         [("/", "Home"), ("/pricing/", "Pricing")],
         body,
@@ -1406,18 +1413,18 @@ def download_page():
 
 def thanks_page():
     body = hero(
-        "Order complete",
-        "Thank you for buying SEO Agent Pro",
+        "Subscription started",
+        "Thank you for subscribing to SEO Agent Pro",
         "Your receipt and licence key are on their way from Polar, our reseller. Here is what to do next.",
     )
     body += section(
         "Next steps",
         steps(
             [
-                ("Check your email", f"Look for the email from Polar. It holds your receipt, your licence key and access to the files. Check spam if it has not arrived within a few minutes."),
-                ("Get the files", "Download seo-agent-pro.zip from the email and unzip it."),
-                ("Install Pro", f'Follow the <a href="/install/" class="{LINK}">Pro install guide</a> for your computer.'),
+                ("Check your email", f"Look for the email from Polar. It holds your receipt and your licence key. Check spam if it has not arrived within a few minutes."),
+                ("Install Pro", f'Follow the <a href="/install/" class="{LINK}">Pro install guide</a>: two commands in Claude Code.'),
                 ("Activate your licence", f"Paste your key when {c('/seo setup')} asks for it, then run your first audit."),
+                ("Turn on updates", f"Open {c('/plugin')}, choose Marketplaces, select {c('claudeseo')} and turn on auto-update."),
             ]
         ),
     )
@@ -1425,7 +1432,7 @@ def thanks_page():
         "Need a hand?",
         f'<p class="{P}">Email <a href="mailto:{SUPPORT_EMAIL}" class="{LINK}">{SUPPORT_EMAIL}</a> with your order email address and a short description, and Dan will get back to you.</p>',
     )
-    return page("/thanks/", "Thank you | SEO Agent", "Your SEO Agent Pro order is complete. Next steps to install and activate Pro.", "/thanks/", [], body, noindex=True)
+    return page("/thanks/", "Thank you | SEO Agent", "Your SEO Agent Pro subscription has started. Next steps to install and activate Pro.", "/thanks/", [], body, noindex=True)
 
 
 # ---------------------------------------------------------------- legal
@@ -1453,15 +1460,19 @@ SELLER = "Daniel Lowry, a sole trader based in the United Kingdom, trading as SE
 def terms_page():
     return legal_page(
         "/terms/", "Terms and licence", "Terms of sale and licence",
-        "The terms that apply when you buy SEO Agent Pro, and the licence for using it.",
+        "The terms that apply when you subscribe to SEO Agent Pro, and the licence for using it.",
         [
             ("Who we are", [f"SEO Agent is made by {SELLER} (\"we\", \"us\"). Contact: <a href=\"mailto:{SUPPORT_EMAIL}\" class=\"{LINK}\">{SUPPORT_EMAIL}</a>."]),
             ("How you buy", [
                 "Orders are processed by Polar, our online reseller and merchant of record. Polar takes payment, charges any sales tax or VAT and issues your receipt. Polar's own terms also apply to the purchase.",
-                f"The price is shown on the pricing page and at checkout, and includes any VAT. It is a one-time payment in pounds sterling or the local equivalent, not a subscription.",
+                "The price is shown on the pricing page and at checkout, and includes any VAT. SEO Agent Pro is a subscription, billed monthly or yearly in advance in pounds sterling or the local equivalent. It renews automatically at the end of each period until you cancel.",
+            ]),
+            ("Cancelling your subscription", [
+                "You can cancel at any time in the Polar customer portal, which your receipt email links to. Cancelling stops future payments. Pro keeps working until the end of the period you have already paid for, and then your licence key stops working.",
+                "If we change the price, we will email you before your next renewal, and you can cancel before the new price applies.",
             ]),
             ("Your licence", [
-                "When you buy SEO Agent Pro, we grant you a personal, non-exclusive, non-transferable licence to install and use it, on up to 3 computers that you use yourself.",
+                "While your subscription is active, we grant you a personal, non-exclusive, non-transferable licence to install and use it, on up to 3 computers that you use yourself.",
                 [
                     "You may use it for your own work and for work you do for clients, including audits and reports you deliver to them.",
                     "The reports and other output you create belong to you.",
@@ -1471,7 +1482,7 @@ def terms_page():
                 "If you break these licence terms, we may revoke your licence key.",
             ]),
             ("Updates and support", [
-                "Your purchase includes all updates to version 3.x of SEO Agent Pro. A future major version may be sold separately; the version you have keeps working.",
+                "Your subscription includes every update to SEO Agent Pro while it is active. Most updates are delivered from our server automatically, so Pro needs an internet connection to fetch them; it keeps working offline for up to 7 days.",
                 f"Support is by email at {SUPPORT_EMAIL}. We aim to reply within two working days.",
             ]),
             ("Third-party components and services", [
@@ -1479,7 +1490,7 @@ def terms_page():
                 "SEO Agent runs inside Claude Code, which needs your own account with Anthropic and is subject to Anthropic's terms and charges. Optional data sources you connect, such as Google APIs, Moz or Bing Webmaster Tools, are subject to their own terms. SEO Agent is not affiliated with or endorsed by Anthropic.",
             ]),
             ("Refunds and cancellation", [
-                "SEO Agent Pro is digital content that is supplied as soon as you buy it. By buying, you ask for it to be supplied straight away and you agree that you lose your right to cancel once your licence key and download are made available.",
+                "SEO Agent Pro is supplied as soon as you subscribe. By subscribing, you ask for it to be supplied straight away and you agree that you lose your right to cancel a payment once your licence key is made available. You can still cancel the subscription at any time to stop future payments.",
                 f'Refunds are otherwise at our discretion. See the <a href="/refunds/" class="{LINK}">refund policy</a>. When a refund is made, the licence key is revoked. Your statutory rights, including if Pro is faulty or not as described, are not affected.',
             ]),
             ("No guarantees of results", [
@@ -1488,10 +1499,10 @@ def terms_page():
             ]),
             ("Our liability", [
                 "Nothing in these terms limits liability for death or personal injury caused by negligence, for fraud, or for anything else that cannot be limited by law. Your statutory rights as a consumer are not affected.",
-                "Otherwise, our total liability to you is limited to the amount you paid for SEO Agent Pro. We are not responsible for indirect or consequential loss, or for business losses such as lost profit or lost clients.",
+                "Otherwise, our total liability to you is limited to the amount you paid for SEO Agent Pro in the 12 months before the claim. We are not responsible for indirect or consequential loss, or for business losses such as lost profit or lost clients.",
             ]),
             ("Changes and law", [
-                "We may update these terms from time to time. The terms that applied when you bought still apply to that purchase.",
+                "We may update these terms from time to time. We will tell you about important changes before they apply to your subscription.",
                 "These terms are governed by the law of England and Wales. If you live elsewhere in the UK or in another country, you keep any consumer protections that the law of your home country gives you.",
             ]),
         ],
@@ -1504,15 +1515,16 @@ def refunds_page():
         "Refunds for SEO Agent Pro are at our discretion. Your statutory rights are not affected.",
         [
             ("Try before you buy", [
-                "SEO Agent Pro is a digital product that you can download and use as soon as you buy it. Please try SEO Agent Lite for free first to check that it suits you and works with your setup.",
+                "SEO Agent Pro starts working as soon as you subscribe. Please try SEO Agent Lite for free first to check that it suits you and works with your setup.",
             ]),
             ("Refunds are discretionary", [
-                "When you buy, you ask for Pro to be supplied straight away and you agree that you lose your right to cancel once your licence key and download are made available. We do not offer refunds because you have changed your mind or no longer need Pro.",
+                "When you subscribe, you ask for Pro to be supplied straight away and you agree that you lose your right to cancel a payment once your licence key is made available. We do not offer refunds because you have changed your mind or no longer need Pro, but you can cancel at any time to stop future payments.",
                 f"We may give a refund in some cases, for example if you were charged twice by mistake. Email <a href=\"mailto:{SUPPORT_EMAIL}\" class=\"{LINK}\">{SUPPORT_EMAIL}</a> with the email address you used at checkout and explain what happened.",
             ]),
+            ("Cancelling", ["Cancel any time in the Polar customer portal, which your receipt email links to. Pro keeps working until the end of the period you have paid for. We do not refund part of a month or year."]),
             ("If Pro is faulty", ["If Pro does not work as described, get in touch and we will try to fix it. If we cannot fix it, we will offer a repair, replacement or refund as consumer law requires."]),
             ("How refunds are paid", ["Any refund goes back to your original payment method through Polar, our reseller. Your bank may take a few working days to show it."]),
-            ("What happens to your licence", ["When a refund is made, your licence key is revoked and Pro stops working at its next licence check. Please delete your copy of the Pro files."]),
+            ("What happens to your licence", ["When a refund is made, your licence key is revoked and Pro stops working at its next licence check."]),
             ("Your legal rights", ["Nothing in this policy affects your statutory rights as a consumer."]),
         ],
     )
@@ -1530,12 +1542,13 @@ def privacy_page():
             ]),
             ("When you buy", [
                 "Polar, our reseller and merchant of record, collects your name, email address, billing country and payment details to process your order and meet its tax obligations. Polar handles your payment details; we never see your full card number.",
-                "Polar shares with us your name, email address, country and order details. We use them to deliver your licence and files, provide support, handle refunds and keep the records the law requires.",
+                "Polar shares with us your name, email address, country and order details. We use them to deliver your licence, provide support, handle refunds and keep the records the law requires.",
             ]),
             ("When you use SEO Agent", [
                 "SEO Agent runs on your own computer. Audit results are saved to your computer and are not sent to us.",
                 "When it runs, it makes requests to the websites you ask it to audit and to any services you connect yourself, such as Google APIs, Moz or Bing Webmaster Tools. Claude Code sends your prompts and the content it works with to Anthropic under your own Anthropic account.",
                 "SEO Agent Pro checks your licence with Polar when you activate it and from time to time afterwards. The check sends your licence key and a label for your computer; it does not send audit data.",
+                "SEO Agent Pro fetches its latest instructions from our server, which runs on Cloudflare. Each request sends your licence key and the name of the instruction it needs, never the websites you audit or your reports. We keep daily counts of which commands are used, linked to an anonymous code rather than your key, to see what to improve.",
             ]),
             ("If you request an audit", [
                 "If you send an audit request, we receive your name, email address, website address and any message you add. We use them only to run the audit and reply to you. The form is delivered by Web3Forms, which passes your submission to us by email and acts as our processor.",
@@ -1650,7 +1663,7 @@ def audit_request_page():
             [
                 ("Is there a charge?", "Audit requests are free and carry no obligation."),
                 ("How long does it take?", "Usually a few working days, depending on the size of the site and how busy Dan is."),
-                ("Can I run audits myself?", f'Yes. <a href="/download/" class="{LINK}">SEO Agent Lite</a> is free for small sites, and <a href="/pricing/" class="{LINK}">Pro</a> is a one-time payment for full audits and branded PDF reports.'),
+                ("Can I run audits myself?", f'Yes. <a href="/download/" class="{LINK}">SEO Agent Lite</a> is free for small sites, and <a href="/pricing/" class="{LINK}">Pro</a> is a subscription for full audits and branded PDF reports.'),
             ]
         ),
     )
@@ -1669,7 +1682,7 @@ def audit_request_page():
 FAQS = [
     ("General", [
         ("What is SEO Agent?", "SEO Agent adds eight SEO commands to Claude Code. They run specialist agents that crawl a site, diagnose technical, content and AI search issues, and return a health score with a prioritised action plan and a client-ready report."),
-        ("How much does it cost?", f'Lite is free. Pro is a one-time payment, with no subscription, and includes all 3.x updates. See <a href="/pricing/" class="{LINK}">pricing</a>.'),
+        ("How much does it cost?", f'Lite is free. Pro is {sub_both()}, and every update is included. See <a href="/pricing/" class="{LINK}">pricing</a>.'),
         ("What is the difference between Lite and Pro?", f'Lite runs Snapshot audits of up to 10 pages and single-page analysis. Pro unlocks all eight commands, full audits of up to 500 pages, every specialist and branded PDF reports. The <a href="/pricing/" class="{LINK}">pricing page</a> compares them side by side.'),
         ("How is SEO Agent different from other Claude SEO tools?", "There are a few SEO toolkits for Claude Code, and most produce raw output that needs tidying before anyone else sees it. SEO Agent is built by an SEO with more than 12 years in the industry, and its audits are designed to be client-ready from the start: evidence for every finding, a clear health score, a prioritised action plan and a branded PDF report. It also keeps the whole job to 8 commands rather than a long menu of overlapping skills."),
         ("Are the audits ready to send to clients?", "Yes, that is what they are built for. Each Pro report opens with an executive summary and health score, every issue is backed by the URLs and values found, and fixes are grouped by priority so a client can see what matters first. The PDF adds charts and a roadmap for presenting."),
@@ -1686,12 +1699,13 @@ FAQS = [
     ]),
     ("Buying and licence", [
         *SALE_FAQ,
-        ("Is it a subscription?", f"No. Pro is a one-time payment. You keep the version you bought, and all 3.x updates are included."),
+        ("Is it a subscription?", f"Yes. Pro is {sub_both()} and renews until you cancel. Cancel any time in the Polar customer portal, linked from your receipt email."),
+        ("I bought Pro as a one-off. What happens now?", f"Thank you for being an early customer. Email {SUPPORT_EMAIL} and Dan will move you onto the subscription at no cost."),
         ("Can I use it for client work?", "Yes. Your Pro licence covers audits and reports you produce for clients, and the reports are yours."),
         ("How many computers can I use it on?", "Up to 3 computers that you use yourself."),
         ("Do you charge VAT?", f"The price includes any VAT. Polar, our reseller and merchant of record, handles payment and tax and sends your receipt."),
         ("What is the refund policy?", f'Refunds are at our discretion. Pro is a digital product you can use as soon as you buy it, so try Lite for free first to check it suits you. If Pro does not work as described and we cannot fix it, get in touch. See the <a href="/refunds/" class="{LINK}">refund policy</a>.'),
-        ("Do I need a GitHub account?", "No. Pro is delivered as a zip download from your purchase email, and updates are downloaded the same way."),
+        ("Do I need a GitHub account?", "No. Claude Code installs Pro from a public plugin marketplace, so you need Git on your computer but no GitHub account. Updates arrive automatically."),
     ]),
     ("Audits and scoring", [
         ("How long does an audit take?", "It depends on the size and speed of the site. A Snapshot audit of a small site is usually quick. A Full audit can crawl up to 500 pages with a one second delay between requests, so large sites take longer."),
@@ -2027,19 +2041,19 @@ def receipt_card(buy_href="/pricing/#buy"):
           <p class="flex items-center gap-2 font-semibold tracking-[0.12em] text-stone-950">{MARK_SVG.format(cls="h-6 w-6 rounded-md")}SEO AGENT</p>
           <p class="mt-1 text-xs text-stone-600">claudeseo.co.uk</p>
           {rule}
-          <h3 class="flex justify-between gap-4 font-semibold text-stone-950"><span>1 x SEO Agent Pro</span><span class="tabular-nums">{twin(struck_price("mr-1 font-normal text-stone-600", was=f"{PRICE}.00"), f"{PRICE}.00")}</span></h3>
+          <h3 class="flex justify-between gap-4 font-semibold text-stone-950"><span>1 x SEO Agent Pro</span><span class="tabular-nums">{monthly()}</span></h3>
           <ul class="mt-1 flex flex-col text-xs leading-5 text-stone-600">{items}</ul>
           {rule}
-          {row("Subscription", "£0.00")}
-          {row("3.x updates", "included")}
+          {row("Billing", "monthly")}
+          {row("Updates", "automatic")}
           {row("VAT", "included")}
           {rule}
-          {row("TOTAL", twin(sale_price(), f"{PRICE}.00"), "text-xl font-semibold text-stone-950")}
-          <p class="text-xs text-stone-600">Paid once. No renewal.</p>
+          {row("TOTAL", monthly(), "text-xl font-semibold text-stone-950")}
+          <p class="text-xs text-stone-600">Per month. Or {yearly()} a year. Cancel any time.</p>
           <a href="{buy_href}" {BTN.replace('px-5', 'px-5 text-center mt-6 font-sans')}>See Pro pricing</a>
           <div class="receipt-barcode mt-6" aria-hidden="true"></div>
         </div>
-        <div class="stamp" aria-hidden="true"><span class="text-[10px] font-semibold tracking-[0.02em]">ONE-TIME</span><span class="text-[8px] tracking-[0.1em]">PAYMENT</span></div>
+        <div class="stamp" aria-hidden="true"><span class="text-[10px] font-semibold tracking-[0.02em]">CANCEL</span><span class="text-[8px] tracking-[0.1em]">ANY TIME</span></div>
         </div></div>
       </div>"""
 
@@ -2063,7 +2077,7 @@ def home_page():
         <div class="mt-8 flex flex-wrap items-center justify-center gap-3">
           <a href="/pricing/" {BTN}>{get_pro_label("Get Pro")}</a>
           <a href="/download/" {BTN2}>Try Lite free</a>
-        </div>{twin(f"{SALE['name']} price: <b class=\"font-semibold\">{sale_price()}</b> for SEO Agent Pro, normally {was_price()}." if SALE["name"] else f"SEO Agent Pro is <b class=\"font-semibold\">{sale_price()}</b>, one-time, with no subscription.", "", tag="p", cls="sale-glow mt-6 rounded-2xl bg-ember-300 px-5 py-2.5 text-sm font-medium text-stone-950 sm:rounded-full")}
+        </div><p class="sale-glow mt-6 rounded-2xl bg-ember-300 px-5 py-2.5 text-sm font-medium text-stone-950 sm:rounded-full">SEO Agent Pro is now <b class="font-semibold">{monthly()} a month</b>, with every update delivered automatically.</p>
         <figure class="mt-16 w-full">
           <picture>
             <source media="(min-width: 768px)" srcset="/assets/brand/seo-agent-hero.svg">
@@ -2418,7 +2432,7 @@ def home_page():
 
     body += f'''
       <section class="reveal scroll-mt-10 pb-24" id="pricing">
-        {intro("Pricing", f"Free to try. {PRICE} once for Pro", title_html=f"Free to try. {pro_price()} once for Pro", lead="VAT included, with no subscription. Try Lite on a small site first and upgrade when you need full audits and client reports.", center=True)}
+        {intro("Pricing", f"Free to try. {PRO_MONTHLY} a month for Pro", title_html=f"Free to try. {monthly()} a month for Pro", lead="VAT included. Cancel any time. Try Lite on a small site first and upgrade when you need full audits and client reports.", center=True)}
         {pricing_cards(receipt=True)}
       </section>'''
 
@@ -2435,7 +2449,7 @@ def home_page():
           <div>
             <p class="{EYEBROW}">Built by an SEO, for anyone to use</p>
             <h2 class="mt-4 font-display text-4xl leading-[1.1] font-normal tracking-[-0.01em] text-balance text-stone-950 dark:text-white">Twelve years of SEO, built into every command</h2>
-            <p class="mt-5 {P}">SEO Agent is built by Dan Lowry, an SEO with more than 12 years in the industry. That experience is built into every command, so you do not need to be an SEO expert or know the technical side to use it. Run a command and you get a professional audit, with the expertise done for you. Pro buyers also get direct access to Dan. <a href="https://linkedin.com/in/dan-lowry-seo" target="_blank" rel="noopener noreferrer" class="{LINK}">Connect on LinkedIn</a>.</p>
+            <p class="mt-5 {P}">SEO Agent is built by Dan Lowry, an SEO with more than 12 years in the industry. That experience is built into every command, so you do not need to be an SEO expert or know the technical side to use it. Run a command and you get a professional audit, with the expertise done for you. Pro subscribers also get direct access to Dan. <a href="https://linkedin.com/in/dan-lowry-seo" target="_blank" rel="noopener noreferrer" class="{LINK}">Connect on LinkedIn</a>.</p>
           </div>
         </div>
       </section>
@@ -2445,7 +2459,7 @@ def home_page():
     return page(
         "/",
         "SEO Agent: client-ready SEO audits for Claude Code",
-        f"SEO Agent turns Claude Code into an SEO department: 8 commands, parallel specialist agents, a health score, a prioritised action plan and client-ready PDF reports. Free Lite, or Pro for a one-time payment.",
+        f"SEO Agent turns Claude Code into an SEO department: 8 commands, parallel specialist agents, a health score, a prioritised action plan and client-ready PDF reports. Free Lite, or Pro from £9.99 a month.",
         "/",
         [],
         body,
@@ -2622,7 +2636,7 @@ def white_label_page():
                 "No SEO Agent credit line on your reports",
                 "Separate brand profiles for separate clients or brands, one folder each",
                 "Licensed for client work, on up to three of your computers",
-                f"{twin(f'{sale_price()} once, {sale_vat()}', f'{PRICE} once, VAT included')}, with no seat fees",
+                f"{sub_both()}, {sale_vat()}, with no seat fees",
             ]
         ),
     )
@@ -2631,7 +2645,7 @@ def white_label_page():
         "White-label questions",
         faq_list(
             [
-                ("Is white-labelling included in Pro?", f"Yes. It is part of the {pro_price()} one-time price. Lite writes a plain Markdown summary and does not include it."),
+                ("Is white-labelling included in Pro?", f"Yes. It is included in the Pro subscription. Lite writes a plain Markdown summary and does not include it."),
                 ("Do Pro reports show the SEO Agent name?", "No. Pro reports carry no SEO Agent credit line. Once you set your brand, the reports carry only your branding."),
                 ("Where is my brand information stored?", "On your own computer. SEO Agent does not upload your logo or settings."),
                 ("Do I need design skills?", "No. You need your logo file and your brand colours as hex codes. Everything else has a sensible default."),
@@ -2671,7 +2685,7 @@ def compare_agents_page():
             "You want reports to carry your own logo, colours and tone of voice without any manual design work",
             "You want the URLs and values found behind every finding",
             "You would rather learn eight commands than a long menu",
-            f"You are happy to pay {pro_price()} once",
+            f"You are happy to pay {sub_price()}",
         ])}</div>
       </div>"""
     body += section(
@@ -2737,7 +2751,7 @@ def reddit_page():
         for t, d in [
             ("What it is.", "SEO Agent adds eight SEO commands to Claude Code. They crawl a site, check the technical and on-page basics, and write up what they find with a health score and a prioritised plan."),
             ("What is free.", f"Lite is MIT licensed and runs Snapshot audits of up to 10 pages, plus single-page analysis with {c('/seo analyse')}. Download it, try it on a site you know well and see whether the findings are right."),
-            ("What Pro adds.", f"All eight commands, audits of up to 500 pages, complete findings with evidence, PDF reports in your own branding and all 3.x updates. It costs {twin(f"{sale_price()} once, {sale_vat()}", f"{PRICE} once, VAT included")}, and installs on up to three of your computers."),
+            ("What Pro adds.", f"All eight commands, audits of up to 500 pages, complete findings with evidence, PDF reports in your own branding and every update. It costs {sub_both()}, {sale_vat()}, and installs on up to three of your computers."),
             ("What it does not do.", "It does not replace the keyword and link databases in the big SEO platforms, though it can connect to them. The health score is a way to prioritise work, not a Google metric. It reads the public site and writes files on your computer, and it never changes your website."),
             ("What you need.", "Claude Code with your own Anthropic account, Python 3.10 or later and Git for Lite."),
         ]
@@ -2747,7 +2761,7 @@ def reddit_page():
     return page(
         "/reddit/",
         "Free SEO audits in Claude Code | SEO Agent",
-        f"SEO Agent adds eight SEO commands to Claude Code. Lite is free and MIT licensed. Pro adds full audits and PDF reports in your own branding for {PRICE} once.",
+        f"SEO Agent adds eight SEO commands to Claude Code. Lite is free and MIT licensed. Pro adds full audits and PDF reports in your own branding from {PRO_MONTHLY} a month.",
         "/reddit/",
         [],
         body,
@@ -2769,7 +2783,7 @@ def agencies_page():
                 "Add your logo, colours and tone of voice once, and every report follows them",
                 "Send a PDF with an action plan in four phases",
                 "Use it on client work under your Pro licence, on up to three of your computers",
-                f"Pay {twin(f'{sale_price()} once, {sale_vat()}', f'{PRICE} once, VAT included')}, with no seat fees or renewals",
+                f"Pay {sub_both()}, {sale_vat()}, with no seat fees",
             ]
         ),
     )
@@ -2782,7 +2796,7 @@ def agencies_page():
     return page(
         "/agencies/",
         "SEO audits that carry your brand | SEO Agent",
-        f"SEO Agent produces a health score, evidence for every finding and a PDF report in your own branding. For freelancers and small agencies, {PRICE} once.",
+        f"SEO Agent produces a health score, evidence for every finding and a PDF report in your own branding. For freelancers and small agencies, from {PRO_MONTHLY} a month.",
         "/agencies/",
         [],
         body,
@@ -2794,7 +2808,7 @@ def seo_audit_tool_page():
     body = hero(
         None,
         "Technical SEO audit software that runs in Claude Code",
-        f"SEO Agent crawls a site, checks technical, content and AI search issues, and returns a health score with a prioritised action plan. Lite is free. Pro adds full audits of up to 500 pages and white-label PDF reports for a one-time {pro_price()}.",
+        f"SEO Agent crawls a site, checks technical, content and AI search issues, and returns a health score with a prioritised action plan. Lite is free. Pro adds full audits of up to 500 pages and white-label PDF reports from {sub_price()}.",
     )
     body += section(
         "How it works",
@@ -2819,7 +2833,7 @@ def seo_audit_tool_page():
     return page(
         "/seo-audit-tool/",
         "Technical SEO audit software for Claude Code | SEO Agent",
-        f"SEO Agent crawls a site, checks technical, content and AI search issues, and returns a health score with a prioritised action plan. Lite is free. Pro is {PRICE} once.",
+        f"SEO Agent crawls a site, checks technical, content and AI search issues, and returns a health score with a prioritised action plan. Lite is free. Pro is from {PRO_MONTHLY} a month.",
         "/seo-audit-tool/",
         [],
         body,
@@ -2841,7 +2855,7 @@ def not_found_page():
           for href, t, d in [
               ("/", "Home", "What SEO Agent does and a sample audit."),
               ("/commands/", "Commands", "All eight commands in detail."),
-              ("/pricing/", "Pricing", "Free Lite, or Pro for a one-time payment."),
+              ("/pricing/", "Pricing", "Free Lite, or Pro from £9.99 a month."),
               ("/faq/", "FAQ", "Answers to the questions people ask most."),
           ]
       )}</div>"""
@@ -2936,6 +2950,255 @@ def scoring_page():
     )
 
 
+# ---------------------------------------------------------------- blog
+# Posts are markdown files in content/blog/<slug>.md with a metadata block on top:
+#   ---
+#   title: ...
+#   description: ...
+#   date: 2026-12-14
+#   ---
+# Each one becomes /blog/<slug>/, so the live URL carries no file extension. The
+# markdown folder is source only and never ships; only the built HTML does.
+REPO_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+BLOG_DIR = os.path.join(REPO_ROOT, "content", "blog")
+BLOG_WPM = 220  # words a minute, a common average for reading web copy
+BLOG_TITLE = "SEO Agent blog"
+BLOG_DESC = "Notes on running SEO audits inside Claude Code: what the commands do, how the scoring works, and how SEO Agent compares with the alternatives."
+RSS_LINK = '<link rel="alternate" type="application/rss+xml" title="SEO Agent blog" href="/blog/feed.xml" />\n    '
+MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"]
+
+
+def long_date(iso):
+    """2026-12-14 becomes 14 December 2026."""
+    y, m, d = (int(part) for part in iso.split("-"))
+    return f"{d} {MONTHS[m - 1]} {y}"
+
+
+def rfc822(iso):
+    """A date the RSS spec accepts. Posts carry a date, not a time, so midday UTC is used."""
+    import datetime
+
+    y, m, d = (int(part) for part in iso.split("-"))
+    return datetime.datetime(y, m, d, 12, 0, 0).strftime("%a, %d %b %Y %H:%M:%S +0000")
+
+
+def read_post(path):
+    """One post file: the metadata block, then the markdown body."""
+    with open(path) as f:
+        raw = f.read()
+    if not raw.startswith("---"):
+        sys.exit(f"{path}: the file must start with a --- metadata block")
+    _, meta_block, body = raw.split("---", 2)
+    post = {}
+    for line in meta_block.strip().splitlines():
+        if line.strip():
+            key, _, value = line.partition(":")
+            post[key.strip()] = value.strip()
+    for required in ("title", "description", "date"):
+        if not post.get(required):
+            sys.exit(f"{path}: the metadata block needs a {required}")
+    body = body.strip()
+    # House style: no em dashes in anything a visitor reads.
+    if "—" in body or "—" in post["title"] or "—" in post["description"]:
+        sys.exit(f"{path}: em dash found. Use a comma, a colon or a new sentence.")
+    post["slug"] = post.get("slug") or os.path.basename(path)[:-3]
+    post["author"] = post.get("author") or "Dan Lowry"
+    post["updated"] = post.get("updated") or post["date"]
+    post["body"] = body
+    post["path"] = f'/blog/{post["slug"]}/'
+    prose_only = re.sub(r"```.*?```", "", body, flags=re.S)
+    post["words"] = len(re.findall(r"[A-Za-z0-9'’-]+", prose_only))
+    post["minutes"] = max(1, round(post["words"] / BLOG_WPM))
+    return post
+
+
+def load_posts():
+    """Newest first. A post dated in the future is left unpublished, so a draft can sit in the folder."""
+    if not os.path.isdir(BLOG_DIR):
+        return []
+    posts = [read_post(os.path.join(BLOG_DIR, f)) for f in sorted(os.listdir(BLOG_DIR)) if f.endswith(".md")]
+    import datetime
+
+    today = datetime.date.today().isoformat()
+    live = [p for p in posts if p["date"] <= today]
+    return sorted(live, key=lambda p: (p["date"], p["slug"]), reverse=True)
+
+
+def render_markdown(text):
+    try:
+        import markdown
+    except ImportError:
+        sys.exit("The blog needs the markdown package. Install it with: pip3 install markdown")
+    # No smartypants: it would turn -- into dashes the house style does not use.
+    html_out = markdown.markdown(text, extensions=["extra", "sane_lists"], output_format="html")
+    # Prices come from the constants at the top of this file, so a post never goes
+    # stale when the price changes, and US visitors still see dollars.
+    for token, value in (
+        ("{{pro_price}}", sub_price()),
+        ("{{pro_monthly}}", monthly()),
+        ("{{pro_yearly}}", yearly()),
+        ("{{pro_both}}", sub_both()),
+    ):
+        html_out = html_out.replace(token, value)
+    # A wide table scrolls inside its own box rather than widening the page on a phone.
+    html_out = html_out.replace("<table>", '<div class="post-table"><table>').replace("</table>", "</table></div>")
+    return html_out
+
+
+def post_byline(post, small=False):
+    size = "text-xs" if small else "text-sm"
+    dot = '<span aria-hidden="true">&middot;</span>'
+    return (
+        f'<div class="flex flex-wrap items-center gap-x-2.5 gap-y-1 {size} {P}">'
+        f'<span>{e(post["author"])}</span>{dot}'
+        f'<time datetime="{post["date"]}">{long_date(post["date"])}</time>{dot}'
+        f'<span>{post["minutes"]} min read</span></div>'
+    )
+
+
+def post_card(post):
+    return f"""<li class="group border-t border-stone-200 py-8 first:border-t-0 first:pt-0 dark:border-stone-800">
+          <a href="{post["path"]}" class="block rounded-lg {FOCUS}">
+            <h2 class="font-display text-2xl leading-snug font-normal text-balance text-stone-900 underline decoration-transparent underline-offset-4 transition-colors group-hover:decoration-stone-400 sm:text-3xl dark:text-white dark:group-hover:decoration-stone-500">{e(post["title"])}</h2>
+            <p class="mt-3 max-w-2xl {P}">{e(post["description"])}</p>
+          </a>
+          <div class="mt-4">{post_byline(post, small=True)}</div>
+        </li>"""
+
+
+def blog_index(posts):
+    body = hero(
+        "Blog",
+        "SEO Agent blog",
+        "Notes on running SEO audits inside Claude Code: what the commands do, how the scoring works, and how SEO Agent compares with the alternatives.",
+    )
+    if posts:
+        body += f'<section class="pb-16"><ul class="flex flex-col">{"".join(post_card(p) for p in posts)}</ul></section>'
+    else:
+        body += f'<section class="pb-16"><p class="{P}">The first posts are on their way.</p></section>'
+    body += cta()
+    blog_ld = {
+        "@context": "https://schema.org",
+        "@type": "Blog",
+        "name": BLOG_TITLE,
+        "description": BLOG_DESC,
+        "url": f"{SITE}/blog/",
+        "publisher": {"@type": "Organization", "name": "SEO Agent", "url": f"{SITE}/"},
+        "blogPost": [
+            {
+                "@type": "BlogPosting",
+                "headline": p["title"],
+                "description": p["description"],
+                "datePublished": p["date"],
+                "url": SITE + p["path"],
+            }
+            for p in posts
+        ],
+    }
+    return page(
+        "/blog/",
+        "SEO Agent Blog | SEO Audits in Claude Code",
+        BLOG_DESC,
+        "/blog/",
+        [("/", "Home"), ("/blog/", "Blog")],
+        body,
+        extra_ld=blog_ld,
+        head_extra=RSS_LINK,
+    )
+
+
+def blog_post_page(post, others):
+    author_ld = {"@type": "Person", "name": post["author"]}
+    if post["author"] == "Dan Lowry":
+        author_ld["url"] = "https://linkedin.com/in/dan-lowry-seo"
+        author_ld["jobTitle"] = "SEO consultant"
+    post_ld = {
+        "@context": "https://schema.org",
+        "@type": "BlogPosting",
+        "headline": post["title"],
+        "description": post["description"],
+        "datePublished": post["date"],
+        "dateModified": post["updated"],
+        "wordCount": post["words"],
+        "inLanguage": "en-GB",
+        "author": author_ld,
+        "publisher": {
+            "@type": "Organization",
+            "name": "SEO Agent",
+            "url": f"{SITE}/",
+            "logo": {"@type": "ImageObject", "url": f"{SITE}/assets/brand/seo-agent-logo-512.png"},
+        },
+        "mainEntityOfPage": {"@type": "WebPage", "@id": SITE + post["path"]},
+        "image": SITE + OG_IMAGE_PATH,
+        "isPartOf": {"@type": "Blog", "name": BLOG_TITLE, "url": f"{SITE}/blog/"},
+    }
+    # The bar is driven by the scroll position of the page itself (CSS), so it needs no content.
+    POST_LASTMOD[post["path"]] = post["updated"]
+    body = '<div class="read-progress" aria-hidden="true"></div>'
+    body += f"""
+      <article class="pt-8 pb-4">
+        <p class="prompt font-mono text-sm text-stone-600 dark:text-stone-400">Blog</p>
+        <h1 class="mt-5 max-w-3xl font-display text-4xl leading-[1.08] font-normal tracking-[-0.015em] text-balance text-stone-950 sm:text-[3.25rem] dark:text-white">{e(post["title"])}</h1>
+        <p class="mt-5 max-w-2xl text-lg {P}">{e(post["description"])}</p>
+        <div class="mt-7 border-t border-stone-200 pt-5 dark:border-stone-800">{post_byline(post)}</div>
+        <div class="post-body mt-10 max-w-2xl">{render_markdown(post["body"])}</div>
+      </article>"""
+    if others:
+        cards = "".join(
+            f'<li class="{CARD}"><a href="{o["path"]}" class="block rounded-lg {FOCUS}">'
+            f'<h3 class="font-medium text-balance text-stone-900 dark:text-white">{e(o["title"])}</h3>'
+            f'<p class="mt-2 text-sm {P}">{e(o["description"])}</p></a>'
+            f'<div class="mt-3">{post_byline(o, small=True)}</div></li>'
+            for o in others[:2]
+        )
+        body += section("More from the blog", f'<ul class="grid gap-4 sm:grid-cols-2">{cards}</ul>')
+    body += f'<p class="pb-12 text-sm"><a href="/blog/" class="{LINK}">All posts</a></p>'
+    body += cta()
+    return page(
+        post["path"],
+        f'{post["title"]} | SEO Agent',
+        post["description"],
+        "/blog/",
+        [("/", "Home"), ("/blog/", "Blog"), (post["path"], post["title"])],
+        body,
+        extra_ld=post_ld,
+        og_type="article",
+        head_extra=RSS_LINK,
+    )
+
+
+POST_LASTMOD = {}
+
+
+def write_feed(posts):
+    """RSS, so readers and newsletter tools can follow the blog."""
+    items = ""
+    for p in posts:
+        link = SITE + p["path"]
+        items += (
+            f"    <item>\n      <title>{e(p['title'])}</title>\n      <link>{link}</link>\n"
+            f"      <guid isPermaLink=\"true\">{link}</guid>\n"
+            f"      <description>{e(p['description'])}</description>\n"
+            f"      <dc:creator>{e(p['author'])}</dc:creator>\n"
+            f"      <pubDate>{rfc822(p['date'])}</pubDate>\n    </item>\n"
+        )
+    built = rfc822(posts[0]["date"]) if posts else rfc822(UPDATED)
+    feed = (
+        '<?xml version="1.0" encoding="UTF-8"?>\n'
+        '<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:dc="http://purl.org/dc/elements/1.1/">\n'
+        f"  <channel>\n    <title>{e(BLOG_TITLE)}</title>\n    <link>{SITE}/blog/</link>\n"
+        f"    <description>{e(BLOG_DESC)}</description>\n    <language>en-gb</language>\n"
+        f"    <lastBuildDate>{built}</lastBuildDate>\n"
+        f'    <atom:link href="{SITE}/blog/feed.xml" rel="self" type="application/rss+xml" />\n'
+        f"{items}  </channel>\n</rss>\n"
+    )
+    out = os.path.join(SRC, "public", "blog")
+    os.makedirs(out, exist_ok=True)
+    with open(os.path.join(out, "feed.xml"), "w") as f:
+        f.write(feed)
+
+
+
 paths = []
 paths.append(home_page())
 paths.append(pricing_page())
@@ -2954,6 +3217,11 @@ paths.append(faq_page())
 paths.append(terms_page())
 paths.append(refunds_page())
 paths.append(privacy_page())
+BLOG_POSTS = load_posts()
+paths.append(blog_index(BLOG_POSTS))
+for i, post in enumerate(BLOG_POSTS):
+    paths.append(blog_post_page(post, BLOG_POSTS[:i] + BLOG_POSTS[i + 1 :]))
+write_feed(BLOG_POSTS)
 thanks_page()
 not_found_page()
 reddit_page()
@@ -2965,7 +3233,7 @@ os.makedirs(os.path.join(SRC, "public"), exist_ok=True)
 with open(os.path.join(SRC, "public", "sitemap.xml"), "w") as f:
     f.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n')
     for p in paths:
-        f.write(f"  <url><loc>{SITE}{p}</loc><lastmod>{UPDATED}</lastmod></url>\n")
+        f.write(f"  <url><loc>{SITE}{p}</loc><lastmod>{POST_LASTMOD.get(p, UPDATED)}</lastmod></url>\n")
     f.write("</urlset>\n")
 with open(os.path.join(SRC, "public", ".htaccess"), "w") as f:
     f.write("ErrorDocument 404 /404/index.html\n")

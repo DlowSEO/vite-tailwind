@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:dc="http://purl.org/dc/elements/1.1/">
+  <channel>
+    <title>SEO Agent blog</title>
+    <link>https://claudeseo.co.uk/blog/</link>
+    <description>Notes on running SEO audits inside Claude Code: what the commands do, how the scoring works, and how SEO Agent compares with the alternatives.</description>
+    <language>en-gb</language>
+    <lastBuildDate>Mon, 14 Dec 2026 12:00:00 +0000</lastBuildDate>
+    <atom:link href="https://claudeseo.co.uk/blog/feed.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>SEO Agent Pro vs Claude SEO: which one should you run?</title>
+      <link>https://claudeseo.co.uk/blog/seo-agent-pro-vs-claude-seo/</link>
+      <guid isPermaLink="true">https://claudeseo.co.uk/blog/seo-agent-pro-vs-claude-seo/</guid>
+      <description>An honest comparison of SEO Agent Pro and Claude SEO, the two main SEO plugins for Claude Code. What each one does well, what they cost, and which to pick if you hand reports to clients.</description>
+      <dc:creator>Dan Lowry</dc:creator>
+      <pubDate>Mon, 14 Dec 2026 12:00:00 +0000</pubDate>
+    </item>
+  </channel>
+</rss>
