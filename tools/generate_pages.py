@@ -261,7 +261,7 @@ def header(active):
                 Commands
                 <svg class="chevron h-3 w-3 transition" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 4.5 6 7.5 9 4.5"/></svg>
               </summary>
-              <div class="pb-2 nav:absolute nav:right-0 nav:z-30 nav:mt-3 nav:w-64 nav:rounded-xl nav:border nav:border-stone-200 nav:bg-white nav:p-2 nav:shadow-xl nav:shadow-stone-900/10 dark:nav:border-stone-800 dark:nav:bg-stone-900">
+              <div class="pb-2 nav:absolute nav:left-0 nav:z-30 nav:mt-3 nav:w-64 nav:rounded-xl nav:border nav:border-stone-200 nav:bg-white nav:p-2 nav:shadow-xl nav:shadow-stone-900/10 dark:nav:border-stone-800 dark:nav:bg-stone-900">
                 <a href="/commands/" class="flex min-h-11 items-center rounded-lg px-3 py-2 text-sm font-medium text-stone-900 hover:bg-stone-100 dark:text-white dark:hover:bg-stone-800"{cur("/commands/")}>All commands</a>
                 <div class="my-1 border-t border-stone-200 dark:border-stone-800"></div>
                 {items}
