@@ -2101,7 +2101,7 @@ def home_page():
       </section>"""
     # ---- How it works: white panels on sand, each opening with a small piece
     # of the real product. The visuals are dark objects in both themes.
-    MV = "flex h-32 flex-col justify-center gap-1 overflow-hidden rounded-md border border-white/10 bg-stone-950 px-4 font-mono text-xs leading-5 text-stone-300"
+    MV = "flex h-28 flex-col justify-center gap-1 overflow-hidden rounded-md border border-white/10 bg-stone-950 px-4 font-mono text-xs leading-5 text-stone-300"
     ok = '<span class="text-[#4cc38a]">✓</span>'
     sev = lambda label, colour: f'<span class="w-[4.5rem] shrink-0 rounded px-1.5 text-center text-[11px] {colour}">{label}</span>'
     agent = lambda mark, name, note: f'<p class="grid grid-cols-[1rem_7.5rem_1fr]">{mark}<span>{name}</span><span class="text-stone-400">{note}</span></p>'
@@ -2114,7 +2114,7 @@ def home_page():
         ),
         (
             "Run an audit",
-            f"Type {c('/seo audit https://client-site.com')}. Specialist agents crawl and check the site in parallel.",
+            f"Type {c('/seo audit client-site.com')}. Specialist agents crawl and check the site in parallel.",
             f'<div class="{MV}"><p class="mb-1"><span class="text-ember-500">&gt;</span> /seo audit client-site.com</p>'
             + agent(ok, "seo-technical", "9 findings")
             + agent(ok, "seo-content", "6 findings")
@@ -2146,7 +2146,10 @@ def home_page():
     how_cards = "".join(
         f'''<li class="flex min-w-0 flex-col gap-6 rounded-2xl border border-stone-200 bg-white p-6 dark:border-stone-800 dark:bg-stone-900">
           {visual}
-          <div class="flex items-start justify-between gap-6"><div><p class="font-mono text-xs text-ember-700 dark:text-ember-500">Step {n}</p><h3 class="mt-2 font-display text-2xl text-stone-950 dark:text-white">{e(t)}</h3><p class="mt-2 text-sm {P}">{d}</p></div>{numeral(n)}</div>
+          <div>
+            <div class="flex items-baseline gap-2.5"><span class="font-display text-3xl leading-none text-ember-700 tabular-nums dark:text-ember-500" aria-hidden="true">{n:02d}</span><h3 class="font-display text-2xl text-stone-950 dark:text-white">{e(t)}</h3></div>
+            <p class="mt-2 text-sm {P}">{d}</p>
+          </div>
         </li>'''
         for n, (t, d, visual) in enumerate(how_steps, 1)
     )
