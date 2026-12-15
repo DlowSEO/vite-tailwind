@@ -2357,10 +2357,7 @@ def home_page():
         f'<div class="grid gap-x-8 gap-y-1 border-b border-dashed border-stone-300 py-5 md:grid-cols-[3rem_1fr_1.6fr] md:items-baseline dark:border-stone-700"><span class="font-mono text-xs text-ember-700 dark:text-ember-500" aria-hidden="true">{n:02d}</span><dt class="font-display text-2xl text-stone-950 dark:text-white">{t}</dt><dd class="{P}">{d}</dd></div>'
         for n, (t, d) in enumerate([
             ("Evidence on every finding", "Each issue names the affected URLs and the value found on the page. Anything that would apply to any site is cut before the report is written."),
-            ("A report you can send", "A clean A4 PDF with the health score, charts and an action plan in four phases."),
-            ("Your brand on every report", "Set your logo, colours and tone of voice once and every export follows them. White-label reports are included in Pro."),
             ("Licensed for client work", "Your Pro licence covers audits and reports you deliver to clients. The reports are yours."),
-            ("Eight commands, not a long menu", "Audit, content, local, AI search, backlinks, strategy and Google data, so there is less to learn before you get a result."),
         ], 1)
     )
     body += f'''
@@ -2396,6 +2393,7 @@ def home_page():
           {sample_audit_card()}
           <ul class="flex flex-col gap-7">{features}</ul>
         </div>
+        <div class="mt-12 flex flex-wrap gap-3"><a href="/pricing/" {BTN}>See Pro pricing</a><a href="/download/" {BTN2}>Try Lite free</a></div>
       </section>
       <section class="reveal scroll-mt-10 pb-24" id="integrations">
         {integration_hub()}
