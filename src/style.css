@@ -1,6 +1,12 @@
 @import "tailwindcss";
 
 @theme {
+  /* The header needs 840px to fit the logo row, the nav row and Get Pro beside
+     it; measured, not guessed. Below this the links collapse behind the menu
+     button. Tailwind's md (768px) was too low, which pushed Get Pro onto a
+     third row and made the header 200px tall on a portrait tablet. */
+  --breakpoint-nav: 54rem;
+
   --font-sans: "Geist Variable", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "Geist Mono Variable", ui-monospace, "SF Mono", Menlo, monospace;
   /* Serif for large headlines only, never labels or buttons. */
@@ -256,7 +262,7 @@
   display: none;
 }
 
-@media (width < 48rem) {
+@media (width < 54rem) {
   .js .nav-toggle {
     display: inline-flex;
   }

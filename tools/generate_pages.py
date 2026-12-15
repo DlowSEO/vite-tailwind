@@ -215,7 +215,7 @@ def theme_menu():
         f'<button type="button" data-theme-set="{v}" aria-pressed="false" class="flex min-h-11 w-full items-center gap-2.5 rounded-lg px-2.5 py-2 text-sm text-stone-700 transition-colors hover:bg-stone-100 aria-pressed:text-ember-700 dark:text-stone-300 dark:hover:bg-stone-800 dark:aria-pressed:text-ember-500">{icon.format(cls="h-4 w-4")}{label}</button>'
         for v, label, icon in [("light", "Light", SUN_SVG), ("dark", "Dark", MOON_SVG), ("system", "System", SYSTEM_SVG)]
     )
-    return f"""<details class="theme-menu relative order-1 ml-auto hidden md:order-none md:ml-0 [.js_&]:block">
+    return f"""<details class="theme-menu relative order-1 ml-auto hidden nav:order-none nav:ml-0 [.js_&]:block">
             <summary class="flex h-11 w-11 cursor-pointer list-none items-center justify-center rounded-lg text-stone-600 transition-colors hover:bg-stone-900/5 hover:text-stone-900 dark:text-stone-400 dark:hover:bg-white/10 dark:hover:text-white" aria-label="Colour theme" title="Colour theme">
               {SUN_SVG.format(cls="h-[18px] w-[18px] dark:hidden")}{MOON_SVG.format(cls="hidden h-[18px] w-[18px] dark:block")}
             </summary>
@@ -231,7 +231,7 @@ def header(active):
         return ' aria-current="page"' if active == href else ""
 
     # Phones: one full-width row per link, 44px high. Desktop: the inline row, with taller hit areas.
-    item = "flex min-h-11 items-center md:min-h-0 md:py-2"
+    item = "flex min-h-11 items-center nav:min-h-0 nav:py-2"
 
     def link(href, label):
         return f'<a href="{href}" class="{cls(href)} {item}"{cur(href)}>{label}</a>'
@@ -244,24 +244,24 @@ def header(active):
     )
     bars = '<svg class="nav-toggle-open h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>'
     cross = '<svg class="nav-toggle-close h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>'
-    # Below md the links collapse into a panel opened by the menu button (main.js). The wrapper is
+    # Below the nav breakpoint the links collapse into a panel opened by the menu button (main.js). The wrapper is
     # display: contents on phones so the button, theme menu and Get Pro sit in the header bar itself.
     # Without JavaScript the button stays hidden and the links are simply listed.
     return f"""
-      <header class="site-header relative z-20 flex flex-wrap items-center justify-between gap-x-2 py-2.5 md:gap-4 md:py-5">
+      <header class="site-header relative z-20 flex flex-wrap items-center justify-between gap-x-2 py-2.5 nav:gap-4 nav:py-5">
         <a href="/" class="flex min-h-11 items-center gap-2 font-medium text-stone-900 dark:text-white">
           {MARK_SVG.format(cls="h-8 w-8 rounded-lg dark:ring-1 dark:ring-white/15")}
           <span>SEO Agent <span class="hidden text-xs font-normal text-stone-600 sm:inline dark:text-stone-400">for Claude Code</span></span>
         </a>
-        <div class="contents md:flex md:flex-wrap md:items-center md:gap-x-5 md:gap-y-3">
+        <div class="contents nav:flex nav:flex-wrap nav:items-center nav:gap-x-5 nav:gap-y-3">
           <button type="button" id="nav-toggle" class="nav-toggle order-3 h-11 w-11 cursor-pointer items-center justify-center rounded-lg text-stone-700 transition-colors hover:bg-stone-900/5 dark:text-stone-300 dark:hover:bg-white/10 {FOCUS}" aria-expanded="false" aria-controls="site-nav" aria-label="Menu">{bars}{cross}</button>
-          <nav id="site-nav" class="site-nav order-4 mt-2.5 flex w-full flex-col divide-y divide-stone-200 border-t border-stone-200 md:order-none md:mt-0 md:w-auto md:flex-row md:flex-wrap md:items-center md:gap-x-5 md:gap-y-3 md:divide-y-0 md:border-t-0 dark:divide-stone-800 dark:border-stone-800" aria-label="Main">
+          <nav id="site-nav" class="site-nav order-4 mt-2.5 flex w-full flex-col divide-y divide-stone-200 border-t border-stone-200 nav:order-none nav:mt-0 nav:w-auto nav:flex-row nav:flex-wrap nav:items-center nav:gap-x-5 nav:gap-y-3 nav:divide-y-0 nav:border-t-0 dark:divide-stone-800 dark:border-stone-800" aria-label="Main">
             <details class="nav-menu relative">
-              <summary class="{cls('/commands/')} {item} cursor-pointer list-none justify-between gap-1 md:justify-start">
+              <summary class="{cls('/commands/')} {item} cursor-pointer list-none justify-between gap-1 nav:justify-start">
                 Commands
                 <svg class="chevron h-3 w-3 transition" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 4.5 6 7.5 9 4.5"/></svg>
               </summary>
-              <div class="pb-2 md:absolute md:right-0 md:z-30 md:mt-3 md:w-64 md:rounded-xl md:border md:border-stone-200 md:bg-white md:p-2 md:shadow-xl md:shadow-stone-900/10 dark:md:border-stone-800 dark:md:bg-stone-900">
+              <div class="pb-2 nav:absolute nav:right-0 nav:z-30 nav:mt-3 nav:w-64 nav:rounded-xl nav:border nav:border-stone-200 nav:bg-white nav:p-2 nav:shadow-xl nav:shadow-stone-900/10 dark:nav:border-stone-800 dark:nav:bg-stone-900">
                 <a href="/commands/" class="flex min-h-11 items-center rounded-lg px-3 py-2 text-sm font-medium text-stone-900 hover:bg-stone-100 dark:text-white dark:hover:bg-stone-800"{cur("/commands/")}>All commands</a>
                 <div class="my-1 border-t border-stone-200 dark:border-stone-800"></div>
                 {items}
@@ -276,7 +276,7 @@ def header(active):
             {link("/audit-request/", "Request an audit")}
           </nav>
           {theme_menu()}
-          <a href="/pricing/" class="order-2 inline-flex min-h-11 items-center rounded-lg bg-ember-500 px-4 text-sm font-medium text-stone-950 transition-colors hover:bg-ember-400 md:order-none {FOCUS}">Get Pro</a>
+          <a href="/pricing/" class="order-2 inline-flex min-h-11 items-center rounded-lg bg-ember-500 px-4 text-sm font-medium text-stone-950 transition-colors hover:bg-ember-400 nav:order-none {FOCUS}">Get Pro</a>
         </div>
       </header>"""
 
