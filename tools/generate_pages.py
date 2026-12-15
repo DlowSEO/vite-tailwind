@@ -1273,23 +1273,23 @@ def pricing_cards(buy_href="/pricing/#buy", show_price=False, receipt=False, sal
         f'<p class="mt-2 text-sm {P}">Or {yearly()} a year, about two months free.</p>'
     )
     pro_label = "Subscribe monthly" if show_price else get_pro_label("See Pro pricing") if sale_cta else "See Pro pricing"
-    pro_buttons = f'<a href="{buy_href}" {BTN.replace("px-5", "px-5 text-center mt-8")}>{pro_label}</a>'
+    pro_buttons = f'<a href="{buy_href}" {BTN.replace("px-5", "px-5 text-center mt-6")}>{pro_label}</a>'
     if show_price:
         pro_buttons += f'<a href="{CHECKOUT_YEARLY_URL}" {BTN2.replace("px-5", "px-5 text-center mt-3")}>Subscribe yearly, {yearly()}</a>'
     pro = receipt_card(buy_href) if receipt else f"""<div class="flex flex-col rounded-2xl border border-ember-500/60 bg-white p-7 shadow-[0_8px_24px_rgba(0,0,0,0.06)] dark:bg-stone-900 dark:shadow-none">
         <div class="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1"><h3 class="text-lg font-medium text-stone-900 dark:text-white">SEO Agent Pro</h3><span class="font-mono text-xs text-ember-700 dark:text-ember-500">Best for client work</span></div>
         <p class="mt-1 text-sm {P}">Client-ready audits for any size of site.</p>
         {pro_price_html}
-        <div class="mt-6 flex-1">{tick_list(PRO_FEATURES, accent=True)}</div>
         {pro_buttons}
+        <div class="mt-6 flex-1">{tick_list(PRO_FEATURES, accent=True)}</div>
       </div>"""
     return f"""<div class="grid gap-6 md:grid-cols-2 {"md:items-start md:gap-10" if receipt else ""}">
       <div class="flex flex-col rounded-2xl border border-stone-200 p-7 dark:border-stone-800">
         <h3 class="text-lg font-medium text-stone-900 dark:text-white">SEO Agent Lite</h3>
         <p class="mt-1 text-sm {P}">Try the approach on a small site.</p>
-        <p class="mt-5 text-4xl font-medium tracking-[-0.02em] text-stone-900 dark:text-white">Free</p>
+        <p class="mt-5 text-4xl font-medium tracking-[-0.02em] text-stone-900 md:min-h-[4.25rem] dark:text-white">Free</p>
+        <a href="/download/" {BTN2.replace('px-5', 'px-5 text-center mt-6')}>Download Lite</a>
         <div class="mt-6 flex-1">{tick_list(LITE_FEATURES)}</div>
-        <a href="/download/" {BTN2.replace('px-5', 'px-5 text-center mt-8')}>Download Lite</a>
       </div>
       {pro}
     </div>"""
