@@ -346,7 +346,7 @@ def breadcrumbs(crumbs):
     ]
     ld = {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": items}
     visible = " / ".join(
-        f'<a href="{p}" class="inline-block py-3 hover:text-stone-900 dark:hover:text-white">{e(n)}</a>' if i < len(crumbs) - 1 else f'<span class="text-stone-700 dark:text-stone-300">{e(n)}</span>'
+        f'<a href="{p}" class="inline-block py-3.5 hover:text-stone-900 dark:hover:text-white">{e(n)}</a>' if i < len(crumbs) - 1 else f'<span class="text-stone-700 dark:text-stone-300">{e(n)}</span>'
         for i, (p, n) in enumerate(crumbs)
     )
     return (
@@ -518,9 +518,9 @@ def faq_list(items):
     for item in items:
         q, a = item[0], item[1]
         sale_attr = " data-sale" if len(item) > 2 and item[2] else ""
-        out.append(f"""<details{sale_attr} class="group rounded-xl border border-stone-200 p-5 dark:border-stone-800">
-          <summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-medium text-stone-900 dark:text-white">{e(q)}<span class="text-stone-600 transition group-open:rotate-45 dark:text-stone-400">+</span></summary>
-          <div class="mt-3 text-sm leading-relaxed {P}">{a}</div>
+        out.append(f"""<details{sale_attr} class="group rounded-xl border border-stone-200 dark:border-stone-800">
+          <summary class="flex cursor-pointer list-none items-center justify-between gap-4 p-5 font-medium text-stone-900 dark:text-white">{e(q)}<span class="text-stone-600 transition group-open:rotate-45 dark:text-stone-400">+</span></summary>
+          <div class="px-5 pb-5 text-sm leading-relaxed {P}">{a}</div>
         </details>""")
     return f'<div class="flex flex-col gap-3">{"".join(out)}</div>'
 
@@ -1581,12 +1581,12 @@ if AUDIT_FORM_KEY.startswith("REPLACE"):
 
 LABEL = "mb-1.5 block text-sm font-medium text-stone-900 dark:text-white"
 INPUT = (
-    "w-full rounded-lg border border-stone-300 bg-white px-3.5 py-2.5 text-sm text-stone-900 "
+    "w-full rounded-lg border border-stone-300 bg-white px-3.5 py-2.5 text-base text-stone-900 "
     "placeholder:text-stone-400 focus:border-ember-500 focus:outline-2 focus:outline-offset-1 focus:outline-ember-500 "
     "dark:border-stone-700 dark:bg-stone-900 dark:text-white dark:placeholder:text-stone-500"
 )
 WA_BTN_CLS = (
-    "hidden cursor-pointer items-center gap-2 rounded-lg border border-stone-200 px-5 py-2.5 text-sm font-medium "
+    "hidden cursor-pointer items-center gap-2 rounded-lg border border-stone-200 px-5 py-3 text-sm font-medium "
     "text-stone-700 transition hover:border-stone-400 dark:border-stone-700 dark:text-stone-300 "
     "dark:hover:border-stone-500 [.js_&]:inline-flex"
 )
@@ -2006,7 +2006,7 @@ def integration_hub():
             <h2 class="mt-4 {H_SECTION}">Plug in the tools you already use</h2>
             <p class="mt-5 text-lg {P}">Use the crawler and data tools your team already pays for. Crawl faster, use less of Claude's context and put trusted data in front of the client.</p>
             <ul class="mt-6 flex flex-col gap-1">{"".join(rows)}</ul>
-            <p class="mt-2 text-sm"><a href="/integrations/" class="inline-block py-3 {LINK}">See how the integrations work</a></p>
+            <p class="mt-2 text-sm"><a href="/integrations/" class="inline-block py-3.5 {LINK}">See how the integrations work</a></p>
           </div>
           <div class="hub relative mx-auto aspect-square w-full max-w-md lg:order-first" aria-hidden="true">
             <svg viewBox="0 0 400 400" class="absolute inset-0 h-full w-full" fill="none">
@@ -2721,7 +2721,7 @@ def compare_tools_page():
             ]
         )
         + f'<p class="mt-6 max-w-2xl {P}">SEO Agent works with Screaming Frog, Ahrefs, Semrush and Sitebulb data, so the report sits on top of what you already pay for. The comparison is not like for like, which is the point: if you would otherwise write the report by hand, that is the step it removes.</p>'
-        + f'<p class="mt-4 text-sm"><a href="/integrations/" class="{LINK}">See how the integrations work</a></p>',
+        + f'<p class="mt-4 text-sm"><a href="/integrations/" class="{LINK} inline-block py-3.5">See how the integrations work</a></p>',
     )
     body += '<p class="pb-10 text-xs text-stone-600 dark:text-stone-400">Screaming Frog, Ahrefs, Semrush and Sitebulb are trademarks of their respective owners. SEO Agent is an independent product and is not affiliated with or endorsed by them.</p>'
     body += cta()
@@ -3152,7 +3152,7 @@ def blog_post_page(post, others):
             for o in others[:2]
         )
         body += section("More from the blog", f'<ul class="grid gap-4 sm:grid-cols-2">{cards}</ul>')
-    body += f'<p class="pb-12 text-sm"><a href="/blog/" class="{LINK}">All posts</a></p>'
+    body += f'<p class="pb-12 text-sm"><a href="/blog/" class="{LINK} inline-block py-3.5">All posts</a></p>'
     body += cta()
     return page(
         post["path"],

@@ -152,6 +152,14 @@
   background: rgb(255 255 255 / 0.14);
 }
 
+/* On a phone the compact button was a 31.6px target. Below the tablet
+   breakpoint it grows to 44.4px; the desktop size above is unchanged. */
+@media (max-width: 767px) {
+  .copy-btn {
+    padding: 0.7rem 0.9rem;
+  }
+}
+
 /* Section labels start with the ember prompt chevron from the logo. */
 .prompt::before {
   content: ">";
