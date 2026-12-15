@@ -47,6 +47,13 @@ const applyTheme = () => {
     );
   });
 };
+// Which colourway visitors actually get. The theme menu only ever told us about
+// people who switched, so nothing recorded what everyone else was served.
+track("theme-view", {
+  theme: document.documentElement.classList.contains("dark") ? "dark" : "light",
+  source: storedTheme() === "system" ? "system" : "chosen",
+});
+
 document.querySelectorAll("[data-theme-set]").forEach((button) => {
   button.addEventListener("click", () => {
     try {

@@ -40,10 +40,22 @@
 }
 
 .dark {
-  --surface-paper: #171513;
-  --surface-sand: #1e1b18;
-  --surface-white: #1b1917;
-  --surface-clay: #2a1f18;
+  /* Dark surfaces, lifted so panels actually separate from the page. Cards used
+     to sit 1.04:1 above the background, which is less separation than pure black
+     would give, so the four surfaces read as one flat sheet. They now sit at
+     1.18:1 (bands), 1.35:1 (cards) and 1.50:1 (clay). Every value shares one warm
+     hue at 24deg, so the whole dark theme re-points by moving that single hue. */
+  --surface-paper: #1d1916;
+  --surface-sand: #2d2622;
+  --surface-white: #38302a;
+  --surface-clay: #403730;
+  /* The dark utilities resolve through these. Tailwind v4 emits
+     var(--color-stone-*), so every dark:bg-stone-900 and dark:border-stone-800
+     in the generated pages follows without touching their markup. Components
+     that need the deep ink instead (dark bands, the ticker) pin their own. */
+  --color-stone-900: #38302a;
+  --color-stone-800: #4c433d;
+  --color-stone-700: #5e544d;
   color-scheme: dark;
 }
 
