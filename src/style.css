@@ -56,6 +56,11 @@
   --color-stone-900: #38302a;
   --color-stone-800: #4c433d;
   --color-stone-700: #5e544d;
+  /* Lifting the surfaces above cost the body text its contrast against them:
+     stone-400 fell to 4.49:1 on clay and 4.20:1 on the amber-tinted severity
+     badge. This raises stone-400's lightness from 0.709 to 0.7343, enough for
+     4.62:1 in that worst case while staying the same hue and chroma. */
+  --color-stone-400: oklch(0.7343 0.01 56.259);
   color-scheme: dark;
 }
 
@@ -1012,9 +1017,15 @@ header {
   font-weight: 500;
 }
 
-.dark .pdf-tab-n,
 .band-dark .pdf-tab-n {
   color: var(--color-ember-500);
+}
+
+/* In dark mode these numerals sit on the lifted clay surface, not the deep ink
+   band, so ember-500 fell to 3.84:1 against it. ember-400 gives 4.62:1 there.
+   The .band-dark rule above keeps ember-500, so light mode is unchanged. */
+.dark .pdf-tab-n {
+  color: var(--color-ember-400);
 }
 
 .pdf-tab-d {
